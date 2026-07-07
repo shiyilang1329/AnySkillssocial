@@ -1,0 +1,19 @@
+<view class="page">
+  <scroll-view class="messages" scroll-y>
+    <view wx:if="{{hasMore}}" class="load-tip">下拉加载更多</view>
+    <view class="message {{item.mine ? 'mine' : 'other'}}" wx:for="{{messages}}" wx:key="id">
+      <view class="bubble {{item.messageType === 2 ? 'image-bubble' : ''}}">
+        <image wx:if="{{item.messageType === 2}}" class="chat-image" src="{{item.content}}" mode="aspectFill" data-url="{{item.content}}" bindtap="previewImage" />
+        <view wx:else class="content">{{item.content}}</view>
+        <view class="time">{{item.timeText}}</view>
+      </view>
+    </view>
+    <view wx:if="{{messages.length === 0 && !loading}}" class="empty">暂无消息</view>
+  </scroll-view>
+
+  <view class="composer">
+    <button class="media-btn" loading="{{sendingImage}}" disabled="{{sendingImage}}" bindtap="sendImage">+</button>
+    <input value="{{content}}" bindinput="onInput" confirm-type="send" bindconfirm="send" placeholder="输入消息" />
+    <button bindtap="send">发送</button>
+  </view>
+</view>

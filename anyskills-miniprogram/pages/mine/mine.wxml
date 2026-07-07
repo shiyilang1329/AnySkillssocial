@@ -1,0 +1,141 @@
+<view class="page">
+  <!-- 用户卡片 -->
+  <view class="profile-card">
+    <view class="profile-bg"></view>
+    <view class="profile-content">
+      <view class="avatar-wrap">
+        <view class="avatar">{{avatarText}}</view>
+        <view class="avatar-ring"></view>
+      </view>
+      <view class="name">{{userInfo.nickname || '未登录用户'}}</view>
+      <view class="level-tag">{{memberLevelText}}</view>
+    </view>
+  </view>
+
+  <!-- 资产概览 -->
+  <view class="assets-card">
+    <view class="asset-item" data-url="/pages/account/flow" bindtap="goPage">
+      <text class="asset-value">{{account.cashBalance || 0}}</text>
+      <text class="asset-label">现金余额(元)</text>
+    </view>
+    <view class="asset-divider"></view>
+    <view class="asset-item" data-url="/pages/account/flow" bindtap="goPage">
+      <text class="asset-value">{{account.pointBalance || 0}}</text>
+      <text class="asset-label">积分余额</text>
+    </view>
+    <view class="asset-divider"></view>
+    <view class="asset-item" data-url="/pages/account/flow" bindtap="goPage">
+      <text class="asset-value">{{account.frozenAmount || 0}}</text>
+      <text class="asset-label">冻结余额(元)</text>
+    </view>
+  </view>
+
+  <!-- 权益条 -->
+  <view class="rights-row">
+    <view class="rights-item">
+      <text class="rights-icon">📝</text>
+      <text class="rights-num">{{rights.publishCount || 0}}</text>
+      <text class="rights-label">发布</text>
+    </view>
+    <view class="rights-item">
+      <text class="rights-icon">👀</text>
+      <text class="rights-num">{{userInfo.memberLevel >= 1 ? '不限' : (rights.browseCount || 0)}}</text>
+      <text class="rights-label">浏览</text>
+    </view>
+    <view class="rights-item">
+      <text class="rights-icon">🔓</text>
+      <text class="rights-num">{{userInfo.memberLevel >= 3 ? '不限' : (rights.unlockCount || 0)}}</text>
+      <text class="rights-label">解锁</text>
+    </view>
+  </view>
+
+  <!-- 功能分组 -->
+  <view class="group-title">常用功能</view>
+  <view class="menu-card">
+    <view class="menu-row" data-url="/pages/mine/profile" bindtap="goPage">
+      <text class="menu-icon">👤</text>
+      <text class="menu-text">个人资料与认证</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-row" data-url="/pages/account/flow" bindtap="goPage">
+      <text class="menu-icon">💰</text>
+      <text class="menu-text">账户流水</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-row" data-url="/pages/rights/flow" bindtap="goPage">
+      <text class="menu-icon">🎁</text>
+      <text class="menu-text">权益流水</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-row" data-url="/pages/account/recharge" bindtap="goPage">
+      <text class="menu-icon">💳</text>
+      <text class="menu-text">充值中心</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-row" data-url="/pages/account/withdraw" bindtap="goPage">
+      <text class="menu-icon">🏧</text>
+      <text class="menu-text">我要提现</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="group-title">我的内容</view>
+  <view class="menu-card">
+    <view class="menu-row" data-url="/pages/my/my-demands" bindtap="goPage">
+      <text class="menu-icon">📋</text>
+      <text class="menu-text">我发布的需求</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-row" data-url="/pages/my/my-services" bindtap="goPage">
+      <text class="menu-icon">🛠️</text>
+      <text class="menu-text">我的服务</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-row" data-url="/pages/my/my-enrolls" bindtap="goPage">
+      <text class="menu-icon">✅</text>
+      <text class="menu-text">我的报名</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-row" data-url="/pages/my/my-favorites" bindtap="goPage">
+      <text class="menu-icon">⭐</text>
+      <text class="menu-text">我的收藏</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="group-title">更多</view>
+  <view class="menu-card">
+    <view class="menu-row" data-url="/pages/contact/list" bindtap="goPage">
+      <text class="menu-icon">📞</text>
+      <text class="menu-text">联系方式管理</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-row" data-url="/pages/my/invite" bindtap="goPage">
+      <text class="menu-icon">🤝</text>
+      <text class="menu-text">我的邀请</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-row" data-url="/pages/report/list" bindtap="goPage">
+      <text class="menu-icon">📢</text>
+      <text class="menu-text">我的申诉</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-row" data-url="/pages/help/help" bindtap="goPage">
+      <text class="menu-icon">?</text>
+      <text class="menu-text">帮助与反馈</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-row" data-url="/pages/settings/settings" bindtap="goPage">
+      <text class="menu-icon">⚙</text>
+      <text class="menu-text">设置</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-row" data-url="/pages/block/list" bindtap="goPage">
+      <text class="menu-icon">🚫</text>
+      <text class="menu-text">拉黑列表</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="logout-btn" bindtap="logout">退出登录</view>
+</view>

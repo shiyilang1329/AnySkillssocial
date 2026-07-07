@@ -1,0 +1,140 @@
+server:
+  port: 8080
+  address: 0.0.0.0
+
+spring:
+  application:
+    name: yljn-api
+
+  profiles:
+    active: dev
+
+  # MySQL配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/yljn?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: uu9s8bsh
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  # Redis配置
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      password: l0IEtcun7xpW
+      database: 0
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
+
+  # 文件上传配置
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+# MyBatis-Plus配置
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*Mapper.xml
+  type-aliases-package: com.yljn.*.domain.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# Knife4j API文档配置
+knife4j:
+  enable: true
+  setting:
+    language: zh-CN
+  basic:
+    enable: false
+
+# 日志配置
+logging:
+  level:
+    com.yljn: debug
+    com.baomidou.mybatisplus: debug
+  pattern:
+    console: '%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{50} - %msg%n'
+
+# 业务配置
+yljn:
+  # JWT配置
+  jwt:
+    secret: yljn-development-secret-key-change-in-production-20260704
+    expiration: 604800  # 7天(秒)
+
+  # 管理端本地默认账号。生产环境请改为环境变量或数据库管理员表。
+  admin:
+    username: admin
+    password: admin123456
+
+  # 微信小程序配置
+  wechat:
+    appid: wx_your_appid_here
+    secret: your_app_secret_here
+    # 仅开发演示使用。生产环境即使误设为true，也会拒绝占位appid/secret。
+    allow-demo-openid: true
+
+  # 本地上传配置。文件会保存到该目录并通过 /uploads/** 访问。
+  upload:
+    local-dir: uploads
+    local-domain: http://192.168.0.37:8080
+    prefix: anyskills/
+    max-file-size-mb: 50
+    max-batch-count: 9
+
+  # 高德地图配置
+  amap:
+    key: your_amap_key_here
+
+  # 业务规则配置(也可从数据库sys_config读取)
+  business:
+    commission-rate: 0.10           # 平台佣金比例
+    reward-min-amount: 10           # 悬赏最低金额
+    interview-min: 5                # 面试福利最低金额
+    interview-max: 20               # 面试福利最高金额
+    daily-browse-count: 20          # 每日浏览次数
+    freeze-days: 7                  # 积分冻结天数
+    violation-penalty-rate: 0.05    # 违约扣款比例
+    violation-ban-count: 3          # 违约封号次数
+
+  # 订单规则配置。双方完成结束打卡后，超过该小时数未确认则自动完成；设为0可关闭。
+  order:
+    auto-confirm-hours: 72
+
+  # 内容安全配置。blocked-words 使用逗号、中文逗号或换行分隔。
+  content-safety:
+    enabled: true
+    blocked-words: "诈骗,赌博,色情,毒品,枪支,代孕"
+
+  # 接口限频配置，用于防刷发布、私信、评论、登录等高频入口。
+  rate-limit:
+    enabled: true
+
+  # 支付配置。当前充值接口仅用于本地演示，生产环境会强制关闭。
+  payment:
+    allow-test-recharge: true
+    max-test-recharge-amount: 1000
+
+  # 提现风控配置
+  withdraw:
+    max-pending-count: 3
+    daily-count-limit: 3
+    daily-amount-limit: 5000

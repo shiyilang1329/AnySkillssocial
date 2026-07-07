@@ -1,0 +1,26 @@
+<view class="page">
+  <view class="panel">
+    <textarea value="{{content}}" bindinput="onContentInput" maxlength="1000" placeholder="分享技能日常、服务作品或接单心得" />
+    <view class="count">{{content.length}}/1000</view>
+  </view>
+
+  <view class="panel">
+    <view class="image-head">
+      <view class="label">动态图片</view>
+      <text>{{images.length}}/9</text>
+    </view>
+    <view class="image-grid">
+      <view class="image-item" wx:for="{{images}}" wx:key="path">
+        <image src="{{item.path}}" mode="aspectFill" data-index="{{index}}" bindtap="previewImage" />
+        <view class="uploading" wx:if="{{item.uploading}}">上传中</view>
+        <view class="remove" data-index="{{index}}" bindtap="removeImage">×</view>
+      </view>
+      <view class="add-image" wx:if="{{images.length < 9}}" bindtap="chooseImages">
+        <text class="plus">+</text>
+        <text>添加图片</text>
+      </view>
+    </view>
+  </view>
+
+  <button class="primary" loading="{{submitting}}" bindtap="submit">发布动态</button>
+</view>

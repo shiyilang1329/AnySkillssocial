@@ -1,0 +1,36 @@
+.page {
+  min-height: 100vh;
+  background: #f6f7fb;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+.section {
+  background: #fff;
+  border-radius: 8rpx;
+  padding: 0 24rpx;
+  margin-bottom: 22rpx;
+}
+
+.menu-row {
+  min-height: 92rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1rpx solid #eef0f5;
+  font-size: 29rpx;
+  color: #1f2430;
+}
+
+.menu-row:last-child {
+  border-bottom: 0;
+}
+
+.arrow {
+  color: #a0a6b4;
+  font-size: 38rpx;
+}
+
+.danger {
+  color: #d64545;
+}

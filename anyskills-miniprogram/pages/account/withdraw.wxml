@@ -1,0 +1,20 @@
+<view class="page">
+  <view class="panel">
+    <view class="row"><text>现金余额</text><text>{{account.cashBalance || 0}} 元</text></view>
+    <view class="row"><text>积分余额</text><text>{{account.pointBalance || 0}} 积分</text></view>
+  </view>
+  <view class="panel">
+    <view class="label">提现账户类型</view>
+    <view class="segmented">
+      <view class="seg {{accountType === 1 ? 'active' : ''}}" data-type="1" bindtap="selectAccountType">现金账户</view>
+      <view class="seg {{accountType === 2 ? 'active' : ''}}" data-type="2" bindtap="selectAccountType">积分账户</view>
+    </view>
+    <view class="label">提现账户</view>
+    <input value="{{realName}}" bindinput="onNameInput" placeholder="姓名" />
+    <input value="{{accountNo}}" bindinput="onAccountInput" placeholder="微信/支付宝/银行卡账号" />
+    <input type="digit" value="{{amount}}" bindinput="onAmountInput" placeholder="提现金额" />
+    <view class="tip">积分满 100 可提现，手续费 10%；现金提现免手续费。每日最多提交 3 次，待处理申请过多时需等待平台处理。</view>
+  </view>
+  <button class="primary" loading="{{submitting}}" bindtap="submit">提交提现申请</button>
+  <button class="secondary" bindtap="goRecords">查看提现记录</button>
+</view>

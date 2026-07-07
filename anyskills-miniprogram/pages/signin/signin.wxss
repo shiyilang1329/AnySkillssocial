@@ -1,0 +1,362 @@
+/* pages/signin/signin.wxss */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  padding: 20rpx;
+  padding-bottom: 40rpx;
+}
+
+/* 加载状态 */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 200rpx 0;
+  font-size: 28rpx;
+  color: #fff;
+}
+
+/* 顶部用户信息 */
+.header {
+  display: flex;
+  align-items: center;
+  padding: 40rpx 20rpx;
+}
+
+.header .avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  border: 4rpx solid #fff;
+}
+
+.user-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.user-info .nickname {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 10rpx;
+}
+
+.user-info .level {
+  font-size: 26rpx;
+  color: #ffd700;
+}
+
+/* 卡片 */
+.card {
+  background-color: #fff;
+  margin-bottom: 20rpx;
+  border-radius: 20rpx;
+  padding: 30rpx;
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 30rpx;
+}
+
+/* 签到状态卡片 */
+.status-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status-main {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.status-icon {
+  font-size: 80rpx;
+  margin-right: 30rpx;
+}
+
+.status-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.status-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.status-days {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.status-auth {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #d97706;
+}
+
+.btn-signin {
+  padding: 25rpx 50rpx;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff;
+  border: none;
+  border-radius: 50rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.btn-signin[disabled] {
+  background: #e0e0e0;
+  color: #999;
+}
+
+/* 日历卡片 */
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.btn-month {
+  width: 60rpx;
+  height: 60rpx;
+  background-color: #f0f0f0;
+  border: none;
+  border-radius: 50%;
+  font-size: 32rpx;
+  color: #666;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.month-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+/* 日历 */
+.week-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 20rpx;
+}
+
+.week-day {
+  text-align: center;
+  font-size: 22rpx;
+  color: #999;
+  padding: 8rpx 0;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6rpx;
+}
+
+.calendar-day {
+  position: relative;
+  height: 70rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+}
+
+.calendar-day.normal {
+  background-color: #f8f8f8;
+}
+
+.calendar-day.today {
+  background: linear-gradient(135deg, #fff3e6, #ffe9cc);
+  border: 2rpx solid #ff9800;
+}
+
+.calendar-day.signed {
+  background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+}
+
+.calendar-day.today.signed {
+  background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+  border-color: #4caf50;
+}
+
+.day-number {
+  font-size: 24rpx;
+  color: #333;
+}
+
+.calendar-day.signed .day-number {
+  color: #4caf50;
+  font-weight: bold;
+}
+
+.day-check {
+  position: absolute;
+  bottom: 2rpx;
+  right: 4rpx;
+  font-size: 20rpx;
+  color: #fff;
+  background: #4caf50;
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  font-weight: bold;
+}
+
+/* 权益列表 */
+.rights-list {
+  display: flex;
+  flex-direction: column;
+  gap: 25rpx;
+}
+
+.right-item {
+  display: flex;
+  align-items: center;
+  padding: 25rpx;
+  background-color: #f8f8f8;
+  border-radius: 15rpx;
+}
+
+.right-icon {
+  font-size: 50rpx;
+  margin-right: 20rpx;
+}
+
+.right-info {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.right-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.right-value {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #6366f1;
+}
+
+/* 奖励规则 */
+.rules-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.rule-item {
+  display: flex;
+  align-items: center;
+  padding: 25rpx;
+  background: linear-gradient(135deg, #f8f8f8, #f0f0f0);
+  border-radius: 15rpx;
+}
+
+.rule-days {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: 25rpx;
+  min-width: 80rpx;
+}
+
+.days-number {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #6366f1;
+}
+
+.days-unit {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.rule-reward {
+  flex: 1;
+}
+
+.reward-text {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.6;
+}
+
+.rule-check {
+  font-size: 40rpx;
+  color: #4caf50;
+  margin-left: 20rpx;
+}
+
+/* 提示 */
+.rules-tip {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background-color: #fff9e6;
+  border-radius: 10rpx;
+}
+
+.tip-icon {
+  font-size: 32rpx;
+  margin-right: 15rpx;
+}
+
+.tip-text {
+  flex: 1;
+  font-size: 24rpx;
+  color: #ff9800;
+  line-height: 1.6;
+}
+
+/* 统计 */
+.stats-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20rpx;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30rpx;
+  background-color: #f8f8f8;
+  border-radius: 15rpx;
+}
+
+.stat-value {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #6366f1;
+  margin-bottom: 10rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #999;
+}

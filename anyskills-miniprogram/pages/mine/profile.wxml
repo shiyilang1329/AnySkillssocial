@@ -1,0 +1,91 @@
+<view class="page">
+  <view class="section">
+    <view class="section-title">基础资料</view>
+    <view class="field">
+      <text>昵称</text>
+      <input value="{{form.nickname}}" data-key="nickname" bindinput="onInput" placeholder="请输入昵称" />
+    </view>
+    <view class="avatar-field">
+      <text>头像</text>
+      <view class="avatar-preview" bindtap="chooseAvatar">
+        <image wx:if="{{form.avatar}}" src="{{form.avatar}}" mode="aspectFill"></image>
+        <view wx:else>{{avatarText}}</view>
+      </view>
+      <button class="avatar-btn" loading="{{uploadingAvatar}}" bindtap="chooseAvatar">选择上传</button>
+    </view>
+    <view class="field">
+      <text>头像URL</text>
+      <input value="{{form.avatar}}" data-key="avatar" bindinput="onInput" placeholder="上传后自动回填，也可手动填写" />
+    </view>
+    <view class="field">
+      <text>手机号</text>
+      <input value="{{form.phone}}" data-key="phone" bindinput="onInput" placeholder="用于订单联系" type="number" />
+    </view>
+    <picker mode="selector" range="{{genderOptions}}" value="{{form.gender}}" bindchange="onGenderChange">
+      <view class="field">
+        <text>性别</text>
+        <view class="picker-value">{{genderOptions[form.gender]}}</view>
+      </view>
+    </picker>
+    <picker mode="date" value="{{form.birthday}}" bindchange="onBirthdayChange">
+      <view class="field">
+        <text>生日</text>
+        <view class="picker-value">{{form.birthday || '请选择'}}</view>
+      </view>
+    </picker>
+    <button class="primary" loading="{{saving}}" bindtap="saveProfile">保存资料</button>
+  </view>
+
+  <view class="section">
+    <view class="section-title">认证信息</view>
+    <view class="field">
+      <text>真实姓名</text>
+      <input value="{{authForm.realName}}" data-key="realName" bindinput="onAuthInput" placeholder="实名需填写" />
+    </view>
+    <view class="field">
+      <text>证件号</text>
+      <input value="{{authForm.idCard}}" data-key="idCard" bindinput="onAuthInput" placeholder="仅用于认证记录" />
+    </view>
+
+    <view class="auth-card" wx:for="{{authItems}}" wx:key="type">
+      <view class="auth-card-body">
+        <view class="auth-top-row">
+          <view>
+            <view class="auth-title-row">
+              <text class="auth-title">{{item.title}}</text>
+              <text class="auth-status status-{{item.status}}">{{item.statusText}}</text>
+            </view>
+            <view class="auth-desc">{{item.desc}}</view>
+            <view class="auth-remark" wx:if="{{item.remark}}">{{item.remark}}</view>
+          </view>
+          <button
+            class="{{item.authed ? 'done' : 'verify'}}"
+            data-type="{{item.type}}"
+            disabled="{{item.disabled}}"
+            bindtap="submitAuth"
+          >{{item.authed ? item.buttonText : ((item.type === 2 || item.type === 3) && certPhotos[item.type] ? '提交审核' : item.buttonText)}}</button>
+        </view>
+        <!-- 认证拍照指引 -->
+        <view class="auth-tips" wx:if="{{item.tips.length > 0 && !item.authed}}">
+          <view class="auth-tips-title">拍照要求：</view>
+          <view class="auth-tips-list">
+            <view class="auth-tip-item" wx:for="{{item.tips}}" wx:for-item="tip" wx:key="*this">
+              <text class="auth-tip-dot">●</text>
+              <text>{{tip}}</text>
+            </view>
+          </view>
+        </view>
+        <!-- 认证照片预览 -->
+        <view class="cert-photo" wx:if="{{(item.type === 2 || item.type === 3) && !item.authed && certPhotos[item.type]}}">
+          <image class="cert-photo-img" src="{{certPhotos[item.type]}}" mode="aspectFill"></image>
+          <view class="cert-photo-actions">
+            <text class="cert-photo-status">✓ 照片已上传</text>
+            <view class="cert-photo-btns">
+              <text class="cert-photo-remove" data-type="{{item.type}}" bindtap="removeCertPhoto">重拍</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

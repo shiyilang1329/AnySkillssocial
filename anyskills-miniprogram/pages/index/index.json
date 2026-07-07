@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "首页",
+  "usingComponents": {
+    "demand-card": "/components/demand-card/demand-card",
+    "service-card": "/components/service-card/service-card"
+  }
+}

@@ -1,0 +1,93 @@
+/* 流水详情 */
+.page {
+  min-height: 100vh;
+  background: #f5f6fa;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+.panel {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.summary {
+  text-align: center;
+  padding: 16rpx 0 34rpx;
+  border-bottom: 1rpx solid #f3f4f6;
+  margin-bottom: 24rpx;
+}
+
+.type {
+  font-size: 28rpx;
+  color: #6b7280;
+}
+
+.amount {
+  font-size: 56rpx;
+  font-weight: 800;
+  margin-top: 12rpx;
+}
+
+.amount.income {
+  color: #059669;
+}
+
+.amount.expense {
+  color: #ef4444;
+}
+
+.biz {
+  font-size: 25rpx;
+  color: #9ca3af;
+  margin-top: 8rpx;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 24rpx;
+  font-size: 27rpx;
+  color: #1f2937;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f3f4f6;
+}
+
+.row text:first-child {
+  color: #9ca3af;
+  flex: 0 0 auto;
+}
+
+.row text:last-child {
+  text-align: right;
+  word-break: break-all;
+}
+
+.remark {
+  margin-top: 24rpx;
+  background: #f9fafb;
+  border-radius: 12rpx;
+  padding: 20rpx;
+}
+
+.remark text {
+  font-size: 25rpx;
+  color: #9ca3af;
+}
+
+.remark view {
+  font-size: 27rpx;
+  color: #1f2937;
+  line-height: 1.55;
+  margin-top: 10rpx;
+}
+
+.loading,
+.empty {
+  text-align: center;
+  color: #9ca3af;
+  font-size: 27rpx;
+  padding: 120rpx 0;
+}

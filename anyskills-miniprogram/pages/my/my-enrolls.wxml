@@ -1,0 +1,99 @@
+<!-- pages/my/my-enrolls.wxml -->
+<view class="container">
+  <!-- 状态筛选 -->
+  <view class="filter-bar">
+    <view
+      class="filter-item {{currentStatus === item.value ? 'active' : ''}}"
+      wx:for="{{statusOptions}}"
+      wx:key="value"
+      bindtap="changeStatus"
+      data-status="{{item.value}}"
+    >
+      {{item.label}}
+    </view>
+  </view>
+
+  <!-- 报名列表 -->
+  <view class="enroll-list">
+    <view class="enroll-card" wx:for="{{enrollList}}" wx:key="id">
+      <!-- 审核状态标签 -->
+      <view class="status-badge status-{{item.status}}">
+        {{item.statusText}}
+      </view>
+
+      <!-- 需求信息 -->
+      <view class="demand-info" bindtap="viewDemand" data-demand-id="{{item.demandId}}">
+        <text class="demand-title">{{item.demandTitle}}</text>
+        <view class="demand-detail">
+          <text class="detail-item">悬赏：¥{{item.rewardAmount}}</text>
+          <text class="detail-item">{{item.serviceTime}}</text>
+        </view>
+        <text class="demand-address">📍 {{item.serviceAddress}}</text>
+      </view>
+
+      <!-- 报名信息 -->
+      <view class="enroll-info">
+        <view class="info-row">
+          <text class="label">报名时间：</text>
+          <text class="value">{{item.createTime}}</text>
+        </view>
+        <view class="info-row" wx:if="{{item.status === 1 || item.status === 2}}">
+          <text class="label">审核时间：</text>
+          <text class="value">{{item.auditTime}}</text>
+        </view>
+      </view>
+
+      <!-- 面试福利提示 -->
+      <view class="interview-tip" wx:if="{{item.interviewPaid === 1}}">
+        <text class="icon">🎁</text>
+        <text class="text">已获得面试福利 ¥{{item.interviewAmount}}</text>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="enroll-actions">
+        <!-- 待审核状态 -->
+        <view wx:if="{{item.status === 0}}" class="action-buttons">
+          <button class="btn-action secondary" bindtap="viewDemand" data-demand-id="{{item.demandId}}">
+            查看需求
+          </button>
+          <button class="btn-action danger" bindtap="cancelEnroll" data-id="{{item.id}}">
+            取消报名
+          </button>
+        </view>
+
+        <!-- 已通过状态 -->
+        <view wx:if="{{item.status === 1}}" class="action-buttons">
+          <button class="btn-action secondary" bindtap="viewDemand" data-demand-id="{{item.demandId}}">
+            查看需求
+          </button>
+          <button class="btn-action" bindtap="viewOrder" data-order-id="{{item.orderId}}">
+            查看订单
+          </button>
+        </view>
+
+        <!-- 已拒绝状态 -->
+        <view wx:if="{{item.status === 2 || item.status === 3}}" class="action-buttons">
+          <button class="btn-action secondary" bindtap="viewDemand" data-demand-id="{{item.demandId}}">
+            查看需求
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty" wx:if="{{enrollList.length === 0 && !loading && !refreshing}}">
+      <text class="empty-icon">📝</text>
+      <text class="empty-text">暂无报名记录</text>
+      <button class="btn-browse" bindtap="goBrowse">
+        去抢单大厅
+      </button>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{enrollList.length > 0}}">
+      <text wx:if="{{loading}}">加载中...</text>
+      <text wx:elif="{{!hasMore}}">没有更多了</text>
+      <text wx:else>上拉加载更多</text>
+    </view>
+  </view>
+</view>

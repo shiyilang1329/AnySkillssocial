@@ -1,0 +1,25 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="loading">加载中...</view>
+
+  <view wx:if="{{!loading && flow.id}}" class="panel">
+    <view class="summary">
+      <view class="type">{{flow.flowTypeText}}</view>
+      <view class="amount {{flow.amountClass}}">{{flow.amountText}}</view>
+      <view class="biz">{{flow.bizTypeText}}</view>
+    </view>
+
+    <view class="row"><text>流水编号</text><text>{{flow.flowNo}}</text></view>
+    <view class="row"><text>账户类型</text><text>{{flow.accountTypeText}}</text></view>
+    <view class="row"><text>发生金额</text><text>{{flow.amountText}}</text></view>
+    <view class="row"><text>账户余额</text><text>{{flow.balanceText}}</text></view>
+    <view class="row"><text>业务类型</text><text>{{flow.bizTypeText}}</text></view>
+    <view class="row"><text>关联单号</text><text>{{flow.refId || '-'}}</text></view>
+    <view class="row"><text>发生时间</text><text>{{flow.createTimeText}}</text></view>
+    <view class="remark" wx:if="{{flow.remark}}">
+      <text>备注</text>
+      <view>{{flow.remark}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{!loading && !flow.id}}" class="empty">未找到流水记录</view>
+</view>

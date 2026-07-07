@@ -1,0 +1,362 @@
+.page {
+  min-height: 100vh;
+  padding: 24rpx;
+  background: #f5f6fa;
+  box-sizing: border-box;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  border-radius: 20rpx;
+  padding: 32rpx 28rpx;
+  margin-bottom: 20rpx;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 普通用户（默认紫色） */
+.head-default {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  box-shadow: 0 8rpx 24rpx rgba(99, 102, 241, 0.25);
+}
+
+/* 白银会员 */
+.head-silver {
+  background: linear-gradient(135deg, #C0C0C0 0%, #E8E8E8 40%, #A0A0A0 100%);
+  box-shadow: 0 8rpx 24rpx rgba(120, 120, 120, 0.25);
+}
+
+/* 黄金会员 */
+.head-gold {
+  background: linear-gradient(135deg, #D4A020 0%, #FFE066 40%, #B8860B 100%);
+  box-shadow: 0 8rpx 24rpx rgba(180, 130, 20, 0.30);
+}
+
+/* 黑金会员 */
+.head-black {
+  background: linear-gradient(135deg, #3A3A3A 0%, #1A1A1A 100%);
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.35);
+  border: 1rpx solid rgba(255,215,0,0.15);
+}
+
+.level {
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.expire {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.rights {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12rpx;
+  margin-bottom: 22rpx;
+}
+
+.rights view {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 20rpx 8rpx;
+  text-align: center;
+  box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.rights text {
+  display: block;
+  color: #6366f1;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.rights label {
+  display: block;
+  margin-top: 8rpx;
+  color: #7a8299;
+  font-size: 22rpx;
+}
+
+/* ============================================================
+   会员卡 — 金属质感奢华设计
+   ============================================================ */
+
+/* --- 卡片基础 --- */
+.card {
+  border-radius: 32rpx;
+  padding: 52rpx 44rpx 44rpx;
+  margin-bottom: 36rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+/* --- 卡片装饰：右上角金属光泽 --- */
+.card::before {
+  content: '';
+  position: absolute;
+  width: 400rpx;
+  height: 400rpx;
+  border-radius: 50%;
+  top: -150rpx;
+  right: -100rpx;
+  pointer-events: none;
+}
+.card-silver::before { background: radial-gradient(circle, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0) 60%); }
+.card-gold::before   { background: radial-gradient(circle, rgba(255,248,200,0.70) 0%, rgba(255,248,200,0) 55%); }
+.card-black::before  { background: radial-gradient(circle, rgba(255,215,0,0.18) 0%, rgba(255,215,0,0) 55%); }
+
+/* --- 白银：铂金拉丝质感 --- */
+.card-silver {
+  background: linear-gradient(145deg,
+    #BABABA 0%, #E8E8E8 22%, #F8F8F8 35%, #D0D0D0 55%, #A8A8A8 100%);
+  color: #2A2A2A;
+  box-shadow:
+    0 4rpx 0 0 rgba(255,255,255,0.5) inset,
+    0 -2rpx 0 0 rgba(0,0,0,0.06) inset,
+    0 12rpx 40rpx rgba(100,100,100,0.20);
+  border: 2rpx solid rgba(255,255,255,0.6);
+}
+
+/* --- 黄金：浓郁金卡 --- */
+.card-gold {
+  background: linear-gradient(145deg,
+    #C8960C 0%, #FFD966 20%, #FFF0A0 35%, #E8B830 55%, #A07808 100%);
+  color: #3A2400;
+  box-shadow:
+    0 4rpx 0 0 rgba(255,255,255,0.4) inset,
+    0 -2rpx 0 0 rgba(0,0,0,0.08) inset,
+    0 12rpx 40rpx rgba(160,120,10,0.28);
+  border: 2rpx solid rgba(255,240,180,0.5);
+}
+
+/* --- 黑金：至尊黑曜石 --- */
+.card-black {
+  background: linear-gradient(145deg,
+    #3D3D3D 0%, #2A2A2A 25%, #1A1A1A 55%, #0E0E0E 100%);
+  color: #EDEDED;
+  box-shadow:
+    0 4rpx 0 0 rgba(255,215,0,0.08) inset,
+    0 -2rpx 0 0 rgba(0,0,0,0.3) inset,
+    0 16rpx 48rpx rgba(0,0,0,0.45);
+  border: 2rpx solid rgba(255,215,0,0.18);
+}
+
+/* --- 头部区域 --- */
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 32rpx;
+  position: relative;
+}
+
+.card-head-left {
+  flex: 1;
+}
+
+/* 徽章 */
+.card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6rpx;
+  font-size: 20rpx;
+  font-weight: 700;
+  padding: 8rpx 20rpx;
+  border-radius: 10rpx;
+  margin-bottom: 18rpx;
+  letter-spacing: 4rpx;
+}
+.card-badge-silver { background: rgba(0,0,0,0.08); color: #444; border: 1rpx solid rgba(0,0,0,0.06); }
+.card-badge-gold   { background: rgba(90,55,0,0.10); color: #5A3700; border: 1rpx solid rgba(90,55,0,0.08); }
+.card-badge-black  { background: rgba(255,215,0,0.14); color: #FFD700; border: 1rpx solid rgba(255,215,0,0.12); }
+
+.badge-dot {
+  font-size: 16rpx;
+}
+
+/* 标题 */
+.card-title {
+  font-size: 44rpx;
+  font-weight: 800;
+  letter-spacing: 6rpx;
+  line-height: 1.2;
+  margin-bottom: 10rpx;
+}
+
+/* 副标题 */
+.card-desc {
+  font-size: 24rpx;
+  opacity: 0.80;
+  letter-spacing: 1rpx;
+  line-height: 1.4;
+}
+
+/* 右侧图标 */
+.card-icon-wrap {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-left: 20rpx;
+}
+.card-icon-silver {
+  background: linear-gradient(135deg, rgba(255,255,255,0.5) 0%, rgba(0,0,0,0.06) 100%);
+  border: 1rpx solid rgba(255,255,255,0.4);
+}
+.card-icon-gold {
+  background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(90,55,0,0.08) 100%);
+  border: 1rpx solid rgba(255,240,180,0.3);
+}
+.card-icon-black {
+  background: linear-gradient(135deg, rgba(255,215,0,0.15) 0%, rgba(255,215,0,0.05) 100%);
+  border: 1rpx solid rgba(255,215,0,0.12);
+}
+
+.card-icon-label {
+  font-size: 24rpx;
+  font-weight: 800;
+  letter-spacing: 2rpx;
+}
+.card-silver .card-icon-label { color: #444; }
+.card-gold   .card-icon-label { color: #5A3700; }
+.card-black  .card-icon-label { color: #FFD700; }
+
+/* --- 权益列表 --- */
+.card-benefits {
+  position: relative;
+  padding: 28rpx 0;
+  border-top: 1rpx solid rgba(255,255,255,0.18);
+  margin-bottom: 8rpx;
+}
+
+.card-black .card-benefits {
+  border-top-color: rgba(255,215,0,0.12);
+}
+
+.benefit-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 10rpx 0;
+}
+
+.benefit-check {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.card-silver .benefit-check { background: rgba(46,125,50,0.15); }
+.card-gold   .benefit-check { background: rgba(90,60,0,0.12); }
+.card-black  .benefit-check { background: rgba(255,215,0,0.12); }
+
+.benefit-check-icon {
+  font-size: 20rpx;
+  font-weight: 900;
+}
+.card-silver .benefit-check-icon { color: #2E7D32; }
+.card-gold   .benefit-check-icon { color: #5A3E00; }
+.card-black  .benefit-check-icon { color: #FFD700; }
+
+.benefit-text {
+  font-size: 26rpx;
+  line-height: 1.5;
+  opacity: 1;
+}
+
+/* --- 底栏 --- */
+.card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  padding-top: 20rpx;
+}
+
+/* 价格 */
+.card-price-wrap {
+  display: flex;
+  align-items: baseline;
+}
+
+.card-price-symbol {
+  font-size: 30rpx;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.card-price-num {
+  font-size: 58rpx;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -2rpx;
+}
+
+.card-price-unit {
+  font-size: 22rpx;
+  opacity: 0.70;
+  margin-left: 6rpx;
+  font-weight: 500;
+}
+
+.card-black .card-price-symbol,
+.card-black .card-price-num { color: #FFD700; }
+.card-black .card-price-unit { color: rgba(255,215,0,0.5); }
+
+/* --- 按钮：金属质感 --- */
+.card-cta {
+  min-width: 220rpx;
+  height: 84rpx;
+  line-height: 84rpx;
+  border-radius: 42rpx;
+  color: #fff;
+  font-size: 26rpx;
+  font-weight: 700;
+  margin: 0;
+  padding: 0 48rpx;
+  border: none;
+  letter-spacing: 4rpx;
+  position: relative;
+}
+
+.card-cta::after {
+  border: none;
+}
+
+.card-cta-silver {
+  background: linear-gradient(135deg, #888 0%, #CCC 45%, #999 55%, #666 100%);
+  color: #fff;
+  box-shadow: 0 6rpx 20rpx rgba(100,100,100,0.35);
+}
+
+.card-cta-gold {
+  background: linear-gradient(135deg, #8B6914 0%, #D4A830 45%, #E8C850 55%, #8B6914 100%);
+  color: #fff;
+  box-shadow: 0 6rpx 20rpx rgba(140,100,10,0.35);
+}
+
+.card-cta-black {
+  background: linear-gradient(135deg, #FFD700 0%, #FFE866 45%, #FFD700 55%, #C8A000 100%);
+  color: #1A1A1A;
+  box-shadow: 0 6rpx 24rpx rgba(200,165,0,0.35);
+}
+
+.card-cta[disabled] {
+  background: #666 !important;
+  color: rgba(255,255,255,0.4) !important;
+  box-shadow: none !important;
+  opacity: 0.5;
+}

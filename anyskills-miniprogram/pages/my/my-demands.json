@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "我发布的需求",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 50,
+  "usingComponents": {}
+}

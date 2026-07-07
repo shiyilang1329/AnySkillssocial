@@ -1,0 +1,14 @@
+<view class="card" bindtap="onTap">
+  <view class="avatar">{{item.avatarText}}</view>
+  <view class="body">
+    <view class="title">{{item.title}}</view>
+    <view class="name">{{item.nickname || item.userNickname}}</view>
+    <view wx:if="{{item.tags && item.tags.length}}" class="tags">
+      <text wx:for="{{item.tags}}" wx:key="*this">{{item}}</text>
+    </view>
+  </view>
+  <view class="price-col">
+    <text class="price-symbol">¥</text>
+    <text class="price-value">{{item.price}}</text>
+  </view>
+</view>

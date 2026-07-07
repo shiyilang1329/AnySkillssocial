@@ -1,0 +1,21 @@
+<view class="card" bindtap="onTap">
+  <view class="avatar-wrap">
+    <image wx:if="{{item.avatar}}" class="avatar-img" src="{{item.avatar}}" mode="aspectFill"></image>
+    <view wx:else class="avatar">{{item.avatarText}}</view>
+  </view>
+  <view class="body">
+    <view class="title">{{item.nickname}}</view>
+    <view class="sub-row">
+      <text class="member-tag">{{item.memberLevelText}}</text>
+      <text class="dot">·</text>
+      <text class="auth-text">{{item.authText}}</text>
+    </view>
+    <view class="credit-row">
+      <text class="credit-icon">⭐</text>
+      <text class="credit-text">信用分 {{item.creditScore || 100}}</text>
+    </view>
+  </view>
+  <view class="arrow-wrap">
+    <text class="arrow">›</text>
+  </view>
+</view>

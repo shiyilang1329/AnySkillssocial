@@ -1,0 +1,27 @@
+# Build outputs
+target/
+*.class
+*.jar
+*.war
+
+# Runtime uploads and local data
+anyskills-backend/anyskills-api/uploads/
+logs/
+*.log
+
+# Frontend dependencies and build outputs
+node_modules/
+dist/
+unpackage/
+
+# Local IDE and OS files
+.idea/
+.vscode/
+.codex-analysis/
+.DS_Store
+Thumbs.db
+
+# Local verification screenshots
+screenshot_*.png
+test_*.png
+withdraw_review_page.png

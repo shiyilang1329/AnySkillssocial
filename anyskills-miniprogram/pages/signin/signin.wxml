@@ -1,0 +1,159 @@
+<!-- pages/signin/signin.wxml -->
+<view class="container">
+  <!-- 加载中 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 主内容 -->
+  <view wx:if="{{!loading}}">
+    <!-- 顶部用户信息 -->
+    <view class="header">
+      <image class="avatar" src="{{userInfo.avatar}}" mode="aspectFill"></image>
+      <view class="user-info">
+        <text class="nickname">{{userInfo.nickname}}</text>
+        <text class="level">{{userInfo.memberLevelText || '普通用户'}}</text>
+      </view>
+    </view>
+
+    <!-- 签到状态卡片 -->
+    <view class="card status-card">
+      <view class="status-main">
+        <view class="status-icon">
+          <text wx:if="{{signInInfo.hasSigned}}">✓</text>
+          <text wx:else>📅</text>
+        </view>
+        <view class="status-info">
+          <text class="status-text">
+            {{signInInfo.hasSigned ? '今日已签到' : '今日未签到'}}
+          </text>
+          <text class="status-days">已连续签到 {{signInInfo.continuousDays}} 天</text>
+          <text class="status-auth" wx:if="{{userInfo.realNameAuth !== 1}}">完成实名认证后可签到</text>
+        </view>
+      </view>
+
+      <button
+        class="btn-signin"
+        bindtap="signIn"
+        disabled="{{signInInfo.hasSigned}}"
+      >
+        {{signInInfo.hasSigned ? '已签到' : '立即签到'}}
+      </button>
+    </view>
+
+    <!-- 签到日历 -->
+    <view class="card calendar-card">
+      <view class="calendar-header">
+        <button class="btn-month" bindtap="changeMonth" data-type="prev">
+          ‹
+        </button>
+        <text class="month-text">{{currentYear}}年{{currentMonth}}月</text>
+        <button class="btn-month" bindtap="changeMonth" data-type="next">
+          ›
+        </button>
+      </view>
+
+      <view class="calendar">
+        <!-- 星期标题 -->
+        <view class="week-header">
+          <text class="week-day">日</text>
+          <text class="week-day">一</text>
+          <text class="week-day">二</text>
+          <text class="week-day">三</text>
+          <text class="week-day">四</text>
+          <text class="week-day">五</text>
+          <text class="week-day">六</text>
+        </view>
+
+        <!-- 日期网格 -->
+        <view class="calendar-grid">
+          <view
+            class="calendar-day {{item.type}} {{item.signed ? 'signed' : ''}}"
+            style="{{item.gridColumnStart ? 'grid-column-start:' + item.gridColumnStart : ''}}"
+            wx:for="{{calendarDays}}"
+            wx:key="index"
+          >
+            <text class="day-number">{{item.date}}</text>
+            <text class="day-check" wx:if="{{item.signed}}">✓</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 权益余额 -->
+    <view class="card rights-card">
+      <view class="card-title">我的权益</view>
+
+      <view class="rights-list">
+        <view class="right-item">
+          <view class="right-icon">📝</view>
+          <view class="right-info">
+            <text class="right-label">发布机会</text>
+            <text class="right-value">{{rights.publishCount || 0}}</text>
+          </view>
+        </view>
+
+        <view class="right-item">
+          <view class="right-icon">👀</view>
+          <view class="right-info">
+            <text class="right-label">浏览次数</text>
+            <text class="right-value">{{userInfo.memberLevel >= 1 ? '不限' : (rights.browseCount || 0)}}</text>
+          </view>
+        </view>
+
+        <view class="right-item">
+          <view class="right-icon">🔓</view>
+          <view class="right-info">
+            <text class="right-label">解锁次数</text>
+            <text class="right-value">{{userInfo.memberLevel >= 3 ? '不限' : (rights.unlockCount || 0)}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 签到奖励规则 -->
+    <view class="card rules-card">
+      <view class="card-title">签到奖励规则</view>
+
+      <view class="rules-list">
+        <view class="rule-item" wx:for="{{rewardRules}}" wx:key="index">
+          <view class="rule-days">
+            <text class="days-number">{{item.days}}</text>
+            <text class="days-unit">天</text>
+          </view>
+          <view class="rule-reward">
+            <text class="reward-text">{{item.reward}}</text>
+          </view>
+          <view class="rule-check" wx:if="{{signInInfo.continuousDays >= item.days}}">
+            ✓
+          </view>
+        </view>
+      </view>
+
+      <view class="rules-tip">
+        <text class="tip-icon">💡</text>
+        <text class="tip-text">连续签到满7天可获得1次联系方式解锁机会，中断后重新计算</text>
+      </view>
+    </view>
+
+    <!-- 签到统计 -->
+    <view class="card stats-card">
+      <view class="card-title">签到统计</view>
+
+      <view class="stats-list">
+        <view class="stat-item">
+          <text class="stat-value">{{signInInfo.continuousDays}}</text>
+          <text class="stat-label">连续签到</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{signInInfo.daysToReward}}</text>
+          <text class="stat-label">距7天奖励</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{signInRecords.length}}</text>
+          <text class="stat-label">本月签到</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

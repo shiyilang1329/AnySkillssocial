@@ -1,0 +1,134 @@
+<!-- pages/demand/detail.wxml -->
+<view class="container">
+  <!-- 加载中 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 详情内容 -->
+  <view wx:if="{{!loading}}">
+    <!-- 顶部banner -->
+    <view class="banner" wx:if="{{demand.images.length > 0}}">
+      <image src="{{demand.images[0]}}" mode="aspectFill" data-url="{{demand.images[0]}}" bindtap="previewImage"></image>
+    </view>
+
+    <!-- 需求信息卡片 -->
+    <view class="card demand-info">
+      <!-- 标题和置顶标签 -->
+      <view class="title-row">
+        <text class="title">{{demand.title}}</text>
+        <view class="top-tag" wx:if="{{demand.isTop}}">置顶</view>
+      </view>
+
+      <!-- 悬赏金额 -->
+      <view class="reward">
+        <text class="amount">¥{{demand.rewardAmount}}</text>
+        <text class="label">悬赏金额</text>
+      </view>
+
+      <!-- 面试福利 -->
+      <view class="interview" wx:if="{{demand.interviewEnabled}}">
+        <text class="icon">🎁</text>
+        <text class="text">面试福利 ¥{{demand.interviewAmount}}</text>
+        <text class="tip">（首位报名者免费获得）</text>
+      </view>
+
+      <!-- 需求类型和分类 -->
+      <view class="tags">
+        <text class="tag">{{demand.demandTypeName}}</text>
+        <text class="tag">{{demand.categoryName}}</text>
+      </view>
+
+      <!-- 基本信息 -->
+      <view class="info-list">
+        <view class="info-item">
+          <text class="label">服务时间</text>
+          <text class="value">{{demand.serviceTime}}</text>
+        </view>
+        <view class="info-item">
+          <text class="label">服务地址</text>
+          <text class="value">{{demand.serviceAddress}}</text>
+          <text class="link" bindtap="viewLocation">📍 查看位置</text>
+        </view>
+        <view class="info-item">
+          <text class="label">服务时长</text>
+          <text class="value">{{demand.serviceDuration}}小时</text>
+        </view>
+        <view class="info-item">
+          <text class="label">报名人数</text>
+          <text class="value">{{demand.enrollCount}}/{{demand.enrollLimit || '不限'}}</text>
+        </view>
+      </view>
+
+      <!-- 需求描述 -->
+      <view class="description">
+        <view class="section-title">需求描述</view>
+        <text class="content">{{demand.content}}</text>
+      </view>
+
+      <view class="demand-images" wx:if="{{demand.images.length > 1}}">
+        <image
+          wx:for="{{demand.images}}"
+          wx:key="*this"
+          src="{{item}}"
+          mode="aspectFill"
+          data-url="{{item}}"
+          bindtap="previewImage"
+        ></image>
+      </view>
+
+      <!-- 要求 -->
+      <view class="requirements" wx:if="{{demand.requirements}}">
+        <view class="section-title">服务要求</view>
+        <view class="requirement-item" wx:if="{{demand.gender}}">
+          <text class="label">性别要求：</text>
+          <text class="value">{{demand.gender === 1 ? '男' : demand.gender === 2 ? '女' : '不限'}}</text>
+        </view>
+        <view class="requirement-item" wx:if="{{demand.minAge || demand.maxAge}}">
+          <text class="label">年龄要求：</text>
+          <text class="value">{{demand.minAge}}-{{demand.maxAge}}岁</text>
+        </view>
+        <view class="requirement-item" wx:if="{{demand.skillTags}}">
+          <text class="label">技能标签：</text>
+          <text class="skill-tag" wx:for="{{demand.skillTags}}" wx:key="index">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 发布者信息 -->
+    <view class="card publisher-info">
+      <view class="section-title">发布者</view>
+      <view class="publisher">
+        <image class="avatar" src="{{publisher.avatar}}" mode="aspectFill"></image>
+        <view class="info">
+          <text class="nickname">{{publisher.nickname}}</text>
+          <view class="level">
+            <text class="level-tag">{{publisher.memberLevelText}}</text>
+            <text class="credit">信用分：{{publisher.creditScore}}</text>
+          </view>
+        </view>
+        <button class="btn-contact" bindtap="callPhone" wx:if="{{publisher.phone}}">
+          联系TA
+        </button>
+      </view>
+    </view>
+
+    <!-- 底部操作栏 -->
+    <view class="footer">
+      <view class="actions">
+        <view class="action-btn {{isFavorited ? 'favorited' : ''}}" bindtap="toggleCollect">
+          <text class="icon">{{isFavorited ? '★' : '☆'}}</text>
+          <text class="text">{{isFavorited ? '已收藏' : '收藏'}}</text>
+        </view>
+        <view class="action-btn" open-type="share">
+          <text class="icon">📤</text>
+          <text class="text">分享</text>
+        </view>
+      </view>
+
+      <button class="btn-enroll" bindtap="goEnroll" disabled="{{!canEnroll || hasEnrolled}}">
+        {{hasEnrolled ? '已报名' : canEnroll ? '立即报名' : '无法报名'}}
+      </button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,66 @@
+<view class="page">
+  <view class="hint-bar">以下为发布后的展示效果预览</view>
+
+  <view class="card" wx:if="{{form}}">
+    <!-- 图片 -->
+    <view class="cover" wx:if="{{images.length > 0}}">
+      <image src="{{images[0].path || images[0].url}}" mode="aspectFill" />
+    </view>
+
+    <!-- 标题 -->
+    <view class="title">{{form.title || '（未填写标题）'}}</view>
+
+    <!-- 金额 -->
+    <view class="reward" wx:if="{{form.rewardAmount !== '' && form.rewardAmount !== null}}">
+      <text class="amount">{{form.rewardAmount}}</text>
+      <text class="unit">{{rewardUnitText}}</text>
+    </view>
+
+    <!-- 标签 -->
+    <view class="tags">
+      <text class="tag">{{demandTypeText}}</text>
+      <text class="tag" wx:if="{{skillTags.length > 0}}" wx:for="{{skillTags}}" wx:key="index">{{item}}</text>
+    </view>
+
+    <!-- 信息列表 -->
+    <view class="info-list">
+      <view class="info-item" wx:if="{{form.serviceTime}}">
+        <text class="label">服务时间</text>
+        <text class="value">{{form.serviceTime}}</text>
+      </view>
+      <view class="info-item" wx:if="{{form.serviceAddress}}">
+        <text class="label">服务地址</text>
+        <text class="value">{{form.serviceAddress}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">报名人数</text>
+        <text class="value">{{form.enrollLimit || '不限'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">性别限制</text>
+        <text class="value">{{genderText}}</text>
+      </view>
+      <view class="info-item" wx:if="{{form.ageMin || form.ageMax}}">
+        <text class="label">年龄范围</text>
+        <text class="value">{{form.ageMin || '不限'}} ~ {{form.ageMax || '不限'}} 岁</text>
+      </view>
+      <view class="info-item" wx:if="{{form.interviewEnabled === 1}}">
+        <text class="label">面试福利</text>
+        <text class="value highlight">{{form.interviewAmount}} 元</text>
+      </view>
+    </view>
+
+    <!-- 描述 -->
+    <view class="desc-section" wx:if="{{form.content}}">
+      <view class="section-title">需求描述</view>
+      <text class="content">{{form.content}}</text>
+    </view>
+
+    <!-- 更多图片 -->
+    <view class="more-images" wx:if="{{images.length > 1}}">
+      <image wx:for="{{images}}" wx:key="path" wx:if="{{index > 0}}" src="{{item.path || item.url}}" mode="aspectFill" />
+    </view>
+  </view>
+
+  <view class="preview-tip">确认无误后返回发布页点击「提交发布」</view>
+</view>

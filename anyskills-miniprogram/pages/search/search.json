@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "搜索",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "demand-card": "/components/demand-card/demand-card",
+    "service-card": "/components/service-card/service-card",
+    "user-card": "/components/user-card/user-card"
+  }
+}

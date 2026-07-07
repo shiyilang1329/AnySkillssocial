@@ -1,0 +1,26 @@
+<view class="page">
+  <view class="section">
+    <view class="menu-row" data-url="/pages/mine/profile" bindtap="goPage">
+      <text>个人资料与认证</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="menu-row" data-url="/pages/contact/list" bindtap="goPage">
+      <text>联系方式管理</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="menu-row" data-url="/pages/block/list" bindtap="goPage">
+      <text>拉黑列表</text>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="menu-row" data-url="/pages/help/help" bindtap="goPage">
+      <text>帮助与反馈</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="menu-row danger" bindtap="logout">
+      <text>退出登录</text>
+    </view>
+  </view>
+</view>

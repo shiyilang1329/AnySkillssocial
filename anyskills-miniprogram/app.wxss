@@ -1,0 +1,244 @@
+/* ========================================
+   AnySkills 全局样式 / 设计系统
+   ======================================== */
+
+/* 基础重置 */
+page {
+  min-height: 100vh;
+  background: #f5f6fa;
+  color: #1a1d26;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+button::after {
+  border: none;
+}
+
+view, text, input, textarea {
+  box-sizing: border-box;
+}
+
+image {
+  display: block;
+}
+
+/* 容器 */
+.container {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* ========================================
+   按钮系统
+   ======================================== */
+.btn-primary {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: #fff;
+  border: none;
+  border-radius: 48rpx;
+  padding: 24rpx 60rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  box-shadow: 0 8rpx 24rpx rgba(99, 102, 241, 0.3);
+  letter-spacing: 2rpx;
+}
+
+.btn-primary:active {
+  opacity: 0.85;
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background-color: #f0f1f5;
+  color: #333;
+  border: none;
+  border-radius: 48rpx;
+  padding: 24rpx 60rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.btn-outline {
+  background: transparent;
+  color: #6366f1;
+  border: 2rpx solid #6366f1;
+  border-radius: 48rpx;
+  padding: 24rpx 60rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: #fff;
+  border: none;
+  border-radius: 48rpx;
+  padding: 24rpx 60rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  box-shadow: 0 8rpx 24rpx rgba(239, 68, 68, 0.3);
+}
+
+.btn-sm {
+  padding: 14rpx 32rpx;
+  font-size: 26rpx;
+  border-radius: 32rpx;
+}
+
+.btn-block {
+  width: 100%;
+  display: block;
+}
+
+/* ========================================
+   卡片系统
+   ======================================== */
+.card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 32rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.card-elevated {
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.08);
+}
+
+/* ========================================
+   分割线
+   ======================================== */
+.divider {
+  height: 1rpx;
+  background: linear-gradient(to right, transparent, #e8eaef, transparent);
+  margin: 24rpx 0;
+}
+
+/* ========================================
+   空状态
+   ======================================== */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 40rpx;
+}
+
+.empty-icon {
+  font-size: 96rpx;
+  margin-bottom: 24rpx;
+  opacity: 0.4;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #9ca3af;
+  text-align: center;
+}
+
+/* 兼容旧版 */
+.empty text {
+  font-size: 28rpx;
+  color: #9ca3af;
+}
+
+/* ========================================
+   标签/Badge
+   ======================================== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.badge-primary {
+  background: #eef2ff;
+  color: #6366f1;
+}
+
+.badge-success {
+  background: #ecfdf5;
+  color: #059669;
+}
+
+.badge-warning {
+  background: #fffbeb;
+  color: #d97706;
+}
+
+.badge-danger {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.badge-info {
+  background: #f0fdf4;
+  color: #16a34a;
+}
+
+/* ========================================
+   文字颜色工具
+   ======================================== */
+.text-primary { color: #6366f1; }
+.text-danger { color: #ef4444; }
+.text-success { color: #059669; }
+.text-warning { color: #d97706; }
+.text-muted { color: #9ca3af; }
+.text-secondary { color: #6b7280; }
+
+/* ========================================
+   间距工具
+   ======================================== */
+.mt-sm { margin-top: 12rpx; }
+.mt-md { margin-top: 24rpx; }
+.mt-lg { margin-top: 40rpx; }
+.mb-sm { margin-bottom: 12rpx; }
+.mb-md { margin-bottom: 24rpx; }
+.mb-lg { margin-bottom: 40rpx; }
+.px-md { padding-left: 24rpx; padding-right: 24rpx; }
+.py-md { padding-top: 24rpx; padding-bottom: 24rpx; }
+
+/* ========================================
+   Flex 工具
+   ======================================== */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.flex-1 { flex: 1; }
+.gap-sm { gap: 12rpx; }
+.gap-md { gap: 20rpx; }
+
+/* ========================================
+   加载状态
+   ======================================== */
+.loading-text {
+  text-align: center;
+  color: #9ca3af;
+  padding: 40rpx 0;
+  font-size: 26rpx;
+}
+
+/* ========================================
+   通用页面 padding
+   ======================================== */
+.page {
+  padding: 24rpx;
+}
+
+

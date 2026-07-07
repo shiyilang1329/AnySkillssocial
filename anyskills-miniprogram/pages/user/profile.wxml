@@ -1,0 +1,67 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="loading">加载中...</view>
+
+  <view wx:if="{{!loading}}">
+    <view class="profile-hero">
+      <view class="hero-bg"></view>
+      <view class="hero-content">
+        <image wx:if="{{profile.avatar}}" class="avatar-img" src="{{profile.avatar}}" mode="aspectFill"></image>
+        <view wx:else class="avatar">{{avatarText}}</view>
+        <view class="name-row">
+          <text class="name">{{profile.nickname || '用户'}}</text>
+          <text class="member-badge level-{{profile.memberLevel || 0}}">{{memberLevelText}}</text>
+          <text wx:if="{{profile.realNameAuth === 1}}" class="verified">✓</text>
+        </view>
+        <view class="meta">ID: {{profile.id}} · {{authText}}</view>
+        <view class="stats">
+          <view wx:for="{{stats}}" wx:key="label">
+            <text>{{item.value}}</text>
+            <label>{{item.label}}</label>
+          </view>
+        </view>
+        <view class="hero-actions">
+          <button class="follow-btn {{followed ? 'active' : ''}}" bindtap="toggleFollow">{{followed ? '已关注' : '+ 关注'}}</button>
+          <button class="unlock-btn" bindtap="unlockWechat">¥10 解锁微信</button>
+        </view>
+      </view>
+    </view>
+
+    <view class="trust-card">
+      <view class="asset-tags">
+        <view class="asset-tag {{item.type}}" wx:for="{{authTags}}" wx:key="text">{{item.text}}</view>
+        <view class="asset-tag muted">微信</view>
+        <view class="asset-tag muted">QQ</view>
+        <view class="asset-tag muted">手机</view>
+      </view>
+      <view class="trust-actions">
+        <button bindtap="goChat">私信</button>
+        <button bindtap="trustQuery">诚信查询</button>
+        <button class="{{blocked ? 'light' : 'danger'}}" bindtap="toggleBlock">{{blocked ? '解除拉黑' : '拉黑'}}</button>
+        <button bindtap="reportUser">举报</button>
+      </view>
+    </view>
+
+    <view class="section-title">最近服务</view>
+    <view wx:if="{{services.length === 0}}" class="empty">暂无在售服务</view>
+    <view class="service-card" wx:for="{{services}}" wx:key="id" data-id="{{item.id}}" bindtap="goService">
+      <view class="card-main">
+        <view class="card-title">{{item.title}}</view>
+        <view class="tags">
+          <text wx:for="{{item.tags}}" wx:key="*this">{{item}}</text>
+        </view>
+      </view>
+      <view class="price">¥{{item.priceText}}</view>
+    </view>
+
+    <view class="section-title">最近需求</view>
+    <view wx:if="{{demands.length === 0}}" class="empty">暂无招募需求</view>
+    <view class="demand-card" wx:for="{{demands}}" wx:key="id" data-id="{{item.id}}" bindtap="goDemand">
+      <view class="card-title">{{item.title}}</view>
+      <view class="desc">{{item.serviceAddress || '地址待定'}} · {{item.serviceTimeText}}</view>
+      <view class="bottom">
+        <text class="price">¥{{item.rewardAmount}}</text>
+        <text>{{item.enrollCount || 0}}/{{item.enrollLimit || '不限'}}</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,40 @@
+<view class="container">
+  <view class="favorite-list">
+    <view class="demand-card" wx:for="{{favoriteList}}" wx:key="id">
+      <view class="demand-main" bindtap="viewDetail" data-id="{{item.id}}">
+        <view class="title-row">
+          <text class="title">{{item.title}}</text>
+          <text class="status-tag status-{{item.status}}">{{item.statusText}}</text>
+        </view>
+        <view class="reward">¥{{item.rewardAmount}}</view>
+        <view class="info-row">
+          <text class="label">服务时间</text>
+          <text class="value">{{item.serviceTimeText}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">服务地址</text>
+          <text class="value">{{item.serviceAddress}}</text>
+        </view>
+        <view class="stats">
+          <text>{{item.enrollCount || 0}}人报名</text>
+          <text>{{item.viewCount || 0}}次浏览</text>
+        </view>
+      </view>
+      <view class="actions">
+        <button class="btn secondary" bindtap="viewDetail" data-id="{{item.id}}">查看</button>
+        <button class="btn danger" bindtap="removeFavorite" data-id="{{item.id}}">取消收藏</button>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{favoriteList.length === 0 && !loading && !refreshing}}">
+      <text class="empty-title">暂无收藏</text>
+      <text class="empty-tip">遇到感兴趣的需求，可以先收藏起来。</text>
+    </view>
+
+    <view class="load-more" wx:if="{{favoriteList.length > 0}}">
+      <text wx:if="{{loading}}">加载中...</text>
+      <text wx:elif="{{!hasMore}}">没有更多了</text>
+      <text wx:else>上拉加载更多</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="750" height="340" viewBox="0 0 750 340">
+  <defs>
+    <linearGradient id="g3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#10b981"/>
+      <stop offset="100%" style="stop-color:#06b6d4"/>
+    </linearGradient>
+  </defs>
+  <rect width="750" height="340" rx="24" fill="url(#g3)"/>
+  <text x="375" y="160" text-anchor="middle" fill="white" font-size="48" font-weight="bold" font-family="sans-serif">发布需求攻略</text>
+  <text x="375" y="220" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="28" font-family="sans-serif">一键发布 快速匹配</text>
+</svg>

@@ -1,0 +1,21 @@
+<view class="page">
+  <view class="panel">
+    <view class="title">提交面试视频</view>
+    <view class="hint">上传一段 15 秒以内的视频，发布者审核通过后将自动创建订单。有面试福利的需求会按规则发放积分。</view>
+  </view>
+
+  <view class="panel">
+    <view class="label">面试视频</view>
+    <view class="video-box" bindtap="chooseVideo">
+      <video wx:if="{{videoPath}}" src="{{videoPath}}" controls></video>
+      <view wx:else class="placeholder">点击选择或拍摄视频</view>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="label">留言</view>
+    <textarea value="{{message}}" bindinput="onMessageInput" maxlength="200" placeholder="简单介绍你的经验、时间安排或补充说明" />
+  </view>
+
+  <button class="primary" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submitEnroll">提交报名</button>
+</view>

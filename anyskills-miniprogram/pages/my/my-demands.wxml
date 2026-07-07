@@ -1,0 +1,115 @@
+<!-- pages/my/my-demands.wxml -->
+<view class="container">
+  <!-- 状态筛选 -->
+  <view class="filter-bar">
+    <view
+      class="filter-item {{currentStatus === item.value ? 'active' : ''}}"
+      wx:for="{{statusOptions}}"
+      wx:key="value"
+      bindtap="changeStatus"
+      data-status="{{item.value}}"
+    >
+      {{item.label}}
+    </view>
+  </view>
+
+  <!-- 需求列表 -->
+  <view class="demand-list">
+    <view class="demand-card" wx:for="{{demandList}}" wx:key="id">
+      <!-- 需求头部 -->
+      <view class="demand-header" bindtap="viewDetail" data-id="{{item.id}}">
+        <view class="title-row">
+          <text class="title">{{item.title}}</text>
+          <view class="status-tag status-{{item.status}}">
+            {{item.statusText}}
+          </view>
+        </view>
+        <text class="create-time">发布于 {{item.createTimeText}}</text>
+      </view>
+
+      <!-- 需求信息 -->
+      <view class="demand-body" bindtap="viewDetail" data-id="{{item.id}}">
+        <view class="info-row">
+          <text class="label">悬赏金额：</text>
+          <text class="value price">¥{{item.rewardAmount}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">服务时间：</text>
+          <text class="value">{{item.serviceTimeText}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">服务地址：</text>
+          <text class="value">{{item.serviceAddress}}</text>
+        </view>
+      </view>
+
+      <!-- 报名统计 -->
+      <view class="demand-stats">
+        <view class="stat-item" bindtap="viewEnrollList" data-id="{{item.id}}" data-enroll-count="{{item.enrollCount}}">
+          <text class="icon">👥</text>
+          <text class="text">{{item.enrollCount}}人报名</text>
+        </view>
+        <view class="stat-item">
+          <text class="icon">👁️</text>
+          <text class="text">{{item.viewCount}}次浏览</text>
+        </view>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="demand-actions">
+        <!-- 进行中状态 -->
+        <view wx:if="{{item.status === 1}}" class="action-buttons">
+          <button wx:if="{{item.enrollCount === 0}}" class="btn-action" bindtap="editDemand" data-id="{{item.id}}">
+            编辑
+          </button>
+          <button class="btn-action secondary" bindtap="viewEnrollList" data-id="{{item.id}}" data-enroll-count="{{item.enrollCount}}">
+            查看报名
+          </button>
+          <button class="btn-action danger" loading="{{cancelingId === item.id}}" disabled="{{cancelingId !== null}}" bindtap="cancelDemand" data-id="{{item.id}}">
+            {{cancelingId === item.id ? '取消中' : '取消需求'}}
+          </button>
+        </view>
+
+        <!-- 已满员状态 -->
+        <view wx:if="{{item.status === 2}}" class="action-buttons">
+          <button class="btn-action secondary" bindtap="viewDetail" data-id="{{item.id}}">
+            查看详情
+          </button>
+        </view>
+
+        <!-- 已完成状态 -->
+        <view wx:if="{{item.status === 3}}" class="action-buttons">
+          <button class="btn-action secondary" bindtap="viewDetail" data-id="{{item.id}}">
+            查看详情
+          </button>
+        </view>
+
+        <!-- 已取消状态 -->
+        <view wx:if="{{item.status === 4}}" class="action-buttons">
+          <button class="btn-action secondary" bindtap="viewDetail" data-id="{{item.id}}">
+            查看详情
+          </button>
+          <button class="btn-action" loading="{{deletingId === item.id}}" disabled="{{deletingId !== null}}" bindtap="deleteDemand" data-id="{{item.id}}">
+            {{deletingId === item.id ? '删除中' : '删除'}}
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty" wx:if="{{demandList.length === 0 && !loading && !refreshing}}">
+      <text class="empty-icon">📝</text>
+      <text class="empty-text">暂无发布的需求</text>
+      <button class="btn-publish" bindtap="goPublish">
+        去发布需求
+      </button>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{demandList.length > 0}}">
+      <text wx:if="{{loading}}">加载中...</text>
+      <text wx:elif="{{!hasMore}}">没有更多了</text>
+      <text wx:else>上拉加载更多</text>
+    </view>
+  </view>
+</view>

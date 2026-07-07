@@ -1,0 +1,46 @@
+<view class="page">
+  <view class="panel">
+    <view class="label">服务标题</view>
+    <input data-key="title" value="{{form.title}}" bindinput="onInput" placeholder="例如：活动主持 / 摄影跟拍" />
+
+    <view class="label">服务分类</view>
+    <picker mode="selector" range="{{categories}}" range-key="name" bindchange="onCategoryChange">
+      <view class="picker-value">{{selectedCategoryName}}</view>
+    </picker>
+
+    <view class="label">服务价格</view>
+    <view class="price-row">
+      <input type="digit" data-key="price" value="{{form.price}}" bindinput="onInput" placeholder="请输入价格" />
+      <input class="unit" data-key="priceUnit" value="{{form.priceUnit}}" bindinput="onInput" placeholder="次" />
+    </view>
+
+    <view class="label">服务区域</view>
+    <view class="location-row">
+      <input data-key="serviceArea" value="{{form.serviceArea}}" bindinput="onInput" placeholder="请输入或选择区域" />
+      <button bindtap="chooseLocation">定位</button>
+    </view>
+
+    <view class="label">服务标签</view>
+    <input data-key="tagText" value="{{form.tagText}}" bindinput="onInput" placeholder="主持,摄影,官方认证" />
+
+    <view class="label">服务描述</view>
+    <textarea data-key="content" value="{{form.content}}" bindinput="onInput" placeholder="介绍服务内容、适合场景、可服务时间等" />
+
+    <view class="label">服务图片</view>
+    <view class="image-grid">
+      <view class="image-item" wx:for="{{images}}" wx:key="path">
+        <image src="{{item.path}}" mode="aspectFill" data-index="{{index}}" bindtap="previewImage" />
+        <view class="uploading" wx:if="{{item.uploading}}">上传中</view>
+        <view class="remove" data-index="{{index}}" bindtap="removeImage">×</view>
+      </view>
+      <view class="add-image" wx:if="{{images.length < 6}}" bindtap="chooseImages">
+        <text class="plus">+</text>
+        <text>添加图片</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="hint">{{mode === 'edit' ? '保存后服务信息会同步更新；已下架服务仍需手动上架后才会展示。' : '服务发布后会进入服务广场展示；联系方式与下单规则由平台统一控制。'}}</view>
+
+  <button class="primary" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submit">{{submitting ? '提交中' : mode === 'edit' ? '保存修改' : '提交发布'}}</button>
+</view>

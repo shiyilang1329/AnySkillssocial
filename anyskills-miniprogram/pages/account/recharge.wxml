@@ -1,0 +1,10 @@
+<view class="page">
+  <view class="panel">
+    <view class="label">充值金额</view>
+    <view class="quick">
+      <view wx:for="{{amounts}}" wx:key="*this" class="chip {{amount == item ? 'active' : ''}}" data-amount="{{item}}" bindtap="pickAmount">{{item}} 元</view>
+    </view>
+    <input type="digit" value="{{amount}}" bindinput="onAmountInput" placeholder="自定义金额" />
+  </view>
+  <button class="primary" loading="{{submitting}}" bindtap="submit">确认充值</button>
+</view>

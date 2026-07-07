@@ -1,0 +1,37 @@
+<view class="page">
+  <view class="panel">
+    <view class="label">评分</view>
+    <view class="stars">
+      <text wx:for="{{[1,2,3,4,5]}}" wx:key="*this" data-score="{{item}}" bindtap="pickScore" class="{{score >= item ? 'on' : ''}}">★</text>
+    </view>
+  </view>
+  <view class="panel">
+    <view class="label">评价内容</view>
+    <textarea value="{{content}}" bindinput="onContentInput" maxlength="500" placeholder="说说这次服务体验" />
+  </view>
+  <view class="panel option-row">
+    <view>
+      <view class="option-title">匿名评价</view>
+      <view class="option-desc">开启后，对方只能看到匿名用户</view>
+    </view>
+    <switch checked="{{anonymous === 1}}" bindchange="toggleAnonymous" />
+  </view>
+  <view class="panel">
+    <view class="image-head">
+      <view class="label">评价图片</view>
+      <text>{{images.length}}/6</text>
+    </view>
+    <view class="image-grid">
+      <view class="image-item" wx:for="{{images}}" wx:key="path">
+        <image src="{{item.path}}" mode="aspectFill" data-index="{{index}}" bindtap="previewImage" />
+        <view class="uploading" wx:if="{{item.uploading}}">上传中</view>
+        <view class="remove" data-index="{{index}}" bindtap="removeImage">×</view>
+      </view>
+      <view class="add-image" wx:if="{{images.length < 6}}" bindtap="chooseImages">
+        <text class="plus">+</text>
+        <text>添加图片</text>
+      </view>
+    </view>
+  </view>
+  <button class="primary" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submit">{{submitting ? '提交中' : '提交评价'}}</button>
+</view>

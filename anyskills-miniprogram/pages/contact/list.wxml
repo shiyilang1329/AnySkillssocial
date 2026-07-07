@@ -1,0 +1,32 @@
+<view class="page">
+  <view class="form-panel">
+    <view class="field">
+      <text>类型</text>
+      <picker mode="selector" range="{{typeLabels}}" value="{{form.contactTypeIndex}}" bindchange="onTypeChange">
+        <view class="picker-value">{{form.contactTypeText}}</view>
+      </picker>
+    </view>
+    <view class="field">
+      <text>内容</text>
+      <input value="{{form.contactValue}}" bindinput="onValueInput" placeholder="填写微信号、QQ、手机号或与你APP号" />
+    </view>
+    <view class="form-actions">
+      <button wx:if="{{editing}}" class="ghost" bindtap="resetForm">取消</button>
+      <button class="primary" bindtap="save">{{editing ? '保存修改' : '新增联系方式'}}</button>
+    </view>
+  </view>
+
+  <view wx:if="{{list.length === 0 && !loading}}" class="empty">暂无联系方式</view>
+
+  <view class="contact-card" wx:for="{{list}}" wx:key="id">
+    <view class="contact-main">
+      <view class="type">{{item.contactTypeText}}</view>
+      <view class="value">{{item.contactValue}}</view>
+    </view>
+    <view class="actions">
+      <button class="light" data-value="{{item.contactValue}}" bindtap="copy">复制</button>
+      <button class="light" data-id="{{item.id}}" bindtap="edit">编辑</button>
+      <button class="danger" data-id="{{item.id}}" bindtap="remove">删除</button>
+    </view>
+  </view>
+</view>

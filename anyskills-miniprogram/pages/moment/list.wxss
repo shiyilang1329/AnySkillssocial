@@ -1,0 +1,186 @@
+.page {
+  min-height: 100vh;
+  background: #f5f6fa;
+  padding-bottom: 40rpx;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 24rpx;
+  background: #fff;
+  border-bottom: 1rpx solid #edf0f5;
+}
+
+.title {
+  color: #1f2937;
+  font-size: 36rpx;
+  font-weight: 800;
+}
+
+.sub {
+  margin-top: 6rpx;
+  color: #8a92a3;
+  font-size: 24rpx;
+}
+
+.topbar button {
+  width: 132rpx;
+  height: 64rpx;
+  line-height: 64rpx;
+  border-radius: 999rpx;
+  background: #25b96d;
+  color: #fff;
+  font-size: 27rpx;
+}
+
+.moment-card {
+  margin: 18rpx 24rpx;
+  padding: 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 16rpx rgba(31, 41, 55, 0.04);
+}
+
+.user-row {
+  display: flex;
+  align-items: center;
+}
+
+.avatar,
+.avatar-img {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef4ff;
+  color: #1f7aff;
+  font-size: 28rpx;
+  font-weight: 800;
+}
+
+.user-main {
+  flex: 1;
+  min-width: 0;
+  margin-left: 16rpx;
+}
+
+.name {
+  color: #1f2937;
+  font-size: 29rpx;
+  font-weight: 800;
+}
+
+.time {
+  margin-top: 5rpx;
+  color: #9ca3af;
+  font-size: 23rpx;
+}
+
+.vip {
+  padding: 6rpx 14rpx;
+  border-radius: 999rpx;
+  background: #f0f1f3;
+  color: #8a92a3;
+  font-size: 22rpx;
+}
+
+.vip-2 {
+  background: #fff7d6;
+  color: #b88700;
+}
+
+.vip-3 {
+  background: #1f2937;
+  color: #f8d46a;
+}
+
+.content {
+  margin-top: 20rpx;
+  color: #374151;
+  font-size: 29rpx;
+  line-height: 1.65;
+  word-break: break-all;
+}
+
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8rpx;
+  margin-top: 18rpx;
+}
+
+.image-grid.count-1 {
+  grid-template-columns: 360rpx;
+}
+
+.image-grid image {
+  width: 100%;
+  height: 210rpx;
+  border-radius: 10rpx;
+  background: #edf0f5;
+}
+
+.image-grid.count-1 image {
+  height: 360rpx;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12rpx;
+  margin-top: 22rpx;
+}
+
+.actions button {
+  height: 60rpx;
+  line-height: 60rpx;
+  border-radius: 10rpx;
+  background: #f6f7fb;
+  color: #5f6878;
+  font-size: 24rpx;
+  padding: 0;
+}
+
+.actions button.liked {
+  background: #fff1f1;
+  color: #e14b4b;
+}
+
+.comments {
+  margin-top: 18rpx;
+  padding: 18rpx;
+  border-radius: 12rpx;
+  background: #f8fafc;
+}
+
+.comment {
+  color: #596070;
+  font-size: 25rpx;
+  line-height: 1.55;
+  margin-top: 8rpx;
+}
+
+.comment:first-child {
+  margin-top: 0;
+}
+
+.comment-name {
+  color: #1f7aff;
+  font-weight: 700;
+}
+
+.empty,
+.load-more {
+  padding: 80rpx 0;
+  text-align: center;
+  color: #8a92a3;
+  font-size: 27rpx;
+}

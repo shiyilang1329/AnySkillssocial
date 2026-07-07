@@ -1,0 +1,34 @@
+<view class="page">
+  <view class="section">
+    <view class="target">举报对象：{{nickname}}</view>
+    <picker mode="selector" range="{{typeOptions}}" range-key="label" value="{{typeIndex}}" bindchange="onTypeChange">
+      <view class="field">
+        <text>举报类型</text>
+        <view class="picker-value">{{typeOptions[typeIndex].label}}</view>
+      </view>
+    </picker>
+    <view class="textarea-field">
+      <text>举报说明</text>
+      <textarea value="{{content}}" bindinput="onContentInput" maxlength="1000" placeholder="请说明异常情况、沟通过程或违规内容" />
+    </view>
+    <view class="evidence-field">
+      <view class="evidence-head">
+        <text>凭证图片</text>
+        <text class="count">{{images.length}}/3</text>
+      </view>
+      <view class="image-grid">
+        <view class="image-item" wx:for="{{images}}" wx:key="path">
+          <image src="{{item.path}}" mode="aspectFill" data-index="{{index}}" bindtap="previewImage" />
+          <view class="uploading" wx:if="{{item.uploading}}">上传中</view>
+          <view class="remove" data-index="{{index}}" bindtap="removeImage">×</view>
+        </view>
+        <view class="add-image" wx:if="{{images.length < 3}}" bindtap="chooseImages">
+          <text class="plus">+</text>
+          <text>添加凭证</text>
+        </view>
+      </view>
+      <view class="hint">联系方式异常、中介诱导等问题建议上传截图，最多3张。</view>
+    </view>
+  </view>
+  <button class="primary" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submit">提交举报</button>
+</view>

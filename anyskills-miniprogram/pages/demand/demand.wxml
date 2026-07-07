@@ -1,0 +1,85 @@
+<view class="page">
+  <view class="panel">
+    <view class="label">需求标题</view>
+    <input data-key="title" value="{{form.title}}" bindinput="onInput" placeholder="例如：周末活动主持协助" />
+    <view class="label">需求类型</view>
+    <radio-group bindchange="onDemandTypeChange" class="radio-row">
+      <label><radio value="0" checked="{{form.demandType === 1}}" />短期</label>
+      <label><radio value="1" checked="{{form.demandType === 2}}" />长期</label>
+    </radio-group>
+    <view class="label">需求分类</view>
+    <picker mode="selector" range="{{categories}}" range-key="name" bindchange="onCategoryChange">
+      <view class="picker-value">{{selectedCategoryName}}</view>
+    </picker>
+    <view class="label">服务时间</view>
+    <input data-key="serviceTime" value="{{form.serviceTime}}" bindinput="onInput" placeholder="2026-07-03 14:00:00" />
+    <view class="label">服务地址</view>
+    <view class="location-row">
+      <input data-key="serviceAddress" value="{{form.serviceAddress}}" bindinput="onInput" placeholder="请输入或选择地址" />
+      <button bindtap="chooseLocation">定位</button>
+    </view>
+    <view class="label">悬赏金额</view>
+    <input type="digit" data-key="rewardAmount" value="{{form.rewardAmount}}" bindinput="onInput" placeholder="填0表示无悬赏；有悬赏最低10元" />
+    <view class="label">报名人数</view>
+    <input type="number" data-key="enrollLimit" value="{{form.enrollLimit}}" bindinput="onInput" />
+    <view class="label">技能标签</view>
+    <input data-key="skillText" value="{{form.skillText}}" bindinput="onInput" placeholder="唱歌,主持,摄影" />
+    <view class="label">性别限制</view>
+    <radio-group bindchange="onGenderChange" class="radio-row">
+      <label><radio value="0" checked="{{form.genderLimit === 0}}" />不限</label>
+      <label><radio value="1" checked="{{form.genderLimit === 1}}" />仅男</label>
+      <label><radio value="2" checked="{{form.genderLimit === 2}}" />仅女</label>
+    </radio-group>
+    <view class="label">年龄范围（选填）</view>
+    <view class="age-range-row">
+      <input type="number" data-key="ageMin" value="{{form.ageMin}}" bindinput="onInput" placeholder="最小" class="age-input" />
+      <text class="age-sep">~</text>
+      <input type="number" data-key="ageMax" value="{{form.ageMax}}" bindinput="onInput" placeholder="最大" class="age-input" />
+      <text class="age-unit">岁</text>
+    </view>
+    <view class="label">需求描述</view>
+    <textarea data-key="content" value="{{form.content}}" bindinput="onInput" placeholder="描述服务内容、注意事项和筛选要求" />
+    <view class="label">需求图片</view>
+    <view class="image-grid">
+      <view class="image-item" wx:for="{{images}}" wx:key="path">
+        <image src="{{item.path}}" mode="aspectFill" data-index="{{index}}" bindtap="previewImage" />
+        <view class="uploading" wx:if="{{item.uploading}}">上传中</view>
+        <view class="remove" data-index="{{index}}" bindtap="removeImage">×</view>
+      </view>
+      <view class="add-image" wx:if="{{images.length < 6}}" bindtap="chooseImages">
+        <text class="plus">+</text>
+        <text>添加图片</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="rights-row">
+      <view>
+        <text>{{rights.publishCount || 0}}</text>
+        <label>发布机会</label>
+      </view>
+      <view>
+        <text>{{rights.topCount || 0}}</text>
+        <label>置顶次数</label>
+      </view>
+    </view>
+
+    <switch checked="{{form.interviewEnabled === 1}}" bindchange="toggleInterview" /> 开启面试福利
+    <input wx:if="{{form.interviewEnabled === 1}}" type="digit" data-key="interviewAmount" value="{{form.interviewAmount}}" bindinput="onInput" placeholder="5-20 元" />
+
+    <view wx:if="{{!isEdit}}" class="option-line">
+      <view>
+        <text class="option-title">置顶发布</text>
+        <text class="option-desc">消耗 1 次置顶权益，需求将在 7 天内优先展示</text>
+      </view>
+      <switch checked="{{form.isTop === 1}}" disabled="{{topDisabled}}" bindchange="toggleTop" />
+    </view>
+    <view wx:if="{{!isEdit && topDisabled}}" class="hint">暂无置顶次数，可开通黄金/黑金会员获取。</view>
+  </view>
+
+  <view class="btn-row">
+    <button class="btn-preview" bindtap="goPreview">预览</button>
+    <button class="primary" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submit">{{submitting ? '提交中' : isEdit ? '保存修改' : '提交发布'}}</button>
+  </view>
+</view>
