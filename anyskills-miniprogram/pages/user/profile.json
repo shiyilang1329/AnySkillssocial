@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "用户主页",
+  "navigationBarBackgroundColor": "#1F2230",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true
+}

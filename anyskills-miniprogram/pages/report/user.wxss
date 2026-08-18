@@ -1,0 +1,19 @@
+/* 页面专属样式（仅补充，不重定义全局 ui- 组件类） */
+
+/* 举报对象：原型无分隔线 */
+.ui-card .ui-field.rep-no-bd { border-bottom: none; }
+
+/* 举报类型：保留底部分隔线（覆盖 kit 对 last-child 去线规则） */
+.ui-card .ui-field.rep-bd { border-bottom: 1rpx solid #f2f3f5; }
+
+/* 图片上传中遮罩（覆盖在 ui-img-item 之上） */
+.uploading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, .72);
+  color: #6366f1;
+  font-size: 24rpx;
+}

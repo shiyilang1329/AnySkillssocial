@@ -1,0 +1,265 @@
+/* pages/account/flow.wxss */
+.container {
+  min-height: 100vh;
+  background-color: #f6f7f3;
+  padding-bottom: 40rpx;
+}
+
+.asset-hero {
+  margin: 24rpx 24rpx 18rpx;
+  min-height: 190rpx;
+  border-radius: 28rpx;
+  background: linear-gradient(135deg, #efad20 0%, #27b96a 100%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 16rpx 36rpx rgba(39, 185, 106, 0.18);
+}
+
+.asset-label {
+  font-size: 25rpx;
+  font-weight: 600;
+  opacity: 0.92;
+}
+
+.asset-value {
+  margin-top: 12rpx;
+  font-size: 58rpx;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.asset-note {
+  margin-top: 10rpx;
+  font-size: 23rpx;
+  opacity: 0.78;
+}
+
+.account-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18rpx;
+  padding: 0 24rpx 22rpx;
+}
+
+.account-card {
+  min-height: 130rpx;
+  padding: 24rpx;
+  background: #fff;
+  border-radius: 18rpx;
+  box-shadow: 0 8rpx 24rpx rgba(31, 41, 55, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.account-label {
+  font-size: 24rpx;
+  color: #8a90a3;
+}
+
+.account-value {
+  margin-top: 12rpx;
+  font-size: 36rpx;
+  font-weight: 800;
+  color: #111827;
+}
+
+.account-note {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: #b0b5c3;
+}
+
+/* 操作按钮 */
+.action-buttons {
+  display: flex;
+  gap: 20rpx;
+  padding: 0 24rpx 24rpx;
+}
+
+.action-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: 22rpx;
+  background-color: #fff;
+  border: none;
+  border-radius: 999rpx;
+  box-shadow: 0 8rpx 24rpx rgba(31, 41, 55, 0.05);
+}
+
+.action-btn .action-ico {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 12rpx;
+  margin-right: 12rpx;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 30rpx 30rpx;
+}
+
+.action-btn .action-ico.withdraw {
+  background-color: #fff1e6;
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjk3MzE2IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTEyIDR2MTAiLz48cGF0aCBkPSJNOCAxMGw0IDQgNC00Ii8+PHBhdGggZD0iTTUgMjBoMTQiLz48L3N2Zz4=");
+}
+
+.action-btn .action-ico.recharge {
+  background-color: #e8f8ef;
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjdiOTZhIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMyIgeT0iNiIgd2lkdGg9IjE4IiBoZWlnaHQ9IjEyIiByeD0iMiIvPjxwYXRoIGQ9Ik0zIDEwaDE4Ii8+PC9zdmc+");
+}
+
+.action-btn .text {
+  font-size: 28rpx;
+  color: #333;
+}
+
+/* 筛选栏 */
+.filter-bar {
+  display: flex;
+  padding: 20rpx 24rpx;
+  background-color: #fff;
+  border-top: 1rpx solid #f0f0f0;
+  overflow-x: auto;
+}
+
+.filter-item {
+  flex: 0 0 auto;
+  text-align: center;
+  min-width: 104rpx;
+  padding: 16rpx 20rpx;
+  font-size: 28rpx;
+  color: #666;
+  border-radius: 999rpx;
+  transition: all 0.3s;
+}
+
+.filter-item.active {
+  background: #27b96a;
+  color: #fff;
+  font-weight: bold;
+}
+
+/* 流水列表 */
+.flow-list {
+  margin-top: 18rpx;
+  background-color: #fff;
+}
+
+.flow-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.flow-item:last-child {
+  border-bottom: none;
+}
+
+/* 流水图标 */
+.flow-icon {
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  font-size: 48rpx;
+}
+
+/* 精致方向箭头（白箭头叠在绿/红渐变圆底上） */
+.flow-ico-svg {
+  width: 44rpx;
+  height: 44rpx;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.flow-ico-svg.in {
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTEyIDR2MTAiLz48cGF0aCBkPSJNOCAxMGw0IDQgNC00Ii8+PHBhdGggZD0iTTUgMjBoMTQiLz48L3N2Zz4=");
+}
+
+.flow-ico-svg.out {
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTEyIDIwVjEwIi8+PHBhdGggZD0iTTggMTRsNC00IDQgNCIvPjxwYXRoIGQ9Ik01IDRoMTQiLz48L3N2Zz4=");
+}
+
+.flow-icon.income {
+  background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+}
+
+.flow-icon.expense {
+  background: linear-gradient(135deg, #ffebee, #ffcdd2);
+}
+
+/* 流水信息 */
+.flow-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.flow-type {
+  font-size: 30rpx;
+  color: #333;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.flow-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 流水金额 */
+.flow-amount {
+  display: flex;
+  align-items: baseline;
+}
+
+.amount-text {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.flow-amount.income .amount-text {
+  color: #4caf50;
+}
+
+.flow-amount.expense .amount-text {
+  color: #f44336;
+}
+
+.amount-unit {
+  font-size: 24rpx;
+  color: #999;
+  margin-left: 5rpx;
+}
+
+/* 空状态 */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 150rpx 0;
+}
+
+.empty-icon .ico {
+  width: 64rpx;
+  height: 64rpx;
+}
+
+/* 加载更多 */
+.load-more {
+  padding: 30rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: #999;
+}

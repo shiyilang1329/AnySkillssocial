@@ -1,0 +1,111 @@
+<view class="page">
+  <!-- Hero 用户信息区 -->
+  <view class="hero">
+    <view class="hero-content">
+      <view class="user-row">
+        <view class="avatar">{{avatarText}}</view>
+        <view class="user-info">
+          <view class="greeting">你好，<text class="nickname">{{userInfo.nickname || '游客'}}</text></view>
+          <view class="level-badge">
+            <text class="level-dot"></text>
+            {{memberLevelText}}
+          </view>
+        </view>
+        <button class="signin-btn" bindtap="goSignin">
+          <view class="ico ico-i-calendar-w signin-ico"></view>
+          <text>签到</text>
+        </button>
+      </view>
+      <view class="rights-summary">
+        <view class="right-item">
+          <text class="right-value">{{rights.publishCount || 0}}</text>
+          <text class="right-label">发布机会</text>
+        </view>
+        <view class="right-divider"></view>
+        <view class="right-item">
+          <text class="right-value">{{userInfo.memberLevel >= 1 ? '不限' : (rights.browseCount || 0)}}</text>
+          <text class="right-label">浏览次数</text>
+        </view>
+        <view class="right-divider"></view>
+        <view class="right-item">
+          <text class="right-value">{{userInfo.memberLevel >= 3 ? '不限' : (rights.unlockCount || 0)}}</text>
+          <text class="right-label">解锁次数</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-bar" bindtap="goSearch">
+    <view class="ico ico-i-search search-ico"></view>
+    <text class="search-placeholder">搜索需求 / 服务 / 用户</text>
+    <text class="search-arrow">›</text>
+  </view>
+
+  <!-- Banner轮播 -->
+  <swiper wx:if="{{banners.length > 0}}" class="banner-swiper" indicator-dots autoplay circular interval="{{4000}}" duration="{{500}}" indicator-color="rgba(255,255,255,0.4)" indicator-active-color="#6366f1">
+    <swiper-item wx:for="{{banners}}" wx:key="id">
+      <view class="banner-item" data-item="{{item}}" bindtap="onBannerTap">
+        <image src="{{item.imageUrl}}" mode="aspectFill" class="banner-img" />
+        <view class="banner-title">{{item.title}}</view>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 功能菜单（白色卡片） -->
+  <view class="section-card menu-card">
+    <view class="menu-grid">
+      <view class="menu-item" data-url="/pages/service/publish" bindtap="goPage">
+        <view class="menu-icon" style="background:#fef3c7;"><view class="ico ico-i-tool"></view></view>
+        <text class="menu-label">发布服务</text>
+      </view>
+      <view class="menu-item" data-url="/pages/service/list" bindtap="goPage">
+        <view class="menu-icon" style="background:#fce7f3;"><view class="ico ico-i-store"></view></view>
+        <text class="menu-label">服务广场</text>
+      </view>
+      <view class="menu-item" data-url="/pages/member/member" bindtap="goPage">
+        <view class="menu-icon" style="background:#fff7ed;"><view class="ico ico-i-crown"></view></view>
+        <text class="menu-label">会员中心</text>
+      </view>
+      <view class="menu-item" data-url="/pages/message/message" bindtap="goPage">
+        <view class="menu-icon" style="background:#f0fdf4;"><view class="ico ico-i-message"></view></view>
+        <text class="menu-label">消息通知</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 推荐服务（白色区块） -->
+  <view class="section-card">
+    <view class="section-header">
+      <text class="section-title">推荐服务</text>
+      <view class="section-more" data-url="/pages/service/list" bindtap="goPage">
+        <text>查看全部</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+
+    <view wx:if="{{recommendedServices.length === 0}}" class="empty-state compact">
+      <text class="empty-sub">暂无推荐服务</text>
+    </view>
+
+    <service-card wx:for="{{recommendedServices}}" wx:key="id" item="{{item}}" flush="{{true}}" bind:itemtap="onServiceTap" />
+  </view>
+
+  <!-- 推荐需求（白色区块） -->
+  <view class="section-card">
+    <view class="section-header">
+      <text class="section-title">推荐需求</text>
+      <view class="section-more" data-url="/pages/grab/grab" bindtap="goPage">
+        <text>查看全部</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+
+    <view wx:if="{{recommendedDemands.length === 0}}" class="empty-state">
+      <view class="ico ico-i-mail empty-ico"></view>
+      <text class="empty-sub">暂无推荐需求</text>
+    </view>
+
+    <demand-card wx:for="{{recommendedDemands}}" wx:key="id" item="{{item}}" flush="{{true}}" bind:itemtap="onDemandTap" />
+  </view>
+</view>

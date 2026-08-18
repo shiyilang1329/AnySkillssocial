@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>娱乐技能变现 · 小程序 UI 高保真原型</title>
+<style>
+  :root{
+    --brand:#6366F1; --brand-d:#4F46E5; --gold:#E9B949; --black:#1F2230;
+    --bg:#F3F4F8; --card:#FFFFFF; --txt:#222; --sub:#8A8F9C; --line:#EEE;
+    --green:#22C55E; --red:#EF4444;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;}
+  body{background:#e9ebf2;display:flex;min-height:100vh;}
+  /* sidebar */
+  .side{width:230px;background:#1c1f2b;color:#cfd2dc;padding:22px 16px;display:flex;flex-direction:column;gap:6px;}
+  .side h1{color:#fff;font-size:16px;margin-bottom:4px;}
+  .side p{font-size:11px;color:#7c8194;margin-bottom:14px;line-height:1.5;}
+  .nav{display:flex;flex-direction:column;gap:4px;}
+  .nav button{background:transparent;border:none;color:#cfd2dc;text-align:left;padding:9px 12px;border-radius:8px;font-size:13px;cursor:pointer;transition:.15s;}
+  .nav button:hover{background:#2a2e3d;}
+  .nav button.active{background:var(--brand);color:#fff;font-weight:600;}
+  .legend{margin-top:auto;font-size:10px;color:#6b7080;line-height:1.6;border-top:1px solid #2a2e3d;padding-top:12px;}
+  /* stage */
+  .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:30px;}
+  .phone{width:375px;height:760px;background:#fff;border-radius:42px;box-shadow:0 24px 60px rgba(30,30,60,.28);border:10px solid #15171f;overflow:hidden;position:relative;display:flex;flex-direction:column;}
+  .notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:140px;height:24px;background:#15171f;border-radius:0 0 16px 16px;z-index:30;}
+  .screen{flex:1;overflow-y:auto;background:var(--bg);display:none;}
+  .screen.active{display:block;}
+  .screen::-webkit-scrollbar{width:0;}
+  /* phone top bar */
+  .topbar{background:var(--brand);color:#fff;padding:34px 16px 14px;display:flex;align-items:center;gap:10px;}
+  .topbar.dark{background:linear-gradient(135deg,#2b2f44,#1c1f2b);}
+  .topbar.back{padding-top:34px;}
+  .topbar .ttl{font-size:16px;font-weight:600;flex:1;text-align:center;}
+  .topbar .ico{font-size:18px;}
+  /* generic */
+  .sec{background:var(--card);margin:10px;border-radius:14px;padding:14px;}
+  .sec h3{font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;}
+  .sec h3 .more{font-size:12px;color:var(--brand);}
+  .chip{display:inline-flex;align-items:center;gap:4px;background:#eef0ff;color:var(--brand);font-size:11px;padding:3px 8px;border-radius:20px;margin:0 4px 4px 0;}
+  .badge{font-size:10px;padding:2px 7px;border-radius:6px;color:#fff;}
+  .b-silver{background:#9CA3AF;} .b-gold{background:var(--gold);} .b-black{background:#2b2f44;}
+  .btn{background:var(--brand);color:#fff;border:none;border-radius:24px;padding:12px;width:100%;font-size:15px;font-weight:600;cursor:pointer;}
+  .btn.ghost{background:#eef0ff;color:var(--brand);} .btn.gold{background:var(--gold);} .btn[disabled]{opacity:.5;}
+  .muted{color:var(--sub);font-size:12px;}
+  .price{color:var(--red);font-weight:700;}
+  .row{display:flex;align-items:center;gap:10px;}
+  .avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#a5b4fc,#6366f1);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}
+  .star{color:var(--gold);}
+  /* home hero */
+  .hero{background:linear-gradient(135deg,#6366F1,#8b5cf6);padding:40px 16px 18px;color:#fff;}
+  .hero .u{display:flex;align-items:center;gap:10px;}
+  .hero .nm{font-weight:700;font-size:16px;}
+  .hero .sign{margin-left:auto;background:rgba(255,255,255,.22);border-radius:20px;padding:6px 12px;font-size:12px;display:flex;gap:4px;align-items:center;}
+  .rights{display:flex;background:rgba(255,255,255,.16);border-radius:14px;margin-top:14px;padding:10px 0;}
+  .rights .r{flex:1;text-align:center;color:#fff;}
+  .rights .r b{font-size:17px;display:block;} .rights .r span{font-size:11px;opacity:.85;}
+  .rights .div{width:1px;background:rgba(255,255,255,.3);}
+  .search{margin:10px;background:#fff;border-radius:24px;padding:11px 16px;color:var(--sub);font-size:13px;display:flex;align-items:center;gap:8px;}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center;}
+  .grid .g{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:#444;}
+  .grid .gi{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;}
+  .card{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;}
+  .card .t{font-size:14px;font-weight:600;margin-bottom:6px;}
+  .card .meta{font-size:12px;color:var(--sub);display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;}
+  .prize{background:linear-gradient(135deg,#fff7ed,#fef3c7);border:1px solid #fde68a;border-radius:12px;padding:10px;font-size:12px;color:#92400e;margin-bottom:10px;}
+  /* tabbar */
+  .tabbar{display:flex;border-top:1px solid var(--line);background:#fff;}
+  .tabbar .tb{flex:1;text-align:center;padding:8px 0 10px;font-size:11px;color:var(--sub);}
+  .tabbar .tb.active{color:var(--brand);font-weight:600;}
+  .tabbar .tb .ti{font-size:20px;display:block;margin-bottom:2px;}
+  /* signin */
+  .signcard{background:linear-gradient(135deg,#6366F1,#8b5cf6);color:#fff;border-radius:16px;padding:20px;margin:14px;text-align:center;}
+  .signcard .big{font-size:18px;font-weight:700;margin-bottom:8px;}
+  .progress{height:10px;background:#e5e7eb;border-radius:6px;overflow:hidden;margin:14px;}
+  .progress i{display:block;height:100%;width:43%;background:var(--brand);}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:12px;}
+  .cal .d{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:8px;background:#f1f2f6;}
+  .cal .d.on{background:var(--brand);color:#fff;}
+  .cal .d.t{color:var(--sub);}
+  /* form */
+  .field{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px;}
+  .field .v{color:var(--sub);}
+  .field input{border:none;text-align:right;font-size:14px;color:#333;outline:none;width:60%;}
+  .seg{display:flex;gap:8px;}
+  .seg span{padding:5px 14px;border:1px solid var(--line);border-radius:20px;font-size:12px;}
+  .seg span.on{background:var(--brand);color:#fff;border-color:var(--brand);}
+  .hint{font-size:11px;color:var(--sub);margin-top:4px;}
+  .barfix{position:sticky;bottom:0;background:#fff;padding:12px;border-top:1px solid var(--line);display:flex;gap:10px;}
+  /* grab */
+  .tab2{display:flex;border-bottom:1px solid var(--line);background:#fff;}
+  .tab2 div{flex:1;text-align:center;padding:12px;font-size:13px;color:var(--sub);}
+  .tab2 div.on{color:var(--brand);font-weight:600;border-bottom:2px solid var(--brand);}
+  /* member optimized */
+  .mhead{padding:36px 16px 20px;color:#fff;background:radial-gradient(circle at 84% -12%, rgba(233,185,73,.32), transparent 56%), linear-gradient(135deg,#23263a,#15171f);}
+  .mh-top{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .mh-id{display:flex;align-items:center;gap:12px;}
+  .mh-avatar{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#f6c453,#e0a82e);display:flex;align-items:center;justify-content:center;color:#3a2c00;box-shadow:0 6px 16px rgba(233,185,73,.4);}
+  .mh-avatar .icon{width:26px;height:26px;}
+  .mh .lv{font-size:20px;font-weight:800;}
+  .mhead .lv{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:800;}
+  .mh-pill{font-size:10px;font-weight:600;background:rgba(255,255,255,.18);padding:2px 9px;border-radius:20px;color:#fff;white-space:nowrap;}
+  .mh-up{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:20px;padding:6px 13px;font-size:12px;cursor:pointer;white-space:nowrap}
+  .mh-prog{margin-top:16px;}
+  .mh-prog-bar{height:6px;border-radius:6px;background:rgba(255,255,255,.16);overflow:hidden;}
+  .mh-prog-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#f6c453,#e0a82e);}
+  .mh-prog-txt{display:flex;justify-content:space-between;font-size:11px;color:#c9cad9;margin-top:7px;}
+  .mstats{display:flex;background:#fff;margin:-14px 14px 0;border-radius:14px;padding:14px 0;box-shadow:0 6px 18px rgba(0,0,0,.06);position:relative;}
+  .mstats .s{flex:1;text-align:center;display:flex;flex-direction:column;align-items:center;}
+  .mstats .s svg.s-ic{width:18px;height:18px;color:var(--brand);margin-bottom:5px;}
+  .mstats .s b{display:block;font-size:16px;}
+  .mstats .s span{font-size:11px;color:var(--sub);}
+  .mtitle{font-size:14px;font-weight:700;margin:18px 16px 2px;color:var(--txt);}
+  .mcard{border-radius:16px;padding:18px 16px;margin:12px;color:#fff;position:relative;overflow:hidden;}
+  .mcard.s{background:linear-gradient(135deg,#c7ccd6,#9aa1b1);}
+  .mcard.g{background:linear-gradient(135deg,#f6c453,#e0a82e);}
+  .mcard.b{background:linear-gradient(135deg,#2b2f44,#464c66);}
+  .mcard h4{font-size:16px;margin-bottom:4px;}
+  .mcard .sub{font-size:11px;opacity:.9;margin-bottom:11px;}
+  .mcard ul{list-style:none;font-size:12px;line-height:1.95;opacity:.97;}
+  .mcard .bottom{display:flex;justify-content:space-between;align-items:center;margin-top:13px;}
+  .mcard .p{font-size:18px;font-weight:700;}
+  .mcard .p small{font-size:11px;font-weight:500;opacity:.85;}
+  .mcard .cta{background:#fff;color:#333;border:none;border-radius:20px;padding:7px 16px;font-weight:600;font-size:13px;cursor:pointer;}
+  .mcard .cta.on{color:#b8860b;}
+  .mcard .rib{position:absolute;top:0;right:0;font-size:10px;font-weight:600;padding:4px 11px;border-bottom-left-radius:12px;background:rgba(255,255,255,.28);color:#fff;}
+  .mcard .rib.hot{background:var(--red);}
+  .mcard .rib.vip{background:linear-gradient(135deg,#f6c453,#e0a82e);color:#3a2c00;}
+  .mcard.cur{box-shadow:0 0 0 2px #fff,0 12px 28px rgba(224,168,46,.45);}
+  .mfoot{text-align:center;font-size:11px;color:var(--sub);padding:16px 16px 22px;line-height:1.6}
+  .mfoot a{color:var(--brand);cursor:pointer}
+  /* privilege grid */
+  .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
+  .pg{background:#fafbfd;border:1px solid var(--line);border-radius:12px;padding:12px 6px;text-align:center;}
+  .pg-i{width:34px;height:34px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:6px;}
+  .pg-i .icon{width:19px;height:19px;}
+  .pg-t{font-size:12px;font-weight:600;color:var(--txt);}
+  .pg-d{font-size:10px;color:var(--sub);margin-top:2px;}
+  /* checkin */
+  .geo{padding:14px;background:#fff;margin:12px;border-radius:14px;text-align:center;}
+  .geo .ok{color:var(--green);font-weight:600;}
+  .geo .no{color:var(--red);font-weight:600;}
+  .cam{margin:12px;border:2px dashed #c7c9d6;border-radius:14px;height:200px;display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:13px;flex-direction:column;gap:8px;}
+  .toast{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;padding:10px 16px;border-radius:20px;font-size:12px;z-index:50;opacity:0;transition:.2s;pointer-events:none;}
+  .toast.show{opacity:1;}
+
+
+  :root{--brand:#6366F1;--brand-d:#4F46E5;--gold:#E9B949;--black:#1F2230;--bg:#F3F4F8;--card:#FFFFFF;--txt:#222;--sub:#8A8F9C;--line:#EEE;--green:#22C55E;--red:#EF4444;}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;}
+  body{background:#e9ebf2;display:flex;min-height:100vh;}
+  .side{width:236px;background:#1c1f2b;color:#cfd2dc;padding:18px 14px;display:flex;flex-direction:column;gap:4px;overflow-y:auto;}
+  .side h1{color:#fff;font-size:15px;margin-bottom:2px;}
+  .side p{font-size:10px;color:#7c8194;margin-bottom:10px;line-height:1.5;}
+  .cat{font-size:10px;color:#6b7080;letter-spacing:1px;margin:10px 4px 4px;text-transform:uppercase;}
+  .nav button{background:transparent;border:none;color:#cfd2dc;text-align:left;padding:7px 11px;border-radius:8px;font-size:12.5px;cursor:pointer;transition:.15s;}
+  .nav button:hover{background:#2a2e3d;}
+  .nav button.active{background:var(--brand);color:#fff;font-weight:600;}
+  .legend{margin-top:auto;font-size:10px;color:#6b7080;line-height:1.6;border-top:1px solid #2a2e3d;padding-top:10px;}
+  .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:30px;}
+  .phone{width:375px;height:770px;background:#fff;border-radius:42px;box-shadow:0 24px 60px rgba(30,30,60,.28);border:10px solid #15171f;overflow:hidden;position:relative;display:flex;flex-direction:column;}
+  .notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:140px;height:24px;background:#15171f;border-radius:0 0 16px 16px;z-index:30;}
+  .screen{flex:1;overflow-y:auto;background:var(--bg);display:none;}
+  .screen.active{display:block;}
+  .screen::-webkit-scrollbar{width:0;}
+  .topbar{background:var(--brand);color:#fff;padding:34px 16px 14px;display:flex;align-items:center;gap:10px;}
+  .topbar.dark{background:linear-gradient(135deg,#2b2f44,#1c1f2b);}
+  .topbar.back{padding-top:34px;}
+  .topbar .ttl{font-size:16px;font-weight:600;flex:1;text-align:center;}
+  .topbar .ico{font-size:18px;cursor:pointer;}
+  .sec{background:var(--card);margin:10px;border-radius:14px;padding:14px;}
+  .sec h3{font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;}
+  .sec h3 .more{font-size:12px;color:var(--brand);}
+  .chip{display:inline-flex;align-items:center;gap:4px;background:#eef0ff;color:var(--brand);font-size:11px;padding:3px 8px;border-radius:20px;margin:0 4px 4px 0;}
+  .badge{font-size:10px;padding:2px 7px;border-radius:6px;color:#fff;}
+  .b-silver{background:#9CA3AF;} .b-gold{background:var(--gold);} .b-black{background:#2b2f44;}
+  .btn{background:var(--brand);color:#fff;border:none;border-radius:24px;padding:12px;width:100%;font-size:15px;font-weight:600;cursor:pointer;}
+  .btn.ghost{background:#eef0ff;color:var(--brand);} .btn.gold{background:var(--gold);color:#3a2f00;} .btn[disabled]{opacity:.5;}
+  .muted{color:var(--sub);font-size:12px;}
+  .price{color:var(--red);font-weight:700;}
+  .row{display:flex;align-items:center;gap:10px;}
+  .avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#a5b4fc,#6366f1);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;}
+  .star{color:var(--gold);}
+  /* list rows */
+  .list{background:#fff;margin:10px;border-radius:14px;overflow:hidden;}
+  .li{display:flex;align-items:center;gap:10px;padding:13px 14px;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer;}
+  .li:last-child{border:none;}
+  .li .r{margin-left:auto;color:var(--sub);font-size:13px;display:flex;align-items:center;gap:5px;}
+  .li .arrow{color:#cfd2dc;}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--red);}
+  .qa{display:flex;gap:8px;margin-bottom:10px;}
+  .qa .b{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-size:14px;cursor:pointer;}
+  .qa .b.on{background:var(--brand);color:#fff;border-color:var(--brand);}
+  .field{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;}
+  .field .v{color:var(--sub);}
+  .field input,.field textarea{border:none;text-align:right;font-size:14px;color:#333;outline:none;width:60%;text-align:right;}
+  .hint{font-size:11px;color:var(--sub);margin-top:8px;line-height:1.5;}
+  .textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px;height:80px;resize:none;outline:none;}
+  .seg{display:flex;gap:8px;margin:10px 0;}
+  .seg span{padding:8px 16px;border:1px solid var(--line);border-radius:20px;font-size:13px;cursor:pointer;text-align:center;flex:1;text-align:center;}
+  .seg span.on{background:var(--brand);color:#fff;border-color:var(--brand);}
+  /* inline seg inside .field: keep natural pill widths (no forced equal stretch); standalone filter segs keep flex:1 */
+  .field .seg{margin:0;}
+  .field .seg span{flex:0 0 auto;white-space:nowrap;}
+  .barfix{position:sticky;bottom:0;background:#fff;padding:12px;border-top:1px solid var(--line);display:flex;gap:10px;}
+  .tabbar{display:flex;border-top:1px solid var(--line);background:#fff;}
+  .tabbar .tb{flex:1;text-align:center;padding:8px 0 10px;font-size:11px;color:var(--sub);}
+  .tabbar .tb.active{color:var(--brand);font-weight:600;}
+  .tabbar .tb .ti{font-size:20px;display:block;margin-bottom:2px;}
+  /* chat */
+  .chatwrap{display:flex;flex-direction:column;gap:10px;padding:14px;min-height:560px;}
+  .bubble{max-width:72%;padding:9px 12px;border-radius:14px;font-size:13px;line-height:1.5;}
+  .bubble.in{background:#fff;align-self:flex-start;border-top-left-radius:4px;}
+  .bubble.out{background:var(--brand);color:#fff;align-self:flex-end;border-top-right-radius:4px;}
+  .chatbox{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:#fff;position:sticky;bottom:0;}
+  .chatbox input{flex:1;border:1px solid var(--line);border-radius:20px;padding:8px 14px;font-size:13px;outline:none;}
+  /* moment */
+  .momentcard{background:#fff;margin:10px;border-radius:14px;padding:14px;}
+  .momentcard .top{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+  .vip{font-size:10px;padding:2px 7px;border-radius:6px;color:#fff;background:#9CA3AF;}
+  .vip.vip-2{background:var(--gold);} .vip.vip-3{background:#2b2f44;}
+  .momentcard .txt{font-size:14px;line-height:1.6;}
+  .imggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;}
+  .imggrid .im{aspect-ratio:1;background:linear-gradient(135deg,#e9ebf2,#dfe2ec);border-radius:8px;}
+  .mact{display:flex;gap:14px;margin-top:10px;}
+  .mact button{background:#f4f5f9;border:none;border-radius:18px;padding:6px 14px;font-size:12px;color:#555;cursor:pointer;}
+  .mact button.liked{background:#fde8ef;color:var(--red);}
+  .comments{margin-top:10px;background:#f7f8fb;border-radius:10px;padding:10px;font-size:12px;color:#555;line-height:1.7;}
+  /* steps */
+  .steps{display:flex;justify-content:space-between;margin:6px 0 4px;}
+  .steps .st{flex:1;text-align:center;font-size:11px;color:var(--sub);position:relative;}
+  .steps .st .n{width:24px;height:24px;border-radius:50%;background:#e5e7eb;color:#999;display:flex;align-items:center;justify-content:center;margin:0 auto 4px;font-size:12px;}
+  .steps .st.done .n{background:var(--green);color:#fff;} .steps .st.active .n{background:var(--brand);color:#fff;}
+  /* status card */
+  .statuscard{background:linear-gradient(135deg,#6366F1,#8b5cf6);color:#fff;border-radius:14px;margin:10px;padding:16px;display:flex;align-items:center;gap:12px;}
+  .statuscard .si{font-size:26px;}
+  .toggle{width:44px;height:26px;border-radius:13px;background:#ccc;position:relative;transition:.2s;flex-shrink:0;}
+  .toggle.on{background:var(--brand);} .toggle i{position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.2s;}
+  .toggle.on i{left:20px;}
+  .toast{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;padding:10px 16px;border-radius:20px;font-size:12px;z-index:50;opacity:0;transition:.2s;pointer-events:none;}
+  .toast.show{opacity:1;}
+
+  /* unified section heading */
+  .shead{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:var(--txt);margin:0 0 10px;}
+  .shead::before{content:"";width:3px;height:14px;border-radius:2px;background:var(--brand);}
+  .shead.mt{margin-top:14px;}
+  .shead .muted{margin-left:auto;font-weight:500;}
+  /* rating stars */
+  .stars{display:flex;justify-content:center;gap:6px;color:var(--gold);font-size:30px;margin:10px 0;}
+  /* phone status bar */
+  .statusbar{position:absolute;top:0;left:0;right:0;height:26px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:11px;font-weight:600;color:#fff;z-index:25;pointer-events:none;}
+  .statusbar .sb-r{display:flex;align-items:center;gap:5px;}
+  .statusbar .icon{width:14px;height:14px;}
+</style>
+</head>
+<body>
+<div class="side">
+  <h1>娱乐技能变现</h1>
+  <p>小程序 UI 高保真原型 · 基于低保真设计说明与现有代码整理。点击切换各页面。</p>
+  <div class="nav" id="nav">
+    <div class="cat">核心流程</div>
+    <button data-s="home" class="active"><svg class="icon"><use href="#i-home"/></svg> 平台首页</button>
+    <button data-s="sign"><svg class="icon"><use href="#i-calendar"/></svg> 每日签到</button>
+    <button data-s="publish"><svg class="icon"><use href="#i-edit"/></svg> 需求发布</button>
+    <button data-s="grab"><svg class="icon"><use href="#i-flame"/></svg> 抢单大厅</button>
+    <button data-s="detail"><svg class="icon"><use href="#i-file"/></svg> 需求详情</button>
+    <button data-s="plaza"><svg class="icon"><use href="#i-store"/></svg> 服务广场</button>
+    <button data-s="svc"><svg class="icon"><use href="#i-user"/></svg> 服务人员主页</button>
+    <button data-s="member"><svg class="icon"><use href="#i-crown"/></svg> 会员中心</button>
+    <button data-s="mine"><svg class="icon"><use href="#i-user-plus"/></svg> 个人中心</button>
+    <button data-s="checkin"><svg class="icon"><use href="#i-pin"/></svg> 现场打卡</button>
+  
+    <div class="cat">交易 / 资金</div>
+    <button data-s="recharge"><svg class="icon"><use href="#i-money"/></svg> 账户充值</button>
+    <button data-s="withdraw"><svg class="icon"><use href="#i-bank"/></svg> 提现申请</button>
+    <button data-s="withdrawlist"><svg class="icon"><use href="#i-file-text"/></svg> 提现记录</button>
+    <button data-s="accflow"><svg class="icon"><use href="#i-receipt"/></svg> 账户流水</button>
+    <button data-s="flowdetail"><svg class="icon"><use href="#i-search"/></svg> 流水详情</button>
+    <button data-s="rightsflow"><svg class="icon"><use href="#i-unlock"/></svg> 权益流水</button>
+    <div class="cat">订单 / 履约</div>
+    <button data-s="order"><svg class="icon"><use href="#i-list"/></svg> 订单列表</button>
+    <button data-s="orderdetail"><svg class="icon"><use href="#i-file"/></svg> 订单详情</button>
+    <button data-s="evaluate"><svg class="icon"><use href="#i-star"/></svg> 双向评价</button>
+    <button data-s="enrollvideo"><svg class="icon"><use href="#i-video"/></svg> 面试视频上传</button>
+    <div class="cat">我的</div>
+    <button data-s="mydemands"><svg class="icon"><use href="#i-edit"/></svg> 我的需求</button>
+    <button data-s="myservices"><svg class="icon"><use href="#i-tool"/></svg> 我的服务</button>
+    <button data-s="myenrolls"><svg class="icon"><use href="#i-check-circle"/></svg> 我的报名</button>
+    <button data-s="myfav"><svg class="icon"><use href="#i-star"/></svg> 我的收藏</button>
+    <button data-s="invite"><svg class="icon"><use href="#i-handshake"/></svg> 邀请好友</button>
+    <div class="cat">社交 / 消息</div>
+    <button data-s="message"><svg class="icon"><use href="#i-message"/></svg> 消息中心</button>
+    <button data-s="chatlist"><svg class="icon"><use href="#i-mail"/></svg> 私信列表</button>
+    <button data-s="chatdetail"><svg class="icon"><use href="#i-message"/></svg> 私信详情</button>
+    <button data-s="momentlist"><svg class="icon"><use href="#i-star"/></svg> 动态广场</button>
+    <button data-s="momentpub"><svg class="icon"><use href="#i-plus"/></svg> 发布动态</button>
+    <div class="cat">安全 / 设置</div>
+    <button data-s="profileauth"><svg class="icon"><use href="#i-shield"/></svg> 认证中心</button>
+    <button data-s="reportlist"><svg class="icon"><use href="#i-siren"/></svg> 举报/申诉</button>
+    <button data-s="reportuser"><svg class="icon"><use href="#i-siren"/></svg> 用户举报</button>
+    <button data-s="appeal"><svg class="icon"><use href="#i-scale"/></svg> 订单申诉</button>
+    <button data-s="block"><svg class="icon"><use href="#i-ban"/></svg> 拉黑列表</button>
+    <button data-s="help"><svg class="icon"><use href="#i-help"/></svg> 帮助反馈</button>
+    <button data-s="settings"><svg class="icon"><use href="#i-settings"/></svg> 设置</button>
+    <div class="cat">其他</div>
+    <button data-s="search"><svg class="icon"><use href="#i-search"/></svg> 搜索</button>
+    <button data-s="userprofile"><svg class="icon"><use href="#i-user"/></svg> 用户主页</button>
+  
+  </div><div class="legend">
+    主题色 #6366F1 · 会员 1=白银 2=黄金 3=黑金<br>
+    权益：浏览20/日 · 通用权益 · 解锁次数<br>
+    悬赏≥10元/可0元 · 佣金10% · 冻结7天
+  </div>
+</div>
+
+<div class="stage">
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="toast" id="toast"></div>
+    <div class="statusbar"><span>9:41</span><span class="sb-r"><svg class="icon"><use href="#i-signal"/></svg><svg class="icon"><use href="#i-wifi"/></svg><svg class="icon"><use href="#i-battery"/></svg></span></div>
+
+    <!-- HOME -->
+    <div class="screen active" id="home">
+      <div class="hero">
+        <div class="u">
+          <div class="avatar">小</div>
+          <div>
+            <div class="nm">小鹿同学 <span class="badge b-gold">黄金</span></div>
+            <div class="muted" style="color:#e8e8ff;font-size:11px;">ID 88420157</div>
+          </div>
+          <div class="sign" onclick="toast('跳转签到页')"><svg class="icon"><use href="#i-calendar"/></svg> 签到</div>
+        </div>
+        <div class="rights">
+          <div class="r"><b>1</b><span>发布机会</span></div><div class="div"></div>
+          <div class="r"><b>不限</b><span>浏览次数</span></div><div class="div"></div>
+          <div class="r"><b>30</b><span>解锁次数</span></div>
+        </div>
+      </div>
+      <div class="search" onclick="toast('跳转搜索')"><svg class="icon"><use href="#i-search"/></svg> 搜索需求 / 服务 / 用户</div>
+      <div class="sec">
+        <div class="grid">
+          <div class="g"><div class="gi" style="background:#fef3c7"><svg class="icon"><use href="#i-tool"/></svg></div>发布服务</div>
+          <div class="g"><div class="gi" style="background:#fce7f3"><svg class="icon"><use href="#i-store"/></svg></div>服务广场</div>
+          <div class="g"><div class="gi" style="background:#fff7ed"><svg class="icon"><use href="#i-crown"/></svg></div>会员中心</div>
+          <div class="g"><div class="gi" style="background:#f0fdf4"><svg class="icon"><use href="#i-message"/></svg></div>消息通知</div>
+        </div>
+      </div>
+      <div class="sec">
+        <h3>推荐服务 <span class="more" onclick="toast('全部服务')">查看全部 ›</span></h3>
+        <div class="card">
+          <div class="row"><div class="avatar">A</div><div><div class="t" style="font-size:14px">阿May · 钢琴陪练</div><div class="muted"><svg class="icon"><use href="#i-star"/></svg>4.9 · 已接单 326</div></div></div>
+          <div class="meta"><span class="chip">音乐</span><span class="chip">陪练</span><span class="price">¥199/小时</span></div>
+        </div>
+      </div>
+      <div class="sec">
+        <h3>推荐需求 <span class="more" onclick="toast('抢单大厅')">查看全部 ›</span></h3>
+        <div class="card">
+          <div class="t">周末轰趴主持 2 名</div>
+          <div class="meta"><span><svg class="icon"><use href="#i-pin"/></svg> 朝阳·三里屯</span><span><svg class="icon"><use href="#i-clock"/></svg> 周六 19:00</span></div>
+          <div class="meta"><span class="price">悬赏 ¥80/人</span><span class="chip">含面试福利 ¥15</span><span>已报 3/5</span></div>
+        </div>
+      </div>
+      <div class="tabbar">
+        <div class="tb active"><svg class="icon"><use href="#i-home"/></svg><br>首页</div><div class="tb"><svg class="icon"><use href="#i-flame"/></svg><br>抢单</div>
+        <div class="tb"><svg class="icon"><use href="#i-plus"/></svg><br>发布</div><div class="tb"><svg class="icon"><use href="#i-list"/></svg><br>订单</div><div class="tb"><svg class="icon"><use href="#i-user-plus"/></svg><br>我的</div>
+      </div>
+    </div>
+
+    <!-- SIGNIN -->
+    <div class="screen" id="sign">
+      <div class="topbar back"><span class="ico">‹</span><div class="ttl">每日签到</div></div>
+      <div class="signcard">
+        <div class="big">立即签到</div>
+        <div style="font-size:12px;opacity:.92">签到可获得：1 次需求发布机会 + 20 次服务广场浏览次数</div>
+      </div>
+      <div class="sec">
+        <div class="shead">连续签到进度</div>
+        <div class="row"><span class="muted" style="font-size:12px">连续签到 3/7 天</span><span class="muted" style="font-size:11px;margin-left:auto">满7天送1次解锁机会</span></div>
+        <div class="progress"><i></i></div>
+      </div>
+      <div class="sec">
+        <div class="shead">2026年8月</div>
+        <div class="cal" id="cal"></div>
+      </div>
+      <div class="sec"><button class="btn ghost" onclick="toast('查看签到记录')">查看我的签到记录</button></div>
+    </div>
+
+    <!-- PUBLISH -->
+    <div class="screen" id="publish">
+      <div class="topbar back"><span class="ico">‹</span><div class="ttl">发布需求</div></div>
+      <div class="sec" style="padding-bottom:4px">
+        <div class="field"><span>需求类型</span><div class="seg"><span class="on">短期</span><span>长期</span></div></div>
+        <div class="field"><span>服务时间</span><span class="v">08-15 19:00 ›</span></div>
+        <div class="field"><span>服务位置</span><span class="v"><svg class="icon"><use href="#i-pin"/></svg> 定位/输入 ›</span></div>
+        <div class="field"><span>需求类别</span><span class="v">选择类别 ›</span></div>
+        <div class="field"><span>悬赏金额</span><input placeholder="可填 0 元"></div>
+        <div class="hint">账户现金余额需≥该金额；0 元为无悬赏需求，消耗通用权益 1 次</div>
+        <div class="field" style="margin-top:8px"><span>面试福利</span><div class="seg"><span class="on">关闭</span><span>开启</span></div></div>
+        <div class="field"><span>报名人数上限</span><input placeholder="如 5"></div>
+        <div class="field"><span>年龄范围</span><span class="v">18 ~ 45 ›</span></div>
+        <div class="field"><span>性别限制</span><div class="seg"><span class="on">不限</span><span>男</span><span>女</span></div></div>
+        <div class="field"><span>技能要求</span><span class="v">标签多选 +›</span></div>
+        <div class="field"><span>置顶发布</span><span class="v" style="color:var(--gold)">会员专享 · 剩1次</span></div>
+        <div class="field" style="border:none"><span>需求描述</span></div>
+        <textarea style="width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px;height:70px;resize:none" placeholder="描述你的需求…"></textarea>
+      </div>
+      <div class="barfix">
+        <button class="btn ghost" style="width:40%" onclick="toast('预览需求')">预览</button>
+        <button class="btn" style="width:60%" onclick="toast('提交：扣1次发布机会+冻结悬赏')">提交发布</button>
+      </div>
+    </div>
+
+    <!-- GRAB -->
+    <div class="screen" id="grab">
+      <div class="topbar back"><div class="ttl">抢单大厅</div></div>
+      <div class="tab2"><div class="on">有面试福利</div><div>无面试福利</div></div>
+      <div class="sec">
+        <div class="card">
+          <div class="t">周末轰趴主持 2 名</div>
+          <div class="meta"><span><svg class="icon"><use href="#i-pin"/></svg> 朝阳·三里屯</span><span><svg class="icon"><use href="#i-clock"/></svg> 周六 19:00</span><span>短期</span></div>
+          <div class="meta"><span class="price">悬赏 ¥80/人</span><span class="chip">面试福利 ¥15</span><span>已报 3/5</span></div>
+          <button class="btn" style="margin-top:10px" onclick="go('detail')">查看详情 / 报名</button>
+        </div>
+        <div class="card">
+          <div class="t">拍摄写真模特 1 名</div>
+          <div class="meta"><span><svg class="icon"><use href="#i-pin"/></svg> 海淀·中关村</span><span><svg class="icon"><use href="#i-clock"/></svg> 周日 14:00</span><span>短期</span></div>
+          <div class="meta"><span class="price">悬赏 ¥120/人</span><span class="chip">面试福利 ¥20</span><span>已报 1/3</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DETAIL -->
+    <div class="screen" id="detail">
+      <div class="topbar back"><span class="ico">‹</span><div class="ttl">需求详情</div><span class="ico" onclick="toast('收藏')"><svg class="icon"><use href="#i-star"/></svg></span></div>
+      <div class="sec">
+        <div class="t" style="font-size:16px">周末轰趴主持 2 名</div>
+        <div class="meta" style="margin-top:8px"><span><svg class="icon"><use href="#i-pin"/></svg> 朝阳·三里屯</span><span><svg class="icon"><use href="#i-clock"/></svg> 周六 19:00</span><span>短期</span></div>
+        <div class="meta"><span class="price">悬赏 ¥80/人</span><span class="chip">面试福利 ¥15</span><span>报名 3/5</span></div>
+        <div style="margin-top:10px;font-size:13px;color:#444;line-height:1.6">需要 2 名有主持/控场经验的小伙伴，现场气氛活跃，含面试福利，提交视频即通过。</div>
+        <div style="margin-top:8px"><span class="chip">18-35岁</span><span class="chip">不限性别</span><span class="chip">控场</span><span class="chip">才艺</span></div>
+      </div>
+      <div class="sec">
+        <div class="shead">报名列表（发布者视角）</div>
+        <div class="card row"><div class="avatar">B</div><div style="flex:1"><div style="font-size:13px">小布</div><div class="muted"><svg class="icon"><use href="#i-video"/></svg> 面试视频 · <svg class="icon"><use href="#i-star"/></svg>4.8</div></div><button class="btn gold" style="width:auto;padding:6px 12px" onclick="toast('打赏解锁联系方式')">解锁</button><button class="btn ghost" style="width:auto;padding:6px 12px" onclick="toast('审核通过')">通过</button></div>
+      </div>
+      <div class="barfix"><button class="btn" onclick="toast('跳转面试视频上传')">立即报名（传视频）</button></div>
+    </div>
+
+    <!-- PLAZA -->
+    <div class="screen" id="plaza">
+      <div class="topbar back"><div class="ttl">服务广场</div></div>
+      <div class="tab2"><div class="on">普通服务</div><div>达人专区</div><div>明星专区</div></div>
+      <div class="prize"><svg class="icon"><use href="#i-alert"/></svg> 普通/白银用户仅开放官方认证服务前 5 条；明星专区仅黑金可浏览</div>
+      <div class="sec">
+        <div class="card">
+          <div class="row"><div class="avatar">M</div><div style="flex:1"><div class="t" style="font-size:14px">Mike · 健身私教 <span class="badge b-silver">认证</span></div><div class="muted"><svg class="icon"><use href="#i-star"/></svg>4.9 · 已接单 512</div></div></div>
+          <div class="meta"><span class="chip">健身</span><span class="chip">私教</span><span class="price">¥299/节</span></div>
+          <button class="btn" style="margin-top:10px" onclick="go('svc')">查看主页 / 解锁</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICE DETAIL / USER PROFILE -->
+    <div class="screen" id="svc">
+      <div class="topbar back"><span class="ico">‹</span><div class="ttl">服务人员主页</div></div>
+      <div class="hero" style="padding-top:34px">
+        <div class="u"><div class="avatar">M</div><div><div class="nm">Mike <span class="badge b-silver">认证</span></div><div class="muted" style="color:#e8e8ff;font-size:11px">实名 · 微信 · 手机号 <svg class="icon"><use href="#i-check"/></svg></div></div></div>
+      </div>
+      <div class="sec">
+        <div class="row" style="justify-content:space-between"><div><div class="t" style="font-size:15px">健身私教 · 1v1</div><div class="muted"><svg class="icon"><use href="#i-star"/></svg>4.9 · 接单 512 · 面试记录 38</div></div><div class="price">¥299/节</div></div>
+        <div style="margin-top:8px;font-size:13px;color:#444;line-height:1.6">国家健身教练认证，擅长增肌减脂与体态矫正，可上门或场馆。</div>
+      </div>
+      <div class="sec" style="background:#fff7ed;border:1px solid #fde68a">
+        <div class="row" style="justify-content:space-between"><div><div style="font-weight:600">联系方式已锁定</div><div class="hint" style="color:#92400e">无法添加可申请全额退款</div></div><button class="btn gold" style="width:auto" onclick="toast('扣权益/现金10元 → 解锁')">解锁（10元）</button></div>
+      </div>
+      <div class="sec">
+        <div class="field"><span>服务时间</span><span class="v">选择 ›</span></div>
+        <div class="field"><span>人数</span><span class="v">1 人</span></div>
+        <div class="field" style="border:none"><span>合计</span><span class="price">¥299</span></div>
+      </div>
+      <div class="barfix"><button class="btn" onclick="toast('下单 → 双方打卡 → 结算')">立即下单</button></div>
+    </div>
+
+    <!-- MEMBER (optimized) -->
+    <div class="screen" id="member">
+      <div class="mhead">
+        <div class="mh-top">
+          <div class="mh-id">
+            <div class="mh-avatar"><svg class="icon"><use href="#i-crown"/></svg></div>
+            <div>
+              <div class="lv">黄金会员 <span class="mh-pill">当前等级</span></div>
+              <div class="muted" style="color:#c9cad9;font-size:11px;margin-top:3px">有效期至 2026-09-12 · 通用权益剩余 30</div>
+            </div>
+          </div>
+          <button class="mh-up" onclick="toast('升级黑金会员')">升级 ›</button>
+        </div>
+        <div class="mh-prog">
+          <div class="mh-prog-bar"><i style="width:72%"></i></div>
+          <div class="mh-prog-txt"><span>剩余 31 天</span><span>距黑金还差 19 天权益</span></div>
+        </div>
+      </div>
+      <div class="mstats">
+        <div class="s"><svg class="icon s-ic"><use href="#i-unlock"/></svg><b>不限</b><span>浏览次数</span></div>
+        <div class="s"><svg class="icon s-ic"><use href="#i-gift"/></svg><b>30</b><span>通用权益</span></div>
+        <div class="s"><svg class="icon s-ic"><use href="#i-pin"/></svg><b>1</b><span>置顶次数</span></div>
+      </div>
+      <div class="sec">
+        <h3>黄金会员尊享权益 <span class="more" onclick="toast('查看全部权益')">查看全部 ›</span></h3>
+        <div class="pgrid">
+          <div class="pg"><div class="pg-i" style="background:#eef0ff;color:var(--brand)"><svg class="icon"><use href="#i-unlock"/></svg></div><div class="pg-t">浏览不限</div><div class="pg-d">全站畅看</div></div>
+          <div class="pg"><div class="pg-i" style="background:#fff4e0;color:#E9B949"><svg class="icon"><use href="#i-gift"/></svg></div><div class="pg-t">通用 30/月</div><div class="pg-d">解锁联系</div></div>
+          <div class="pg"><div class="pg-i" style="background:#eafaf0;color:var(--green)"><svg class="icon"><use href="#i-zap"/></svg></div><div class="pg-t">优先曝光</div><div class="pg-d">需求靠前</div></div>
+          <div class="pg"><div class="pg-i" style="background:#fdeef0;color:var(--red)"><svg class="icon"><use href="#i-pin"/></svg></div><div class="pg-t">置顶 1 次</div><div class="pg-d">每月专属</div></div>
+          <div class="pg"><div class="pg-i" style="background:#fff4e0;color:#E9B949"><svg class="icon"><use href="#i-star"/></svg></div><div class="pg-t">达人专区</div><div class="pg-d">接单特权</div></div>
+          <div class="pg"><div class="pg-i" style="background:#eef0ff;color:var(--brand)"><svg class="icon"><use href="#i-message"/></svg></div><div class="pg-t">专属客服</div><div class="pg-d">1v1 响应</div></div>
+        </div>
+      </div>
+      <div class="mtitle">会员套餐</div>
+      <div class="mcard s"><div class="rib">基础</div><h4>白银会员</h4><div class="sub">基础畅享</div>
+        <ul><li><svg class="icon"><use href="#i-check"/></svg> 浏览不限</li><li><svg class="icon"><use href="#i-check"/></svg> 通用 5/月</li><li><svg class="icon"><use href="#i-check"/></svg> 会员标识</li></ul>
+        <div class="bottom"><div class="p">¥68<small>/月</small></div><button class="cta" onclick="toast('开通白银')">立即开通</button></div></div>
+      <div class="mcard g cur"><div class="rib hot">当前</div><h4>黄金会员</h4><div class="sub">达人专区 + 优先曝光</div>
+        <ul><li><svg class="icon"><use href="#i-check"/></svg> 浏览不限</li><li><svg class="icon"><use href="#i-check"/></svg> 通用 30/月</li><li><svg class="icon"><use href="#i-check"/></svg> 达人专区 / 优先曝光</li><li><svg class="icon"><use href="#i-check"/></svg> 置顶 1 次/月</li></ul>
+        <div class="bottom"><div class="p">¥128<small>/月</small></div><button class="cta on" onclick="toast('续费黄金')">续费</button></div></div>
+      <div class="mcard b"><div class="rib vip">尊享</div><h4>黑金会员</h4><div class="sub">永久尊享 · 明星专区</div>
+        <ul><li><svg class="icon"><use href="#i-check"/></svg> 浏览/通用 不限</li><li><svg class="icon"><use href="#i-check"/></svg> 达人+明星专区</li><li><svg class="icon"><use href="#i-check"/></svg> 置顶 1 次/日</li><li><svg class="icon"><use href="#i-check"/></svg> 1v1 客服</li></ul>
+        <div class="bottom"><div class="p">¥2999<small>/永久</small></div><button class="cta" onclick="toast('开通黑金')">立即开通</button></div></div>
+      <div class="mfoot">开通会员即代表同意 <a onclick="toast('会员服务协议')">《会员服务协议》</a></div>
+    </div>
+
+    <!-- MINE -->
+    <div class="screen" id="mine">
+      <div class="hero" style="padding-top:40px">
+        <div class="u"><div class="avatar">小</div><div><div class="nm">小鹿同学 <span class="badge b-gold">黄金</span></div><div class="muted" style="color:#e8e8ff;font-size:11px">点击余额充值/提现</div></div></div>
+        <div class="rights">
+          <div class="r"><b>¥1,280</b><span>现金余额</span></div><div class="div"></div>
+          <div class="r"><b>3,420</b><span>积分余额</span></div>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="row" style="justify-content:space-around;text-align:center">
+          <div><b>12</b><div class="muted">发布需求</div></div>
+          <div><b>48</b><div class="muted">接单量</div></div>
+          <div><b>21</b><div class="muted">服务售卖</div></div>
+          <div><b>¥6,540</b><div class="muted">本月收入</div></div>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="grid" style="grid-template-columns:repeat(4,1fr)">
+          <div class="g"><div class="gi" style="background:#eef0ff"><svg class="icon"><use href="#i-list"/></svg></div><div>我的需求</div></div><div class="g"><div class="gi" style="background:#fef3c7"><svg class="icon"><use href="#i-tool"/></svg></div><div>我的服务</div></div>
+          <div class="g"><div class="gi" style="background:#f0fdf4"><svg class="icon"><use href="#i-package"/></svg></div><div>我的订单</div></div><div class="g"><div class="gi" style="background:#fff7ed"><svg class="icon"><use href="#i-calendar"/></svg></div><div>每日签到</div></div>
+          <div class="g"><div class="gi" style="background:#eef0ff"><svg class="icon"><use href="#i-money"/></svg></div><div>充值中心</div></div><div class="g"><div class="gi" style="background:#fff7ed"><svg class="icon"><use href="#i-bank"/></svg></div><div>我要提现</div></div>
+          <div class="g"><div class="gi" style="background:#eafaf0"><svg class="icon"><use href="#i-shield"/></svg></div><div>认证中心</div></div><div class="g"><div class="gi" style="background:#fff4e0"><svg class="icon"><use href="#i-crown"/></svg></div><div>会员中心</div></div>
+          <div class="g"><div class="gi" style="background:#fef3c7"><svg class="icon"><use href="#i-star"/></svg></div><div>我的收藏</div></div><div class="g"><div class="gi" style="background:#f0fdf4"><svg class="icon"><use href="#i-message"/></svg></div><div>消息通知</div></div>
+          <div class="g"><div class="gi" style="background:#eef0ff"><svg class="icon"><use href="#i-help"/></svg></div><div>帮助反馈</div></div><div class="g"><div class="gi" style="background:#f1f2f6"><svg class="icon"><use href="#i-settings"/></svg></div><div>设置</div></div>
+        </div>
+      </div>
+      <div class="tabbar">
+        <div class="tb"><svg class="icon"><use href="#i-home"/></svg><br>首页</div><div class="tb"><svg class="icon"><use href="#i-flame"/></svg><br>抢单</div>
+        <div class="tb"><svg class="icon"><use href="#i-plus"/></svg><br>发布</div><div class="tb"><svg class="icon"><use href="#i-list"/></svg><br>订单</div><div class="tb active"><svg class="icon"><use href="#i-user-plus"/></svg><br>我的</div>
+      </div>
+    </div>
+
+    <!-- CHECKIN -->
+    <div class="screen" id="checkin">
+      <div class="topbar back"><span class="ico">‹</span><div class="ttl">现场打卡</div></div>
+      <div class="geo">
+        <div class="ok"><svg class="icon"><use href="#i-check"/></svg> 当前位置与服务位置一致，可打卡</div>
+        <div class="muted" style="margin-top:6px">服务地点：朝阳·三里屯 · 距离 12m</div>
+      </div>
+      <div class="cam"><svg class="icon"><use href="#i-camera"/></svg><br>拍摄现场照片（必传）</div>
+      <div class="barfix"><button class="btn" onclick="toast('开始打卡成功 → 进入服务')">确认打卡（开始）</button></div>
+      <div style="padding:0 14px 20px"><div class="muted">结束服务后再次打卡（结束），将触发资金结算：佣金 10% 入账积分账户，服务方冻结 7 天。</div></div>
+    </div>
+
+
+
+    <!-- RECHARGE -->
+    <div class="screen" id="recharge">
+      <div class="topbar back"><span class="ico">‹</span><div class="ttl">账户充值</div></div>
+      <div class="sec">
+        <div class="shead">充值金额（直接进入现金账户）</div>
+        <div class="qa">
+          <div class="b on">100 元</div><div class="b">200 元</div><div class="b">500 元</div><div class="b">1000 元</div>
+        </div>
+        <div class="field" style="border:none;margin-top:12px"><span>自定义金额（元）</span><input style="width:52%" placeholder="如 300"></div>
+      </div>
+      <div class="sec">
+        <div class="shead">充值方式</div>
+        <div class="li"><svg class="icon pay"><use href="#i-wechat"/></svg> 微信支付<span class="r">推荐 ›</span></div>
+        <div class="li"><svg class="icon pay"><use href="#i-alipay"/></svg> 支付宝<span class="r">›</span></div>
+      </div>
+      <div class="barfix"><button class="btn" onclick="toast('调起支付（沙箱）')">确认充值 ¥100</button></div>
+    </div>
+
+    <!-- WITHDRAW -->
+    <div class="screen" id="withdraw">
+      <div class="topbar back"><span class="ico">‹</span><div class="ttl">提现申请</div></div>
+      <div class="sec">
+        <div class="row" style="justify-content:space-between"><span>现金余额</span><b>¥1,280</b></div>
+        <div class="row" style="justify-content:space-between;border-top:1px solid var(--line);margin-top:8px;padding-top:8px"><span>积分余额</span><b>3,420 分</b></div>
+      </div>
+      <div class="sec">
+        <div class="shead">提现账户类型</div>
+        <div class="qa"><div class="b on">现金账户</div><div class="b">积分账户</div></div>
+        <div class="field" style="border:none"><span>姓名</span><input placeholder="收款人姓名" style="text-align:right"></div>
+        <div class="field"><span>账号</span><input placeholder="微信/支付宝/银行卡"></div>
+        <div class="field"><span>金额</span><input placeholder="提现金额"></div>
+        <div class="hint">积分满 100 可提现，手续费 10%；现金提现免手续费。每日最多提交 3 次，待处理过多需等待平台处理。</div>
+      </div>
+      <div class="barfix"><button class="btn" onclick="toast('提交提现申请')">提交提现申请</button></div>
+    </div>
+
+    <!-- WITHDRAW LIST -->
+    <div class="screen" id="withdrawlist">
+      <div class="topbar back"><span class="ico">‹</span><div class="ttl">提现记录</div></div>
+      <div class="list">
+        <div class="li"><div><div>现金提现 ¥500</div><div class="muted">08-10 14:22</div></div><span class="r" style="color:var(--green)">已打款</span></div>
+        <div class="li"><div><div>积分提现 1000 分</div><div class="muted">08-08 09:11 · 实到 ¥900</div></div><span class="r" style="color:var(--gold)">已打款(扣10%)</span></div>
+        <div class="li"><div><div>现金提现 ¥200</div><div class="muted">08-12 11:40</div></div><span class="r" style="color:var(--sub)">审核中</span></div>
+        <div class="li"><div><div>积分提现 300 分</div><div class="muted">08-05 20:03</div></div><span class="r" style="color:var(--red)">已驳回</span></div>
+      </div>
+    </div>
+
+    <!-- ACCOUNT FLOW -->
+    <div class="screen" id="accflow">
+      <div class="topbar back"><span class="ico">‹</span><div class="ttl">账户流水</div></div>
+      <div class="seg" style="margin:10px"><span class="on">全部</span><span>充值</span><span>消费</span><span>提现</span><span>冻结</span></div>
+      <div class="list">
+        <div class="li" onclick="go('flowdetail')"><div><div><svg class="icon"><use href="#i-money"/></svg> 账户充值</div><div class="muted">08-12 · 微信</div></div><span class="r" style="color:var(--green)">+100</span></div>
+        <div class="li"><div><div><svg class="icon"><use href="#i-unlock"/></svg> 解锁联系方式</div><div class="muted">08-11 · 服务方 Mike</div></div><span class="r" style="color:var(--red)">-10</span></div>
+        <div class="li"><div><div><svg class="icon"><use href="#i-bank"/></svg> 提现</div><div class="muted">08-10 · 已打款</div></div><span class="r" style="color:var(--red)">-500</span></div>
+        <div class="li"><div><div><svg class="icon"><use href="#i-gift"/></svg> 面试福利发放</div><div class="muted">08-09 · 需求报名</div></div><span class="r" style="color:var(--green)">+15 分</span></div>
+        <div class="li"><div><div><svg class="icon"><use href="#i-snow"/></svg> 佣金冻结</div><div class="muted">08-08 · 订单结算</div></div><span class="r" style="color:var(--sub)">-270(冻7天)</span></div>
+      </div>
+    </div>
+
+    <!-- FLOW DETAIL -->
+    <div class="screen" id="flowdetail">
+      <div class="topbar back"><span class="ico">‹</span><div class="ttl">流水详情</div></div>
+      <div class="sec" style="text-align:center">
+        <div class="muted">交易金额</div><div style="font-size:28px;font-weight:700;color:var(--green);margin:6px 0">+100.00 元</div>
+        <span class="chip">充值成功</span>
+      </div>
+      <div class="list">
+        <div class="li">交易类型<span class="r">账户充值</span></div>
+        <div class="li">支付方式<span class="r"><svg class="icon pay"><use href="#i-wechat"/></svg> 微信支付</span></div>
+        <div class="li">流水号<span class="r">F20260812140288123</span></div>
+        <div class="li">交易时间<span class="r">2026-08-12 14:02</span></div>
+        <div class="li">账户余额<span class="r">¥1,280.00</span></div>
+      </div>
+    </div>
+
+    <!-- RIGHTS FLOW -->
+    <div class="screen" id="rightsflow">
+      <div class="topbar back"><span class="ico">‹</span><div class="ttl">权益流水</div></div>
+      <div class="list">
+        <div class="li"><div><div><svg class="icon"><use href="#i-refresh"/></svg> 每日签到发放</div><div class="muted">08-12 · 发布机会+1/浏览20</div></div><span class="r" style="color:var(--green)">+1</span></div>
+        <div class="li"><div><div><svg class="icon"><use href="#i-unlock"/></svg> 解锁联系方式</div><div class="muted">08-11 · 服务方主页</div></div><span class="r" style="color:var(--red)">-1 解锁</span></div>
+        <div class="li"><div><div><svg class="icon"><use href="#i-gift"/></svg> 连续7天奖励</div><div class="muted">08-09 · 解锁机会</div></div><span class="r" style="color:var(--green)">+1</span></div>
+        <div class="li"><div><div><svg class="icon"><use href="#i-shield"/></svg> 实名认证奖励</div><div class="muted">08-01 · 通用权益</div></div><span class="r" style="color:var(--green)">+1</span></div>
+        <div class="li"><div><div><svg class="icon"><use href="#i-edit"/></svg> 发布需求消耗</div><div class="muted">08-05</div></div><span class="r" style="color:var(--red)">-1 发布</span></div>
+      </div>
+    </div>
+
+    <!-- ORDER LIST -->
+    <div class="screen" id="order">
+      <div class="topbar back"><div class="ttl">我的订单</div></div>
+      <div class="seg" style="margin:10px"><span class="on">全部</span><span>我发的</span><span>我接的</span></div>
+      <div class="list">
+        <div class="li" onclick="go('orderdetail')"><div style="flex:1"><div class="row" style="gap:6px"><span class="chip" style="background:#eef0ff">需求单</span><span class="chip" style="background:#f0fdf4">我发的</span></div><div style="font-weight:600;margin-top:4px">周末轰趴主持</div><div class="muted">服务时间 08-15 19:00 · 三里屯</div></div><span class="r">¥80 · 待打卡 ›</span></div>
+        <div class="li"><div style="flex:1"><div class="row" style="gap:6px"><span class="chip" style="background:#fef3c7">服务单</span><span class="chip" style="background:#eef0ff">我接的</span></div><div style="font-weight:600;margin-top:4px">健身私教 1v1</div><div class="muted">服务时间 08-13 20:00 · 国贸</div></div><span class="r">¥299 · 服务中 ›</span></div>
+        <div class="li"><div style="flex:1"><div class="row" style="gap:6px"><span class="chip" style="background:#eef0ff">需求单</span><span class="chip" style="background:#f0fdf4">我发的</span></div><div style="font-weight:600;margin-top:4px">拍摄写真模特</div><div class="muted">已完成 · 双方已评价</div></div><span class="r">¥120 · 已完成 ›</span></div>
+      </div>
+    </div>
+
+    <!-- ORDER DETAIL -->
+    <div class="screen" id="orderdetail">
+      <div class="topbar back"><span class="ico">‹</span><div class="ttl">订单详情</div></div>
+      <div class="statuscard"><div class="si"><svg class="icon"><use href="#i-settings"/></svg></div><div><div style="font-weight:700;font-size:16px">待服务 · 双方打卡中</div><div style="font-size:12px;opacity:.9">请按约定到达服务地点现场打卡</div></div></div>
+      <div class="sec">
+        <div class="steps"><div class="st done"><div class="n">1</div>已下单</div><div class="st active"><div class="n">2</div>待打卡</div><div class="st"><div class="n">3</div>服务中</div><div class="st"><div class="n">4</div>待确认</div><div class="st"><div class="n">5</div>已完成</div></div>
+      </div>
+      <div class="list">
+        <div class="li">订单编号<span class="r">DD2026081500123</span></div>
+        <div class="li">需求标题<span class="r">周末轰趴主持</span></div>
+        <div class="li">订单金额<span class="r price">¥80.00</span></div>
+        <div class="li">服务时间<span class="r">08-15 19:00</span></div>
+        <div class="li">服务地址<span class="r">三里屯·导航 ›</span></div>
+      </div>
+      <div class="list">
+        <div class="li"><div class="row"><div class="avatar" style="width:34px;height:34px;font-size:13px">需</div><div>需求方 · 小鹿<span class="r" style="margin-left:8px">联系 ›</span></div></div></div>
+        <div class="li"><div class="row"><div class="avatar" style="width:34px;height:34px;font-size:13px">服</div><div>服务方 · 小布<span class="r" style="margin-left:8px">联系 ›</span></div></div></div>
+      </div>
+      <div class="barfix"><button class="btn ghost" style="width:45%" onclick="toast('取消订单')">取消</button><button class="btn" style="width:55%" onclick="toast('跳转现场打卡')">去打卡</button></div>
+    </div>
+
+    <!-- EVALUATE -->
+    <div class="screen" id="evaluate">
+      <div class="topbar back"><span class="ico">‹</span><div class="ttl">服务评价</div></div>
+      <div class="sec" style="text-align:center">
+        <div class="avatar" style="margin:0 auto 8px;width:56px;height:56px">服</div>
+        <div style="font-weight:600">为「健身私教 Mike」评分</div>
+        <div class="stars"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></div>
+        <div class="hint">点击星星评分（5 星制）</div>
+      </div>
+      <div class="sec">
+        <div class="shead">文字评价</div>
+        <textarea class="textarea" placeholder="说说这次服务的体验吧～"></textarea>
+        <div class="imggrid" style="margin-top:10px"><div class="im"></div><div class="im"></div><div class="im" style="display:flex;align-items:center;justify-content:center;color:#999">＋</div></div>
+      </div>
+      <div class="barfix"><button class="btn" onclick="toast('提交双向评价')">提交评价</button></div>
+    </div>
+
+    <!-- ENROLL VIDEO -->
+    <div class="screen" id="enrollvideo">
+      <div class="topbar back"><span class="ico">‹</span><div class="ttl">提交面试视频</div></div>
+      <div class="sec" style="background:#fff7ed;border:1px solid #fde68a">
+        <div style="font-size:13px;color:#92400e">上传 15~60 秒视频；若需求含面试福利，提交后福利自动发放到你的积分账户。</div>
+      </div>
+      <div class="sec">
+        <div class="cam" style="border:2px dashed #c7c9d6;border-radius:14px;height:220px;display:flex;align-items:center;justify-content:center;color:var(--sub);flex-direction:column;gap:8px"><svg class="icon"><use href="#i-video"/></svg><br>拍摄 / 选择视频（15-60s）</div>
+      </div>
+      <div class="barfix"><button class="btn" onclick="toast('提交视频 → 进入审核')">提交视频</button></div>
+    </div>
+
+    <!-- MY DEMANDS -->
+    <div class="screen" id="mydemands">
+      <div class="topbar back"><span class="ico">‹</span><div class="ttl">我的需求</div></div>
+      <div class="seg" style="margin:10px"><span class="on">进行中</span><span>已完成</span><span>已取消</span></div>
+      <div class="list">
+        <div class="li"><div style="flex:1"><div style="font-weight:600">周末轰趴主持 2 名</div><div class="muted">悬赏 ¥80 · 已报 3/5 · 待审核</div></div><span class="r">管理 ›</span></div>
+        <div class="li"><div style="flex:1"><div style="font-weight:600">拍摄写真模特</div><div class="muted">悬赏 ¥120 · 服务中</div></div><span class="r">查看 ›</span></div>
+        <div class="li"><div style="flex:1"><div style="font-weight:600">展会礼仪协助</div><div class="muted">无悬赏 · 报名截止</div></div><span class="r">编辑 ›</span></div>
+      </div>
+    </div>
+
+    <!-- MY SERVICES -->
+    <div class="screen" id="myservices">
+      <div class="topbar back"><span class="ico">‹</span><div class="ttl">我的服务</div></div>
+      <div class="list">
+        <div class="li"><div style="flex:1"><div class="row" style="gap:6px"><span class="chip">普通</span></div><div style="font-weight:600;margin-top:4px">钢琴陪练</div><div class="muted">¥199/小时 · 已接单 326 · 在售</div></div><span class="r">下架 ›</span></div>
+        <div class="li"><div style="flex:1"><div class="row" style="gap:6px"><span class="chip">达人</span></div><div style="font-weight:600;margin-top:4px">声乐指导</div><div class="muted">¥260/节 · 审核通过 · 在售</div></div><span class="r">编辑 ›</span></div>
+        <div class="li"><div style="flex:1"><div style="font-weight:600">吉他弹唱</div><div class="muted">已下架</div></div><span class="r">上架 ›</span></div>
+      </div>
+    </div>
+
+    <!-- MY ENROLLS -->
+    <div class="screen" id="myenrolls">
+      <div class="topbar back"><span class="ico">‹</span><div class="ttl">我的报名</div></div>
+      <div class="list">
+        <div class="li"><div style="flex:1"><div style="font-weight:600">周末轰趴主持</div><div class="muted">已通过 · 待打卡</div></div><span class="r" style="color:var(--green)">通过</span></div>
+        <div class="li"><div style="flex:1"><div style="font-weight:600">展会礼仪协助</div><div class="muted">审核中 · 视频已提交</div></div><span class="r" style="color:var(--gold)">审核中</span></div>
+        <div class="li"><div style="flex:1"><div style="font-weight:600">拍摄写真模特</div><div class="muted">已拒绝</div></div><span class="r" style="color:var(--red)">未通过</span></div>
+      </div>
+    </div>
+
+    <!-- MY FAV -->
+    <div class="screen" id="myfav">
+      <div class="topbar back"><span class="ico">‹</span><div class="ttl">我的收藏</div></div>
+      <div class="seg" style="margin:10px"><span class="on">需求</span><span>服务</span></div>
+      <div class="list">
+        <div class="li"><div style="flex:1"><div style="font-weight:600">生日派对主持</div><div class="muted"><svg class="icon"><use href="#i-pin"/></svg> 海淀 · 悬赏 ¥90</div></div><span class="r">查看 ›</span></div>
+        <div class="li"><div style="flex:1"><div style="font-weight:600">街舞教学</div><div class="muted">¥180/节 · Mike</div></div><span class="r">查看 ›</span></div>
+      </div>
+    </div>
+
+    <!-- INVITE -->
+    <div class="screen" id="invite">
+      <div class="topbar back"><span class="ico">‹</span><div class="ttl">邀请好友</div></div>
+      <div class="statuscard" style="background:linear-gradient(135deg,#f6c453,#e0a82e);color:#3a2f00"><div class="si"><svg class="icon"><use href="#i-handshake"/></svg></div><div><div style="font-weight:700;font-size:16px">邀请码：XL2026LU</div><div style="font-size:12px;opacity:.9">分享给好友，双方得奖励</div></div></div>
+      <div class="sec">
+        <div class="shead">奖励规则</div>
+        <div class="li">好友注册并完成实名<span class="r" style="color:var(--green)">+1 通用权益</span></div>
+        <div class="li">好友办理会员<span class="r" style="color:var(--green)">赠同级 7 天</span></div>
+      </div>
+      <div class="sec" style="text-align:center"><div class="imggrid" style="grid-template-columns:1fr;max-width:160px;margin:0 auto"><div class="im" style="aspect-ratio:1;background:linear-gradient(135deg,#6366F1,#8b5cf6)"></div></div><div class="muted" style="margin-top:8px">我的专属海报</div></div>
+      <div class="barfix"><button class="btn" onclick="toast('生成海报/转发')">邀请好友得奖励</button></div>
+    </div>
+
+    <!-- MESSAGE -->
+    <div class="screen" id="message">
+      <div class="topbar back"><span class="ico">‹</span><div class="ttl">消息中心</div></div>
+      <div class="seg" style="margin:10px"><span class="on">私信</span><span>系统通知</span></div>
+      <div class="list">
+        <div class="li" onclick="go('chatlist')"><div class="row"><div class="avatar" style="width:40px;height:40px;font-size:14px">Mike</div><div style="flex:1"><div style="font-weight:600">Mike</div><div class="muted">已解锁联系方式，方便沟通～</div></div></div><span class="r"><span class="dot"></span> 2分钟前</span></div>
+        <div class="li"><div class="row"><div class="avatar" style="width:40px;height:40px;font-size:14px;background:linear-gradient(135deg,#34d399,#10b981)">系</div><div style="flex:1"><div style="font-weight:600">系统通知</div><div class="muted">您的提现申请已打款 ¥500</div></div></div><span class="r">昨天</span></div>
+        <div class="li"><div class="row"><div class="avatar" style="width:40px;height:40px;font-size:14px;background:linear-gradient(135deg,#34d399,#10b981)">审</div><div style="flex:1"><div style="font-weight:600">审核结果</div><div class="muted">实名认证已通过</div></div></div><span class="r">08-01</span></div>
+      </div>
+    </div>
+
+    <!-- CHAT LIST -->
+    <div class="screen" id="chatlist">
+      <div class="topbar back"><span class="ico">‹</span><div class="ttl">私信</div></div>
+      <div class="list">
+        <div class="li" onclick="go('chatdetail')"><div class="row"><div class="avatar" style="width:42px;height:42px;font-size:14px">Mike</div><div style="flex:1"><div class="row" style="justify-content:space-between"><span style="font-weight:600">Mike</span><span class="muted" style="font-size:11px">2分钟前</span></div><div class="muted">已解锁联系方式，方便沟通～</div></div></div><span class="r"><span class="dot"></span></span></div>
+        <div class="li"><div class="row"><div class="avatar" style="width:42px;height:42px;font-size:14px">小布</div><div style="flex:1"><div class="row" style="justify-content:space-between"><span style="font-weight:600">小布</span><span class="muted" style="font-size:11px">昨天</span></div><div class="muted">好的，周六准时到～</div></div></div></div>
+        <div class="li"><div class="row"><div class="avatar" style="width:42px;height:42px;font-size:14px">阿May</div><div style="flex:1"><div class="row" style="justify-content:space-between"><span style="font-weight:600">阿May</span><span class="muted" style="font-size:11px">周一</span></div><div class="muted">钢琴陪练时间确认一下</div></div></div></div>
+      </div>
+    </div>
+
+    <!-- CHAT DETAIL -->
+    <div class="screen" id="chatdetail">
+      <div class="topbar back"><span class="ico">‹</span><div class="ttl">Mike</div><span class="ico" onclick="toast('更多')">⋯</span></div>
+      <div class="chatwrap">
+        <div class="bubble in">你好，看到你发布的需求了，我有主持经验～</div>
+        <div class="bubble out">好的，已通过你的报名，联系方式在这：138****8888</div>
+        <div class="bubble in">收到！周六 19:00 三里屯见 <svg class="icon"><use href="#i-thumb-up"/></svg></div>
+        <div class="bubble out">辛苦啦，现场见～</div>
+      </div>
+      <div class="chatbox"><input placeholder="输入消息…"><button class="btn" style="width:auto;padding:8px 16px" onclick="toast('发送')">发送</button></div>
+    </div>
+
+    <!-- MOMENT LIST -->
+    <div class="screen" id="momentlist">
+      <div class="topbar back" style="justify-content:space-between"><span class="ico">‹</span><div><div style="font-weight:700">动态广场</div><div class="muted" style="font-size:11px;color:#e8e8ff">分享技能日常 · 点赞/评论/打赏</div></div><button class="btn ghost" style="width:auto;padding:6px 14px" onclick="go('momentpub')">发布</button></div>
+      <div class="momentcard">
+        <div class="top"><div class="avatar" style="width:36px;height:36px;font-size:13px">Mike</div><div style="flex:1"><div style="font-weight:600;font-size:13px">Mike <span class="vip vip-2">黄金</span></div><div class="muted" style="font-size:11px">2小时前</div></div></div>
+        <div class="txt">今天带学员完成 12 周减脂计划，体脂率降了 4%！健身真的改变生活<svg class="icon"><use href="#i-zap"/></svg></div>
+        <div class="imggrid"><div class="im"></div><div class="im"></div><div class="im"></div></div>
+        <div class="mact"><button>赞 36</button><button>评论 8</button><button onclick="toast('打赏现金')">打赏 12</button></div>
+      </div>
+      <div class="momentcard">
+        <div class="top"><div class="avatar" style="width:36px;height:36px;font-size:13px">阿May</div><div style="flex:1"><div style="font-weight:600;font-size:13px">阿May <span class="vip vip-3">黑金</span></div><div class="muted" style="font-size:11px">昨天</div></div></div>
+        <div class="txt">钢琴陪练预约开放中，附一段肖邦夜曲片段～<svg class="icon"><use href="#i-music"/></svg></div>
+        <div class="mact"><button class="liked">赞 102</button><button>评论 23</button><button>打赏 40</button></div>
+      </div>
+    </div>
+
+    <!-- MOMENT PUBLISH -->
+    <div class="screen" id="momentpub">
+      <div class="topbar back" style="justify-content:space-between"><span class="ico">‹</span><div class="ttl">发布动态</div><button class="btn ghost" style="width:auto;padding:6px 14px" onclick="toast('发布动态')">发布</button></div>
+      <div class="sec">
+        <textarea class="textarea" style="height:120px" placeholder="分享你的技能日常、接单故事…"></textarea>
+        <div class="imggrid" style="margin-top:10px"><div class="im"></div><div class="im"></div><div class="im" style="display:flex;align-items:center;justify-content:center;color:#999;font-size:22px">＋</div></div>
+      </div>
+      <div class="sec"><div class="li"><svg class="icon"><use href="#i-tag"/></svg> 添加技能标签<span class="r">›</span></div><div class="li"><svg class="icon"><use href="#i-pin"/></svg> 添加位置<span class="r">›</span></div></div>
+    </div>
+
+    <!-- PROFILE AUTH -->
+    <div class="screen" id="profileauth">
+      <div class="topbar back"><span class="ico">‹</span><div class="ttl">个人资料与认证</div></div>
+      <div class="sec">
+        <div class="shead">基础资料</div>
+        <div class="field"><span>昵称</span><input value="小鹿同学" style="text-align:right"></div>
+        <div class="field"><span>手机号</span><input value="138****6666" style="text-align:right"></div>
+        <div class="field"><span>性别</span><span class="v">女 ›</span></div>
+      </div>
+      <div class="sec">
+        <div class="shead">认证信息</div>
+        <div class="li"><svg class="icon"><use href="#i-id"/></svg> 实名认证 <span class="chip" style="background:#dcfce7;color:#16a34a">已通过</span><span class="r">›</span></div>
+        <div class="li"><svg class="icon"><use href="#i-car"/></svg> 车产认证 <span class="r" style="color:var(--gold)">去认证 ›</span></div>
+        <div class="li"><svg class="icon"><use href="#i-home"/></svg> 房产认证 <span class="r" style="color:var(--gold)">去认证 ›</span></div>
+        <div class="li"><svg class="icon"><use href="#i-graduation"/></svg> 达人认证 <span class="r" style="color:var(--gold)">去认证 ›</span></div>
+        <div class="hint">车产：手持钥匙、背景方向盘、指定手势拍照；房产：房产证封面；达人：技能视频/证书。</div>
+      </div>
+    </div>
+
+    <!-- REPORT LIST -->
+    <div class="screen" id="reportlist">
+      <div class="topbar back"><span class="ico">‹</span><div class="ttl">我的举报 / 申诉</div></div>
+      <div class="seg" style="margin:10px"><span class="on">举报</span><span>申诉</span></div>
+      <div class="list">
+        <div class="li"><div style="flex:1"><div style="font-weight:600">举报用户「中介小王」</div><div class="muted">联系方式异常 · 已上传 3 张截图</div></div><span class="r" style="color:var(--gold)">审核中</span></div>
+        <div class="li"><div style="flex:1"><div style="font-weight:600">举报服务「虚假陪玩」</div><div class="muted">违规内容 · 已处理</div></div><span class="r" style="color:var(--green)">已通过·返权益2</span></div>
+      </div>
+    </div>
+
+    <!-- REPORT USER -->
+    <div class="screen" id="reportuser">
+      <div class="topbar back"><span class="ico">‹</span><div class="ttl">用户举报</div></div>
+      <div class="sec">
+        <div class="field" style="border:none"><span>举报对象</span><span class="v">中介小王</span></div>
+        <div class="field"><span>举报类型</span><span class="v">联系方式异常 ›</span></div>
+        <div class="shead mt">举报说明</div>
+        <textarea class="textarea" placeholder="请说明异常情况、沟通过程或违规内容"></textarea>
+        <div class="shead mt">凭证图片 <span class="muted">2/3</span></div>
+        <div class="imggrid"><div class="im"></div><div class="im"></div><div class="im" style="display:flex;align-items:center;justify-content:center;color:#999;font-size:22px">＋</div></div>
+        <div class="hint">联系方式异常、中介诱导等问题建议上传截图，最多 3 张。</div>
+      </div>
+      <div class="barfix"><button class="btn" onclick="toast('提交举报')">提交举报</button></div>
+    </div>
+
+    <!-- APPEAL -->
+    <div class="screen" id="appeal">
+      <div class="topbar back"><span class="ico">‹</span><div class="ttl">订单申诉</div></div>
+      <div class="sec">
+        <div class="field" style="border:none"><span>申诉订单</span><span class="v">DD202608050099</span></div>
+        <div class="field"><span>申诉类型</span><span class="v">对方未到场 ›</span></div>
+        <div class="shead mt">申诉说明</div>
+        <textarea class="textarea" placeholder="描述争议经过，便于客服仲裁"></textarea>
+        <div class="shead mt">凭证图片 <span class="muted">1/3</span></div>
+        <div class="imggrid"><div class="im"></div><div class="im" style="display:flex;align-items:center;justify-content:center;color:#999;font-size:22px">＋</div><div class="im" style="display:flex;align-items:center;justify-content:center;color:#999;font-size:22px">＋</div></div>
+        <div class="hint">申诉同样需凭证，客服仲裁后处理违约与返还。</div>
+      </div>
+      <div class="barfix"><button class="btn" onclick="toast('提交申诉')">提交申诉</button></div>
+    </div>
+
+    <!-- BLOCK -->
+    <div class="screen" id="block">
+      <div class="topbar back"><span class="ico">‹</span><div class="ttl">拉黑列表</div></div>
+      <div class="list">
+        <div class="li"><div class="row"><div class="avatar" style="width:40px;height:40px;font-size:14px">王</div><div style="flex:1"><div style="font-weight:600">中介小王</div><div class="muted">双方已不可见</div></div></div><span class="r" style="color:var(--brand)" onclick="toast('解除拉黑')">解除 ›</span></div>
+        <div class="li"><div class="row"><div class="avatar" style="width:40px;height:40px;font-size:14px">李</div><div style="flex:1"><div style="font-weight:600">李师傅</div><div class="muted">双方已不可见</div></div></div><span class="r" style="color:var(--brand)" onclick="toast('解除拉黑')">解除 ›</span></div>
+      </div>
+    </div>
+
+    <!-- HELP -->
+    <div class="screen" id="help">
+      <div class="topbar back"><span class="ico">‹</span><div class="ttl">帮助与反馈</div></div>
+      <div class="list">
+        <div class="li"><svg class="icon"><use href="#i-book"/></svg> 如何使用平台<span class="r">›</span></div>
+        <div class="li"><svg class="icon"><use href="#i-lock"/></svg> 资金与账号安全<span class="r">›</span></div>
+        <div class="li"><svg class="icon"><use href="#i-bulb"/></svg> 会员权益说明<span class="r">›</span></div>
+        <div class="li"><svg class="icon"><use href="#i-alert"/></svg> 违约与申诉规则<span class="r">›</span></div>
+      </div>
+      <div class="sec" style="margin-top:14px"><button class="btn ghost" onclick="toast('提交反馈')">提交反馈 / 意见</button></div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="screen" id="settings">
+      <div class="topbar back"><span class="ico">‹</span><div class="ttl">设置</div></div>
+      <div class="list">
+        <div class="li"><svg class="icon"><use href="#i-shield"/></svg> 个人资料与认证<span class="r">›</span></div>
+        <div class="li"><svg class="icon"><use href="#i-phone"/></svg> 联系方式管理<span class="r">›</span></div>
+        <div class="li"><svg class="icon"><use href="#i-ban"/></svg> 拉黑列表<span class="r">›</span></div>
+      </div>
+      <div class="list" style="margin-top:14px">
+        <div class="li"><svg class="icon"><use href="#i-help"/></svg> 帮助与反馈<span class="r">›</span></div>
+        <div class="li" style="color:var(--red)">退出登录</div>
+      </div>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="screen" id="search">
+      <div class="topbar back" style="gap:8px"><span class="ico">‹</span><div class="search" style="flex:1;margin:0;background:#fff;border-radius:20px;padding:8px 14px;color:var(--sub)"><svg class="icon"><use href="#i-search"/></svg> 搜索需求/服务/用户</div></div>
+      <div class="seg" style="margin:10px"><span class="on">需求</span><span>服务</span><span>用户</span></div>
+      <div class="list">
+        <div class="li"><div style="flex:1"><div style="font-weight:600">周末轰趴主持</div><div class="muted"><svg class="icon"><use href="#i-pin"/></svg> 三里屯 · 悬赏 ¥80</div></div><span class="r">›</span></div>
+        <div class="li"><div style="flex:1"><div style="font-weight:600">展会礼仪</div><div class="muted"><svg class="icon"><use href="#i-pin"/></svg> 国贸 · 无悬赏</div></div><span class="r">›</span></div>
+        <div class="li"><div style="flex:1"><div style="font-weight:600">生日派对主持</div><div class="muted"><svg class="icon"><use href="#i-pin"/></svg> 海淀 · 悬赏 ¥90</div></div><span class="r">›</span></div>
+      </div>
+    </div>
+
+    <!-- USER PROFILE -->
+    <div class="screen" id="userprofile">
+      <div class="topbar dark back"><span class="ico">‹</span><div class="ttl">用户主页</div><span class="ico" onclick="toast('更多')">⋯</span></div>
+      <div class="hero" style="background:linear-gradient(135deg,#6366F1,#8b5cf6);padding-top:34px;padding-bottom:16px">
+        <div class="u"><div class="avatar">M</div><div><div class="nm">Mike <span class="badge b-silver">认证</span></div><div class="muted" style="color:#e8e8ff;font-size:11px">实名·微信·手机号 <svg class="icon"><use href="#i-check"/></svg> · 关注 1.2k</div></div></div>
+        <div class="row" style="margin-top:12px;gap:18px">
+          <button class="btn ghost" style="width:auto;padding:7px 18px" onclick="toast('关注')">+ 关注</button>
+          <button class="btn gold" style="width:auto;padding:7px 18px" onclick="toast('发起私信')">私信</button>
+          <button class="btn" style="width:auto;padding:7px 18px" onclick="toast('拉黑/举报')">⋯</button>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="row" style="justify-content:space-between"><div><div style="font-weight:600">健身私教 1v1</div><div class="muted"><svg class="icon"><use href="#i-star"/></svg>4.9 · 接单 512 · 评价 480</div></div><div class="price">¥299/节</div></div>
+      </div>
+      <div class="sec">
+        <div class="shead">TA 的服务</div>
+        <div class="li"><svg class="icon"><use href="#i-dumbbell"/></svg> 增肌减脂私教<span class="r">¥299 ›</span></div>
+        <div class="li"><svg class="icon"><use href="#i-activity"/></svg> 体态矫正<span class="r">¥259 ›</span></div>
+      </div>
+      <div class="sec"><div class="shead">TA 的动态</div>
+        <div class="muted">12 条动态 · 点击查看动态广场</div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // nav switch
+  const nav = document.getElementById('nav');
+  nav.addEventListener('click', e=>{
+    const b = e.target.closest('button'); if(!b) return;
+    document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    const s = b.dataset.s;
+    document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
+    document.getElementById(s).classList.add('active');
+  });
+  function go(s){
+    document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active', x.dataset.s===s));
+    document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
+    document.getElementById(s).classList.add('active');
+  }
+  // toast
+  let tt;
+  function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1400);}
+  // calendar render (August 2026, mark 1-3 signed)
+  (function(){
+    const cal=document.getElementById('cal');
+    const wk=['日','一','二','三','四','五','六'];
+    wk.forEach(w=>{const d=document.createElement('div');d.className='d t';d.textContent=w;cal.appendChild(d);});
+    const first=new Date(2026,7,1).getDay();
+    for(let i=0;i<first;i++){const e=document.createElement('div');e.className='d';e.style.visibility='hidden';cal.appendChild(e);}
+    for(let d=1;d<=31;d++){
+      const e=document.createElement('div');e.className='d'+(d<=3?' on':'');e.textContent=d;cal.appendChild(e);
+    }
+  })();
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5"/><path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></symbol><symbol id="i-user-plus" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h2"/><path d="M19 8v6M16 11h6"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.7 7-6.5 0-3-2-5-3-7-.5 2-2 3-2 5 0-2-1.5-3-1.5-5C13 8 12 6 12 6s-2 4-4 6c-1.5 1.5-3 3-3 5.5C5 19.3 8 22 12 22z"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></symbol><symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 19 L3 7 L7 11 L12 4.5 L17 11 L21 7 L21 19 Z"/><path d="M3 15 H21"/><circle cx="3" cy="7" r="1.6"/><circle cx="12" cy="4.5" r="1.6"/><circle cx="21" cy="7" r="1.6"/><circle cx="12" cy="17" r="1.8"/></symbol><symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.7 2.7-2.7-2.7z"/></symbol><symbol id="i-message" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.4 8.4 0 0 1-4-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-4A8.5 8.5 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v10h16V9"/><path d="M4 13h16"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 L19.5 5.2 V11 C19.5 15.8 16.2 19 12 20.5 C7.8 19 4.5 15.8 4.5 11 V5.2 Z"/><path d="M8.6 12 L11 14.3 L15.4 9.7"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3l2-3h8l2 3h3a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></symbol><symbol id="i-money" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.4-2.5 1.5-2.5 3s2.5 1.5 2.5 3a2.5 2.5 0 0 1-5 0"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol><symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M4 10l8-6 8 6"/><path d="M5 10v11M19 10v11M9 21v-6h6v6"/></symbol><symbol id="i-video" viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5z"/><path d="M3 5h11a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.3 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.3a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9a3 3 0 0 1 5.6 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5 11 15l4.5-5"/></symbol><symbol id="i-unlock" viewBox="0 0 24 24"><path d="M7 11V7a5 5 0 0 1 9.9-1"/><path d="M3 11h18v10H3z"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 11h14v10H5z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol><symbol id="i-handshake" viewBox="0 0 24 24"><path d="M11 17l2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.9-3.9a3 3 0 0 0-4.2 0l-.9.9a1 1 0 1 1-3-3l2.8-2.8a5.8 5.8 0 0 1 7.1-.9l.5.3a2 2 0 0 0 1.4.2L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6 18.4 18.4"/></symbol><symbol id="i-siren" viewBox="0 0 24 24"><path d="M12 3v3M5 12h14M7 9v4a5 5 0 0 0 10 0V9M12 22a3 3 0 0 0 3-3H9a3 3 0 0 0 3 3z"/></symbol><symbol id="i-gift" viewBox="0 0 24 24"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M8 7h8M8 11h8M8 15h5"/></symbol><symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M4.9 4.9 19.1 19.1M19.1 4.9 4.9 19.1"/><path d="M12 6l-2 2 2 2 2-2zM12 18l-2-2 2-2 2 2zM6 12l2-2 2 2-2 2zM18 12l-2-2-2 2 2 2z"/></symbol><symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M3 13l2-5a2 2 0 0 1 1.9-1.4h10.2A2 2 0 0 1 19 8l2 5"/><path d="M3 13h18v4H3z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></symbol><symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="currentColor" stroke="none"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.8-3.4L23 10M1 14l4.7 4.4A9 9 0 0 0 20.5 15L23 14"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.5-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2z"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.8 1 1.5 1 2.5h6c0-1 .3-1.7 1-2.5A6 6 0 0 0 12 3z"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1L12 21l7.7-7.6 1.1-1a5.5 5.5 0 0 0 0-7.8z"/></symbol><symbol id="i-thumb-up" viewBox="0 0 24 24"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.3a2 2 0 0 0 2-1.7l1.4-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0l-8-8A2 2 0 0 1 2 11V4a2 2 0 0 1 2-2h7a2 2 0 0 1 1.4.6l8 8a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol><symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/></symbol><symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol><symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4M3 12h18"/></symbol><symbol id="i-graduation" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 2.5 3 6 3s6-2 6-3v-5"/></symbol><symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M14 9h4M14 13h4M7 16h10"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M6 7l-3 6a3 3 0 0 0 6 0L6 7zM18 7l-3 6a3 3 0 0 0 6 0l-3-6zM6 7h12"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/></symbol><symbol id="i-wechat" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" style="fill:#07C160;stroke:none"/><text x="12" y="16.6" font-size="12" font-family="-apple-system,'PingFang SC',sans-serif" font-weight="700" text-anchor="middle" style="fill:#fff;stroke:none">微</text></symbol><symbol id="i-alipay" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" style="fill:#1677FF;stroke:none"/><text x="12" y="16.6" font-size="12" font-family="-apple-system,'PingFang SC',sans-serif" font-weight="700" text-anchor="middle" style="fill:#fff;stroke:none">支</text></symbol><symbol id="i-signal" viewBox="0 0 24 24"><path d="M3 18h2v3H3zM8 13h2v8H8zM13 8h2v13h-2zM18 3h2v18h-2z"/></symbol><symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor" stroke="none"/></symbol><symbol id="i-battery" viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 10v4"/><rect x="4" y="9" width="13" height="6" rx="1" style="fill:currentColor;stroke:none"/></symbol></defs></svg>
+<style>
+.icon{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round;vertical-align:-0.125em;flex:none;
+  display:inline-block;overflow:visible}
+.barfix .icon,.tab .icon{vertical-align:-0.25em}
+.icon.pay{width:20px;height:20px;stroke:none;border-radius:5px}
+</style>
+
+</body>
+</html>

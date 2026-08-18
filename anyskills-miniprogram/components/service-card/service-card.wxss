@@ -1,0 +1,92 @@
+/* 服务卡片 */
+.card {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  margin: 0 24rpx 20rpx;
+  box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.04);
+  gap: 20rpx;
+}
+
+.card-flush {
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+  border-bottom: 1rpx solid #f1f2f6;
+}
+
+.card:active {
+  background: #fafafa;
+}
+
+.avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #4f46e5, #7c3aed);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1f2937;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name {
+  font-size: 24rpx;
+  color: #9ca3af;
+  margin: 6rpx 0;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  margin-top: 4rpx;
+}
+
+.tags text {
+  font-size: 22rpx;
+  color: #6366f1;
+  background: #eef2ff;
+  border-radius: 12rpx;
+  padding: 4rpx 12rpx;
+  line-height: 1.4;
+}
+
+.price-col {
+  display: flex;
+  align-items: baseline;
+  flex-shrink: 0;
+}
+
+.price-symbol {
+  font-size: 22rpx;
+  color: #ef4444;
+  font-weight: 600;
+}
+
+.price-value {
+  font-size: 36rpx;
+  color: #ef4444;
+  font-weight: 700;
+  line-height: 1.1;
+}

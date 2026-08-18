@@ -1,0 +1,49 @@
+/* 评价页：仅页面级样式，ui-* 组件类均来自 app.wxss，不在此重复定义 */
+
+/* 评分头部卡片居中 */
+.eval-head {
+  text-align: center;
+  padding-top: 24rpx;
+  padding-bottom: 24rpx;
+}
+
+/* 头像圆（原型 .avatar，本地类） */
+.avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  margin: 0 auto 18rpx;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: #fff;
+  font-size: 40rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 评分标题 */
+.eval-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+/* 未选中星星：覆盖品牌紫色为灰色（ui-star-off 非 kit 类，属页面级） */
+.ui-star-off {
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgMmwzLjA5IDYuMjZMMjIgOS4yN2wtNSA0Ljg3IDEuMTggNi44OEwxMiAxNy43N2wtNi4xOCAzLjI1TDcgMTQuMTQgMiA5LjI3bDYuOTEtMS4wMXoiLz48L3N2Zz4=");
+}
+
+/* 图片上传中遮罩（非 kit 类，页面级） */
+.uploading {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 42rpx;
+  line-height: 42rpx;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  text-align: center;
+  font-size: 22rpx;
+}

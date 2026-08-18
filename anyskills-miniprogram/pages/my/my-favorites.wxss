@@ -1,0 +1,150 @@
+/* 我的收藏 */
+.container {
+  min-height: 100vh;
+  background: #f5f6fa;
+  padding: 20rpx;
+  box-sizing: border-box;
+}
+
+.favorite-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.demand-card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18rpx;
+}
+
+.title {
+  flex: 1;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1f2937;
+  line-height: 1.4;
+}
+
+.status-tag {
+  font-size: 22rpx;
+  border-radius: 16rpx;
+  padding: 6rpx 14rpx;
+  white-space: nowrap;
+  background: #eef2ff;
+  color: #6366f1;
+}
+
+.status-3 {
+  background: #ecfdf5;
+  color: #059669;
+}
+
+.status-4,
+.status-0 {
+  background: #fef2f2;
+  color: #ef4444;
+}
+
+.reward {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #ef4444;
+  margin: 16rpx 0;
+}
+
+.info-row {
+  display: flex;
+  gap: 18rpx;
+  margin-top: 10rpx;
+  font-size: 26rpx;
+}
+
+.label {
+  width: 120rpx;
+  color: #9ca3af;
+}
+
+.value {
+  flex: 1;
+  color: #4b5563;
+  line-height: 1.45;
+  display: flex;
+  align-items: center;
+}
+
+.addr-ico {
+  width: 26rpx;
+  height: 26rpx;
+  margin-right: 8rpx;
+  flex-shrink: 0;
+}
+
+.stats {
+  display: flex;
+  gap: 28rpx;
+  color: #9ca3af;
+  font-size: 24rpx;
+  margin-top: 18rpx;
+}
+
+.actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 22rpx;
+}
+
+.btn {
+  flex: 1;
+  border-radius: 36rpx;
+  font-size: 26rpx;
+  line-height: 72rpx;
+  height: 72rpx;
+  font-weight: 500;
+}
+
+.btn.secondary {
+  background: #eef2ff;
+  color: #6366f1;
+}
+
+.btn.danger {
+  background: #fef2f2;
+  color: #ef4444;
+}
+
+.empty {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 100rpx 24rpx;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.empty-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.empty-tip {
+  font-size: 25rpx;
+  color: #9ca3af;
+}
+
+.load-more {
+  text-align: center;
+  color: #9ca3af;
+  font-size: 24rpx;
+  padding: 24rpx 0;
+}

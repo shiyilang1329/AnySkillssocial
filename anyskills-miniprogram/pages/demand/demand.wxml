@@ -1,0 +1,132 @@
+<view class="page">
+  <!-- 基础信息 -->
+  <view class="card">
+    <view class="field col">
+      <text class="f-label">需求标题</text>
+      <input class="f-input" data-key="title" value="{{form.title}}" bindinput="onInput" placeholder="一句话说清你的需求，如：周末活动主持协助" />
+    </view>
+
+    <view class="field">
+      <text class="f-label">需求类型</text>
+      <radio-group bindchange="onDemandTypeChange" class="seg">
+        <label class="seg-item {{form.demandType === 1 ? 'on' : ''}}"><radio value="0" checked="{{form.demandType === 1}}" style="display:none" />短期</label>
+        <label class="seg-item {{form.demandType === 2 ? 'on' : ''}}"><radio value="1" checked="{{form.demandType === 2}}" style="display:none" />长期</label>
+      </radio-group>
+    </view>
+
+    <view class="field">
+      <text class="f-label">服务时间</text>
+      <input class="f-input" data-key="serviceTime" value="{{form.serviceTime}}" bindinput="onInput" placeholder="如 2026-08-15 19:00" />
+    </view>
+
+    <view class="field">
+      <text class="f-label">服务位置</text>
+      <view class="field-value">
+        <input class="f-input" data-key="serviceAddress" value="{{form.serviceAddress}}" bindinput="onInput" placeholder="点击右侧定位或输入" />
+        <view class="loc-btn" bindtap="chooseLocation"><view class="ico ico-i-pin"></view></view>
+      </view>
+    </view>
+
+    <view class="field">
+      <text class="f-label">需求类别</text>
+      <picker mode="selector" range="{{categories}}" range-key="name" bindchange="onCategoryChange">
+        <view class="picker-value {{selectedCategoryName === '请选择分类' ? 'ph' : ''}}">{{selectedCategoryName}}<text class="arrow">›</text></view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <text class="f-label">悬赏金额</text>
+      <input class="f-input" type="digit" data-key="rewardAmount" value="{{form.rewardAmount}}" bindinput="onInput" placeholder="填 0 表示无悬赏" />
+    </view>
+    <view class="hint">有悬赏最低 10 元；0 元为无悬赏需求，将消耗 1 次发布权益</view>
+
+    <view class="field">
+      <text class="f-label">报名人数</text>
+      <input class="f-input" type="number" data-key="enrollLimit" value="{{form.enrollLimit}}" bindinput="onInput" placeholder="如 5" />
+    </view>
+
+    <view class="field">
+      <text class="f-label">年龄范围</text>
+      <view class="age-range-row">
+        <input class="age-input" type="number" data-key="ageMin" value="{{form.ageMin}}" bindinput="onInput" placeholder="最小" />
+        <text class="age-sep">~</text>
+        <input class="age-input" type="number" data-key="ageMax" value="{{form.ageMax}}" bindinput="onInput" placeholder="最大" />
+        <text class="age-unit">岁</text>
+      </view>
+    </view>
+
+    <view class="field">
+      <text class="f-label">性别限制</text>
+      <radio-group bindchange="onGenderChange" class="seg">
+        <label class="seg-item {{form.genderLimit === 0 ? 'on' : ''}}"><radio value="0" checked="{{form.genderLimit === 0}}" style="display:none" />不限</label>
+        <label class="seg-item {{form.genderLimit === 1 ? 'on' : ''}}"><radio value="1" checked="{{form.genderLimit === 1}}" style="display:none" />男</label>
+        <label class="seg-item {{form.genderLimit === 2 ? 'on' : ''}}"><radio value="2" checked="{{form.genderLimit === 2}}" style="display:none" />女</label>
+      </radio-group>
+    </view>
+
+    <view class="field">
+      <text class="f-label">技能要求</text>
+      <input class="f-input" data-key="skillText" value="{{form.skillText}}" bindinput="onInput" placeholder="如 唱歌,主持,摄影" />
+    </view>
+  </view>
+
+  <!-- 权益与发布设置 -->
+  <view class="card">
+    <view class="rights-row">
+      <view class="rights-item">
+        <text class="rights-num">{{rights.publishCount || 0}}</text>
+        <text class="rights-lab">发布机会</text>
+      </view>
+      <view class="rights-item">
+        <text class="rights-num">{{rights.topCount || 0}}</text>
+        <text class="rights-lab">置顶次数</text>
+      </view>
+    </view>
+
+    <view class="field">
+      <text class="f-label">面试福利</text>
+      <switch checked="{{form.interviewEnabled === 1}}" bindchange="toggleInterview" color="#6366F1" />
+    </view>
+    <view class="field" wx:if="{{form.interviewEnabled === 1}}">
+      <text class="f-label">面试金额</text>
+      <input class="f-input" type="digit" data-key="interviewAmount" value="{{form.interviewAmount}}" bindinput="onInput" placeholder="5-20 元" />
+    </view>
+
+    <view class="field" wx:if="{{!isEdit}}">
+      <view class="field-main">
+        <text class="f-label">置顶发布</text>
+        <text class="f-sub">消耗 1 次置顶权益，需求将在 7 天内优先展示</text>
+      </view>
+      <switch checked="{{form.isTop === 1}}" disabled="{{topDisabled}}" bindchange="toggleTop" color="#6366F1" />
+    </view>
+    <view class="hint" wx:if="{{!isEdit && topDisabled}}">暂无置顶次数，可开通黄金/黑金会员获取</view>
+  </view>
+
+  <!-- 详情与图片 -->
+  <view class="card">
+    <view class="field col">
+      <text class="f-label">需求描述</text>
+      <textarea class="f-input" data-key="content" value="{{form.content}}" bindinput="onInput" placeholder="描述服务内容、注意事项和筛选要求" />
+    </view>
+
+    <view class="field col">
+      <text class="f-label">需求图片</text>
+      <view class="image-grid">
+        <view class="image-item" wx:for="{{images}}" wx:key="path">
+          <image src="{{item.path}}" mode="aspectFill" data-index="{{index}}" bindtap="previewImage" />
+          <view class="uploading" wx:if="{{item.uploading}}">上传中</view>
+          <view class="remove" data-index="{{index}}" bindtap="removeImage">×</view>
+        </view>
+        <view class="add-image" wx:if="{{images.length < 6}}" bindtap="chooseImages">
+          <text class="plus">+</text>
+          <text>添加图片</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="btn-row">
+    <button class="btn-preview" bindtap="goPreview">预览</button>
+    <button class="primary" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submit">{{submitting ? '提交中' : isEdit ? '保存修改' : '提交发布'}}</button>
+  </view>
+</view>

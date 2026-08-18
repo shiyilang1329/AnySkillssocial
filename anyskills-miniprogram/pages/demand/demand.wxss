@@ -1,0 +1,328 @@
+/* 发布需求 —— 分组列表式排版 */
+.page {
+  min-height: 100vh;
+  background: #f5f6fa;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+.card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 8rpx 28rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+/* 列表行：标签左、控件右 */
+.field {
+  display: flex;
+  align-items: center;
+  padding: 26rpx 0;
+  border-bottom: 1rpx solid #f2f3f5;
+}
+
+.field:last-child {
+  border-bottom: none;
+}
+
+.field.col {
+  display: block;
+}
+
+.f-label {
+  flex: 0 0 170rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.field.col .f-label {
+  display: block;
+  margin-bottom: 14rpx;
+}
+
+.field-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* 置顶发布等带副文案的字段：标签按内容高度，解除 flex-basis 在纵向容器里被当成高度导致的空白 */
+.field-main .f-label {
+  flex: none;
+}
+
+.f-sub {
+  font-size: 23rpx;
+  color: #9ca3af;
+  margin-top: 6rpx;
+  line-height: 1.4;
+}
+
+/* 输入框 */
+.f-input {
+  flex: 1;
+  min-width: 0;
+  height: 64rpx;
+  background: #f7f8fb;
+  border-radius: 10rpx;
+  padding: 0 18rpx;
+  box-sizing: border-box;
+  font-size: 27rpx;
+  color: #1f2937;
+  border: 1rpx solid #eef0f5;
+}
+
+.field.col .f-input {
+  width: 100%;
+}
+
+textarea.f-input {
+  height: 180rpx;
+  padding: 18rpx;
+  line-height: 1.5;
+}
+
+/* 右侧值容器（位置定位等） */
+.field-value {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  min-width: 0;
+}
+
+.loc-btn {
+  flex: 0 0 64rpx;
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 10rpx;
+  background: #eef1ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loc-btn .ico {
+  width: 34rpx;
+  height: 34rpx;
+}
+
+/* 选择器 */
+.picker-value {
+  flex: 1;
+  text-align: right;
+  font-size: 27rpx;
+  color: #1f2937;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.picker-value.ph {
+  color: #9ca3af;
+}
+
+.arrow {
+  color: #c4c9d4;
+  margin-left: 6rpx;
+  font-size: 28rpx;
+}
+
+/* 分段控件（需求类型 / 性别限制） */
+.seg {
+  display: flex;
+  background: #f2f3f7;
+  border-radius: 12rpx;
+  padding: 4rpx;
+  flex: 1;
+  max-width: 360rpx;
+}
+
+.seg-item {
+  flex: 1;
+  text-align: center;
+  font-size: 26rpx;
+  color: #6b7280;
+  padding: 12rpx 0;
+  border-radius: 10rpx;
+}
+
+.seg-item.on {
+  background: #fff;
+  color: #6366f1;
+  font-weight: 600;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.06);
+}
+
+/* 年龄范围 */
+.age-range-row {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.age-input {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  height: 64rpx;
+  background: #f7f8fb;
+  border-radius: 10rpx;
+  padding: 0 12rpx;
+  box-sizing: border-box;
+  font-size: 27rpx;
+  color: #1f2937;
+  border: 1rpx solid #eef0f5;
+}
+
+.age-sep {
+  color: #9ca3af;
+  font-size: 30rpx;
+}
+
+.age-unit {
+  color: #6b7280;
+  font-size: 26rpx;
+  white-space: nowrap;
+}
+
+/* 图片上传 */
+.image-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-top: 4rpx;
+}
+
+.image-item,
+.add-image {
+  position: relative;
+  width: 154rpx;
+  height: 154rpx;
+  border-radius: 10rpx;
+  overflow: hidden;
+  background: #f7f8fb;
+}
+
+.image-item image {
+  width: 100%;
+  height: 100%;
+}
+
+.add-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx dashed #d1d5db;
+  color: #9ca3af;
+  font-size: 23rpx;
+}
+
+.plus {
+  font-size: 44rpx;
+  line-height: 44rpx;
+  color: #6366f1;
+}
+
+.remove {
+  position: absolute;
+  right: 6rpx;
+  top: 6rpx;
+  width: 36rpx;
+  height: 36rpx;
+  line-height: 34rpx;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  text-align: center;
+  font-size: 30rpx;
+}
+
+.uploading {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 42rpx;
+  line-height: 42rpx;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  text-align: center;
+  font-size: 22rpx;
+}
+
+/* 权益展示 */
+.rights-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+  padding: 24rpx 0;
+}
+
+.rights-item {
+  background: #f7f8fb;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  text-align: center;
+}
+
+.rights-num {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #6366f1;
+}
+
+.rights-lab {
+  font-size: 23rpx;
+  color: #9ca3af;
+}
+
+/* 提示 */
+.hint {
+  font-size: 23rpx;
+  color: #b45309;
+  background: #fffbeb;
+  border-radius: 12rpx;
+  padding: 14rpx 18rpx;
+  margin: 0 0 20rpx;
+}
+
+/* 按钮行 */
+.btn-row {
+  display: flex;
+  gap: 20rpx;
+  padding: 12rpx 0 40rpx;
+}
+
+.btn-row .primary {
+  flex: 2;
+}
+
+.btn-preview {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 44rpx;
+  background: #fff;
+  color: #6366f1;
+  font-size: 30rpx;
+  font-weight: 600;
+  border: 2rpx solid #6366f1;
+}
+
+.primary {
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 44rpx;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 600;
+  box-shadow: 0 8rpx 24rpx rgba(99, 102, 241, 0.3);
+}

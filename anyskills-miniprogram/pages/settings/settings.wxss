@@ -1,0 +1,5 @@
+/* 仅保留页面特有样式；ui-* 组件类由 app.wxss 全局提供，请勿在此重复定义 */
+.li-danger {
+  color: #ef4444;
+  font-weight: 600;
+}

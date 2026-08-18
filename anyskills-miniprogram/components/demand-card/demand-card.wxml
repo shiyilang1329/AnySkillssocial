@@ -1,0 +1,31 @@
+<view class="card {{flush ? 'card-flush' : ''}}" bindtap="onTap">
+  <view class="card-header">
+    <text class="title">{{item.title}}</text>
+    <view wx:if="{{item.interviewEnabled}}" class="gift-tag">
+      <view class="ico ico-i-gift gift-ico"></view>
+      <text>面试福利</text>
+    </view>
+  </view>
+  <view class="desc">{{item.content || '暂无描述'}}</view>
+  <view class="meta-row">
+    <view class="meta-item">
+      <view class="ico ico-i-pin meta-ico"></view>
+      <text>{{item.serviceAddress || '地址待定'}}</text>
+    </view>
+    <view wx:if="{{item.serviceTimeText}}" class="meta-item">
+      <view class="ico ico-i-clock meta-ico"></view>
+      <text>{{item.serviceTimeText}}</text>
+    </view>
+  </view>
+  <view class="card-footer">
+    <view class="price-wrap">
+      <text class="price-symbol">¥</text>
+      <text class="price-value">{{item.rewardAmount}}</text>
+    </view>
+    <view class="footer-right">
+      <text wx:if="{{item.interviewEnabled}}" class="gift-amount">+¥{{item.interviewAmount}}</text>
+      <text wx:if="{{showDistance && item.distanceText}}" class="distance-tag">{{item.distanceText}}</text>
+      <text class="enroll-count">{{item.enrollCount || 0}}/{{item.enrollLimit || '不限'}}人</text>
+    </view>
+  </view>
+</view>

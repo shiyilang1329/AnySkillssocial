@@ -1,0 +1,5 @@
+/* 充值页：仅保留 ui- 组件 kit 之外的页面专属样式 */
+.rch-li-on {
+  background: #f5f3ff;
+  border-radius: 14rpx;
+}

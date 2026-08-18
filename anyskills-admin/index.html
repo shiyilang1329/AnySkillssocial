@@ -1,0 +1,1553 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AnySkills 管理台</title>
+  <link rel="stylesheet" href="./styles.css?v=20260814c">
+</head>
+<body>
+  <main id="app" class="app">
+    <!-- 登录视图 -->
+    <section id="loginView" class="login-view">
+      <form id="loginForm" class="login-panel">
+        <div style="text-align:center">
+          <p class="eyebrow">AnySkills Admin</p>
+          <h1>管理台登录</h1>
+        </div>
+        <label>
+          <span>账号</span>
+          <input id="username" autocomplete="username" placeholder="请输入管理员账号">
+        </label>
+        <label>
+          <span>密码</span>
+          <input id="password" type="password" autocomplete="current-password" placeholder="请输入登录密码">
+        </label>
+        <button type="submit">登录</button>
+        <p id="loginError" class="error-text"></p>
+      </form>
+    </section>
+
+    <!-- 管理台主视图 -->
+    <section id="adminView" class="admin-view hidden">
+      <!-- 侧边栏 -->
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-logo">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </div>
+          <div class="brand-text">
+            <h2>AnySkills</h2>
+            <p>运营管理后台</p>
+          </div>
+          <button id="sidebarToggle" class="sidebar-toggle" type="button" title="收起 / 展开侧边栏" aria-label="收起或展开侧边栏">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+        </div>
+
+        <div class="sidebar-section">
+          <button class="section-label" type="button">审核中心</button>
+          <nav class="nav-group">
+            <button class="nav-item active" type="button" data-view="withdraw" data-requires="super">
+              <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 9v4"/><path d="M2 10h20"/></svg>
+              <span>提现审核</span>
+              <span class="nav-badge" id="badgeWithdraw" style="display:none">0</span>
+            </button>
+            <button class="nav-item" type="button" data-view="refund" data-requires="super">
+              <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+              <span>退款管理</span>
+              <span class="nav-badge" id="badgeRefund" style="display:none">0</span>
+            </button>
+            <button class="nav-item" type="button" data-view="auth">
+              <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>认证审核</span>
+              <span class="nav-badge" id="badgeAuth" style="display:none">0</span>
+            </button>
+            <button class="nav-item" type="button" data-view="report">
+              <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+              <span>举报/申诉审核</span>
+              <span class="nav-badge" id="badgeReport" style="display:none">0</span>
+            </button>
+            <button class="nav-item" type="button" data-view="risk">
+              <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>风控中心</span>
+              <span class="nav-badge" id="badgeRisk" style="display:none">0</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-section">
+          <button class="section-label" type="button">业务管理</button>
+          <nav class="nav-group">
+            <button class="nav-item" type="button" data-view="user">
+              <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>用户管理</span>
+            </button>
+            <button class="nav-item" type="button" data-view="demand">
+              <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span>需求管理</span>
+            </button>
+            <button class="nav-item" type="button" data-view="order">
+              <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              <span>订单管理</span>
+            </button>
+            <button class="nav-item" type="button" data-view="service">
+              <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>服务管理</span>
+            </button>
+            <button class="nav-item" type="button" data-view="moment">
+              <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg>
+              <span>动态管理</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-section">
+          <button class="section-label" type="button">运营工具</button>
+          <nav class="nav-group">
+            <button class="nav-item" type="button" data-view="evaluation">
+              <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span>评价管理</span>
+            </button>
+            <button class="nav-item" type="button" data-view="member">
+              <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.4 2.3 7.2L12 16.6 5.7 21l2.3-7.2-6-4.4h7.6z"/></svg>
+              <span>会员管理</span>
+            </button>
+            <button class="nav-item" type="button" data-view="category">
+              <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+              <span>类别管理</span>
+            </button>
+            <button class="nav-item" type="button" data-view="banner" data-requires="super">
+              <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>Banner管理</span>
+            </button>
+            <button class="nav-item" type="button" data-view="managers" data-requires="super">
+              <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>管理员管理</span>
+            </button>
+            <button class="nav-item" type="button" data-view="announcement" data-requires="super">
+              <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+              <span>公告管理</span>
+            </button>
+            <button class="nav-item" type="button" data-view="stats">
+              <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              <span>数据统计</span>
+            </button>
+            <button class="nav-item" type="button" data-view="operationLog">
+              <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+              <span>操作日志</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="admin-info">
+            <div class="admin-avatar">A</div>
+            <div class="admin-meta">
+              <span class="admin-name" id="adminNameEl">Admin</span>
+              <span class="admin-role" id="adminRoleEl">超级管理员</span>
+            </div>
+          </div>
+          <button id="changePasswordBtn" class="ghost-button" type="button" title="修改密码">
+            <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </button>
+          <button id="logoutBtn" class="ghost-button" type="button" title="退出登录">
+            <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
+      </aside>
+
+      <!-- 主内容区 -->
+      <section class="content">
+        <!-- 提现审核 -->
+        <section id="withdrawPanel" class="module-panel">
+          <header class="topbar">
+            <div>
+              <h1>提现审核</h1>
+              <p>处理现金和积分提现申请，驳回时自动退回用户账户</p>
+            </div>
+            <div class="topbar-actions">
+              <button id="exportWithdrawBtn" type="button" class="topbar-btn secondary">导出CSV</button>
+              <button id="refreshBtn" type="button" class="topbar-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>刷新</button>
+            </div>
+          </header>
+
+          <section class="filters">
+            <label>
+              <span>状态</span>
+              <select id="statusFilter">
+                <option value="">全部</option>
+                <option value="0">待审</option>
+                <option value="1">已通过</option>
+                <option value="2">已完成</option>
+                <option value="3">已驳回</option>
+              </select>
+            </label>
+            <label>
+              <span>账户</span>
+              <select id="accountTypeFilter">
+                <option value="">全部</option>
+                <option value="1">现金</option>
+                <option value="2">积分</option>
+              </select>
+            </label>
+            <label>
+              <span>用户</span>
+              <input id="userIdFilter" inputmode="numeric" placeholder="输入用户ID">
+            </label>
+          </section>
+
+          <section class="summary-row">
+            <div class="summary-card">
+              <span>总数</span>
+              <strong id="totalCount">0</strong>
+            </div>
+            <div class="summary-card">
+              <span>当前页</span>
+              <strong id="pageInfo">1 / 1</strong>
+            </div>
+          </section>
+
+          <section class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>申请单号</th>
+                  <th>用户</th>
+                  <th>收款人</th>
+                  <th>收款账号</th>
+                  <th>账户</th>
+                  <th>金额</th>
+                  <th>手续费</th>
+                  <th>到账</th>
+                  <th>状态</th>
+                  <th>时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="withdrawRows"></tbody>
+            </table>
+            <div id="emptyState" class="empty-state hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 9v4"/><path d="M2 10h20"/></svg><p>暂无提现申请</p></div>
+          </section>
+
+          <footer class="pager">
+            <button id="prevPageBtn" type="button">‹ 上一页</button>
+            <button id="nextPageBtn" type="button">下一页 ›</button>
+          </footer>
+        </section>
+
+        <!-- 退款管理 -->
+        <section id="refundPanel" class="module-panel hidden">
+          <header class="topbar">
+            <div>
+              <h1>退款管理</h1>
+              <p>处理订单退款申请，审核通过后按订单状态退回资金（未结算解冻、已结算退回并冲回服务方收入）</p>
+            </div>
+            <div class="topbar-actions">
+              <button id="addRefundBtn" type="button" class="topbar-btn">新建退款</button>
+              <button id="refreshRefundsBtn" type="button" class="topbar-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>刷新</button>
+            </div>
+          </header>
+
+          <div id="refundFormWrap" class="category-form-wrap hidden">
+            <h3>新建退款申请</h3>
+            <form id="refundForm" class="category-form">
+              <label><span>订单ID</span><input id="refundOrderId" type="number" required placeholder="输入订单ID"></label>
+              <label><span>退款原因</span><input id="refundReason" placeholder="如：买卖双方协商一致取消"></label>
+              <div class="form-actions">
+                <button type="submit">提交</button>
+                <button type="button" id="cancelRefundBtn" class="ghost-form-btn">取消</button>
+              </div>
+            </form>
+          </div>
+
+          <section class="filters">
+            <label>
+              <span>状态</span>
+              <select id="refundStatusFilter">
+                <option value="">全部</option>
+                <option value="0">待审核</option>
+                <option value="1">已退款</option>
+                <option value="2">已驳回</option>
+              </select>
+            </label>
+            <label>
+              <span>订单编号</span>
+              <input id="refundOrderNoFilter" placeholder="输入订单编号">
+            </label>
+            <label>
+              <span>申请人</span>
+              <input id="refundUserIdFilter" inputmode="numeric" placeholder="申请人用户ID">
+            </label>
+            <label class="wide-filter">
+              <span>关键词</span>
+              <input id="refundKeywordFilter" placeholder="订单编号 / 退款原因">
+            </label>
+          </section>
+
+          <section class="summary-row">
+            <div class="summary-card">
+              <span>退款总数</span>
+              <strong id="refundTotalCount">0</strong>
+            </div>
+            <div class="summary-card">
+              <span>当前页</span>
+              <strong id="refundPageInfo">1 / 1</strong>
+            </div>
+          </section>
+
+          <section class="table-wrap">
+            <table class="refund-table">
+              <thead>
+                <tr>
+                  <th>退款单号</th>
+                  <th>订单编号</th>
+                  <th>申请人</th>
+                  <th>退款金额</th>
+                  <th>退款原因</th>
+                  <th>状态</th>
+                  <th>申请时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="refundRows"></tbody>
+            </table>
+            <div id="refundEmptyState" class="empty-state hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg><p>暂无退款申请</p></div>
+          </section>
+
+          <footer class="pager">
+            <button id="prevRefundPageBtn" type="button">‹ 上一页</button>
+            <button id="nextRefundPageBtn" type="button">下一页 ›</button>
+          </footer>
+        </section>
+
+        <!-- 认证审核 -->
+        <section id="authPanel" class="module-panel hidden">
+          <header class="topbar">
+            <div>
+              <h1>认证审核</h1>
+              <p>审核用户提交的实名、车产、房产和达人认证资料</p>
+            </div>
+            <div class="topbar-actions">
+              <button id="exportAuthBtn" type="button" class="topbar-btn secondary">导出CSV</button>
+              <button id="refreshAuthBtn" type="button" class="topbar-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>刷新</button>
+            </div>
+          </header>
+
+          <section class="filters">
+            <label>
+              <span>状态</span>
+              <select id="authStatusFilter">
+                <option value="0">待审</option>
+                <option value="">全部</option>
+                <option value="1">已通过</option>
+                <option value="2">已驳回</option>
+              </select>
+            </label>
+            <label>
+              <span>认证类型</span>
+              <select id="authTypeFilter">
+                <option value="">全部</option>
+                <option value="1">实名认证</option>
+                <option value="2">车产认证</option>
+                <option value="3">房产认证</option>
+                <option value="4">达人认证</option>
+              </select>
+            </label>
+            <label>
+              <span>用户</span>
+              <input id="authUserIdFilter" inputmode="numeric" placeholder="输入用户ID">
+            </label>
+          </section>
+
+          <section class="summary-row">
+            <div class="summary-card">
+              <span>认证总数</span>
+              <strong id="authTotalCount">0</strong>
+            </div>
+            <div class="summary-card">
+              <span>当前页</span>
+              <strong id="authPageInfo">1 / 1</strong>
+            </div>
+          </section>
+
+          <section class="table-wrap">
+            <table class="auth-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>用户</th>
+                  <th>类型</th>
+                  <th>姓名</th>
+                  <th>证件</th>
+                  <th>状态</th>
+                  <th>备注</th>
+                  <th>更新时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="authRows"></tbody>
+            </table>
+            <div id="authEmptyState" class="empty-state hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><p>暂无认证记录</p></div>
+          </section>
+
+          <footer class="pager">
+            <button id="prevAuthPageBtn" type="button">‹ 上一页</button>
+            <button id="nextAuthPageBtn" type="button">下一页 ›</button>
+          </footer>
+        </section>
+
+        <!-- 举报/申诉审核 -->
+        <section id="reportPanel" class="module-panel hidden">
+          <header class="topbar">
+            <div>
+              <h1>举报/申诉审核</h1>
+              <p>处理用户举报、服务违规、联系方式异常和订单争议</p>
+            </div>
+            <div class="topbar-actions">
+              <button id="exportReportBtn" type="button" class="topbar-btn secondary">导出CSV</button>
+              <button id="refreshReportsBtn" type="button" class="topbar-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>刷新</button>
+            </div>
+          </header>
+
+          <section class="filters">
+            <label>
+              <span>状态</span>
+              <select id="reportStatusFilter">
+                <option value="0">待处理</option>
+                <option value="">全部</option>
+                <option value="1">成立</option>
+                <option value="2">不成立</option>
+              </select>
+            </label>
+            <label>
+              <span>对象类型</span>
+              <select id="reportTargetTypeFilter">
+                <option value="">全部</option>
+                <option value="1">用户</option>
+                <option value="3">订单</option>
+              </select>
+            </label>
+            <label>
+              <span>问题类型</span>
+              <select id="reportTypeFilter">
+                <option value="">全部</option>
+                <option value="1">联系方式异常</option>
+                <option value="2">中介/诱导</option>
+                <option value="3">服务违规</option>
+                <option value="4">订单争议</option>
+              </select>
+            </label>
+            <label>
+              <span>相关用户</span>
+              <input id="reportUserIdFilter" inputmode="numeric" placeholder="举报方 / 被举报方ID">
+            </label>
+          </section>
+
+          <section class="summary-row">
+            <div class="summary-card">
+              <span>举报/申诉总数</span>
+              <strong id="reportTotalCount">0</strong>
+            </div>
+            <div class="summary-card">
+              <span>当前页</span>
+              <strong id="reportPageInfo">1 / 1</strong>
+            </div>
+          </section>
+
+          <section class="table-wrap">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>对象</th>
+                  <th>举报方</th>
+                  <th>被举报方</th>
+                  <th>类型</th>
+                  <th>内容</th>
+                  <th>凭证</th>
+                  <th>状态</th>
+                  <th>备注</th>
+                  <th>提交时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="reportRows"></tbody>
+            </table>
+            <div id="reportEmptyState" class="empty-state hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg><p>暂无举报/申诉记录</p></div>
+          </section>
+
+          <footer class="pager">
+            <button id="prevReportPageBtn" type="button">‹ 上一页</button>
+            <button id="nextReportPageBtn" type="button">下一页 ›</button>
+          </footer>
+        </section>
+
+        <!-- 风控中心 -->
+        <section id="riskPanel" class="module-panel hidden">
+          <header class="topbar">
+            <div>
+              <h1>风控中心</h1>
+              <p>刷单/作弊检测命中记录。支持手动触发扫描（规则 R001 自买自卖、R002 高频接单），由审核人员人工判定处置</p>
+            </div>
+            <div class="topbar-actions">
+              <button id="scanRiskBtn" type="button" class="topbar-btn danger">立即扫描</button>
+              <button id="refreshRiskBtn" type="button" class="topbar-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>刷新</button>
+            </div>
+          </header>
+
+          <section class="filters">
+            <label>
+              <span>状态</span>
+              <select id="riskStatusFilter">
+                <option value="">全部</option>
+                <option value="0">待处理</option>
+                <option value="1">已处理</option>
+                <option value="2">已忽略</option>
+              </select>
+            </label>
+            <label>
+              <span>规则</span>
+              <select id="riskRuleFilter">
+                <option value="">全部</option>
+                <option value="R001">R001 自买自卖</option>
+                <option value="R002">R002 高频接单</option>
+              </select>
+            </label>
+            <label>
+              <span>等级</span>
+              <select id="riskLevelFilter">
+                <option value="">全部</option>
+                <option value="3">高</option>
+                <option value="2">中</option>
+                <option value="1">低</option>
+              </select>
+            </label>
+            <label class="wide-filter">
+              <span>关键词</span>
+              <input id="riskKeywordFilter" placeholder="证据 / 用户ID">
+            </label>
+          </section>
+
+          <section class="summary-row">
+            <div class="summary-card">
+              <span>命中总数</span>
+              <strong id="riskTotalCount">0</strong>
+            </div>
+            <div class="summary-card">
+              <span>当前页</span>
+              <strong id="riskPageInfo">1 / 1</strong>
+            </div>
+          </section>
+
+          <section class="table-wrap">
+            <table class="risk-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>规则</th>
+                  <th>等级</th>
+                  <th>业务</th>
+                  <th>主责用户</th>
+                  <th>证据</th>
+                  <th>状态</th>
+                  <th>处理时间</th>
+                  <th>创建时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="riskRows"></tbody>
+            </table>
+            <div id="riskEmptyState" class="empty-state hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><p>暂无风控命中记录</p></div>
+          </section>
+
+          <footer class="pager">
+            <button id="prevRiskPageBtn" type="button">‹ 上一页</button>
+            <button id="nextRiskPageBtn" type="button">下一页 ›</button>
+          </footer>
+        </section>
+
+        <!-- 用户管理 -->
+        <section id="userPanel" class="module-panel hidden">
+          <header class="topbar">
+            <div>
+              <h1>用户管理</h1>
+              <p>查询用户资料，处理封禁与解封</p>
+            </div>
+            <div class="topbar-actions">
+              <button id="exportUserBtn" type="button" class="topbar-btn secondary">导出CSV</button>
+              <button id="refreshUsersBtn" type="button" class="topbar-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>刷新</button>
+            </div>
+          </header>
+
+          <section class="filters">
+            <label>
+              <span>状态</span>
+              <select id="userStatusFilter">
+                <option value="">全部</option>
+                <option value="1">正常</option>
+                <option value="0">封禁</option>
+              </select>
+            </label>
+            <label class="wide-filter">
+              <span>关键词</span>
+              <input id="userKeywordFilter" placeholder="昵称 / 手机号 / 邀请码">
+            </label>
+          </section>
+
+          <section class="summary-row">
+            <div class="summary-card">
+              <span>用户总数</span>
+              <strong id="userTotalCount">0</strong>
+            </div>
+            <div class="summary-card">
+              <span>当前页</span>
+              <strong id="userPageInfo">1 / 1</strong>
+            </div>
+          </section>
+
+          <section class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>昵称</th>
+                  <th>手机号</th>
+                  <th>会员</th>
+                  <th>信用分</th>
+                  <th>违约</th>
+                  <th>状态</th>
+                  <th>邀请码</th>
+                  <th>注册时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="userRows"></tbody>
+            </table>
+            <div id="userEmptyState" class="empty-state hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><p>暂无用户</p></div>
+          </section>
+
+          <footer class="pager">
+            <button id="prevUserPageBtn" type="button">‹ 上一页</button>
+            <button id="nextUserPageBtn" type="button">下一页 ›</button>
+          </footer>
+        </section>
+
+        <!-- 会员管理 -->
+        <section id="memberPanel" class="module-panel hidden">
+          <header class="topbar">
+            <div>
+              <h1>会员管理</h1>
+              <p>查询会员，后台调整等级、有效期与权益次数（调整操作仅超级管理员）</p>
+            </div>
+            <div class="topbar-actions">
+              <button id="refreshMembersBtn" type="button" class="topbar-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>刷新</button>
+            </div>
+          </header>
+
+          <section class="filters">
+            <label>
+              <span>等级</span>
+              <select id="memberLevelFilter">
+                <option value="">全部</option>
+                <option value="0">普通用户</option>
+                <option value="1">白银会员</option>
+                <option value="2">黄金会员</option>
+                <option value="3">黑金会员</option>
+              </select>
+            </label>
+            <label class="wide-filter">
+              <span>关键词</span>
+              <input id="memberKeywordFilter" placeholder="昵称 / 手机号">
+            </label>
+          </section>
+
+          <section class="summary-row">
+            <div class="summary-card">
+              <span>会员总数</span>
+              <strong id="memberTotalCount">0</strong>
+            </div>
+            <div class="summary-card">
+              <span>当前页</span>
+              <strong id="memberPageInfo">1 / 1</strong>
+            </div>
+          </section>
+
+          <section class="table-wrap">
+            <table class="member-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>昵称</th>
+                  <th>手机号</th>
+                  <th>等级</th>
+                  <th>有效期</th>
+                  <th>浏览</th>
+                  <th>解锁</th>
+                  <th>通用</th>
+                  <th>置顶</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="memberRows"></tbody>
+            </table>
+            <div id="memberEmptyState" class="empty-state hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l2.4 7.4H22l-6 4.4 2.3 7.2L12 16.6 5.7 21l2.3-7.2-6-4.4h7.6z"/></svg><p>暂无会员</p></div>
+          </section>
+
+          <footer class="pager">
+            <button id="prevMemberPageBtn" type="button">‹ 上一页</button>
+            <button id="nextMemberPageBtn" type="button">下一页 ›</button>
+          </footer>
+        </section>
+
+        <!-- 需求管理 -->
+        <section id="demandPanel" class="module-panel hidden">
+          <header class="topbar">
+            <div>
+              <h1>需求管理</h1>
+              <p>查询平台需求，处理违规内容下架与恢复</p>
+            </div>
+            <div class="topbar-actions">
+              <button id="exportDemandBtn" type="button" class="topbar-btn secondary">导出CSV</button>
+              <button id="refreshDemandsBtn" type="button" class="topbar-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>刷新</button>
+            </div>
+          </header>
+
+          <section class="filters">
+            <label>
+              <span>状态</span>
+              <select id="demandStatusFilter">
+                <option value="">全部</option>
+                <option value="1">招募中</option>
+                <option value="0">下架</option>
+                <option value="2">已满员</option>
+                <option value="3">已完成</option>
+                <option value="4">已取消</option>
+              </select>
+            </label>
+            <label>
+              <span>发布人</span>
+              <input id="demandUserIdFilter" inputmode="numeric" placeholder="输入发布人ID">
+            </label>
+            <label>
+              <span>关键词</span>
+              <input id="demandKeywordFilter" placeholder="标题 / 编号 / 内容">
+            </label>
+          </section>
+
+          <section class="summary-row">
+            <div class="summary-card">
+              <span>需求总数</span>
+              <strong id="demandTotalCount">0</strong>
+            </div>
+            <div class="summary-card">
+              <span>当前页</span>
+              <strong id="demandPageInfo">1 / 1</strong>
+            </div>
+          </section>
+
+          <section class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>需求编号</th>
+                  <th>标题</th>
+                  <th>发布人</th>
+                  <th>类型</th>
+                  <th>悬赏</th>
+                  <th>报名</th>
+                  <th>状态</th>
+                  <th>浏览</th>
+                  <th>发布时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="demandRows"></tbody>
+            </table>
+            <div id="demandEmptyState" class="empty-state hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><p>暂无需求</p></div>
+          </section>
+
+          <footer class="pager">
+            <button id="prevDemandPageBtn" type="button">‹ 上一页</button>
+            <button id="nextDemandPageBtn" type="button">下一页 ›</button>
+          </footer>
+        </section>
+
+        <!-- 订单管理 -->
+        <section id="orderPanel" class="module-panel hidden">
+          <header class="topbar">
+            <div>
+              <h1>订单管理</h1>
+              <p>查询需求订单和服务订单，跟踪打卡、确认与结算进度</p>
+            </div>
+            <div class="topbar-actions">
+              <button id="exportOrderBtn" type="button" class="topbar-btn secondary">导出CSV</button>
+              <button id="refreshOrdersBtn" type="button" class="topbar-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>刷新</button>
+            </div>
+          </header>
+
+          <section class="filters">
+            <label>
+              <span>状态</span>
+              <select id="orderStatusFilter">
+                <option value="">全部</option>
+                <option value="0">待打卡</option>
+                <option value="1">服务中</option>
+                <option value="2">待确认</option>
+                <option value="3">已完成</option>
+                <option value="4">已取消</option>
+                <option value="5">已违约</option>
+                <option value="6">已退款</option>
+              </select>
+            </label>
+            <label>
+              <span>类型</span>
+              <select id="orderTypeFilter">
+                <option value="">全部</option>
+                <option value="1">需求订单</option>
+                <option value="2">服务订单</option>
+              </select>
+            </label>
+            <label>
+              <span>相关用户</span>
+              <input id="orderUserIdFilter" inputmode="numeric" placeholder="需求方 / 服务方ID">
+            </label>
+            <label class="wide-filter">
+              <span>订单编号</span>
+              <input id="orderKeywordFilter" placeholder="输入订单编号关键词">
+            </label>
+          </section>
+
+          <section class="summary-row">
+            <div class="summary-card">
+              <span>订单总数</span>
+              <strong id="orderTotalCount">0</strong>
+            </div>
+            <div class="summary-card">
+              <span>当前页</span>
+              <strong id="orderPageInfo">1 / 1</strong>
+            </div>
+          </section>
+
+          <section class="table-wrap">
+            <table class="order-table">
+              <thead>
+                <tr>
+                  <th>订单编号</th>
+                  <th>类型</th>
+                  <th>需求方</th>
+                  <th>服务方</th>
+                  <th>金额</th>
+                  <th>佣金</th>
+                  <th>收入</th>
+                  <th>状态</th>
+                  <th>开始打卡</th>
+                  <th>结束打卡</th>
+                  <th>创建时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="orderRows"></tbody>
+            </table>
+            <div id="orderEmptyState" class="empty-state hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><p>暂无订单</p></div>
+          </section>
+
+          <footer class="pager">
+            <button id="prevOrderPageBtn" type="button">‹ 上一页</button>
+            <button id="nextOrderPageBtn" type="button">下一页 ›</button>
+          </footer>
+        </section>
+
+        <!-- 服务管理 -->
+        <section id="servicePanel" class="module-panel hidden">
+          <header class="topbar">
+            <div>
+              <h1>服务管理</h1>
+              <p>查询平台服务，处理违规内容下架与恢复</p>
+            </div>
+            <div class="topbar-actions">
+              <button id="exportServiceBtn" type="button" class="topbar-btn secondary">导出CSV</button>
+              <button id="refreshServicesBtn" type="button" class="topbar-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>刷新</button>
+            </div>
+          </header>
+
+          <section class="filters">
+            <label>
+              <span>状态</span>
+              <select id="serviceStatusFilter">
+                <option value="">全部</option>
+                <option value="1">上架</option>
+                <option value="0">下架</option>
+              </select>
+            </label>
+            <label>
+              <span>发布人</span>
+              <input id="serviceUserIdFilter" inputmode="numeric" placeholder="输入发布人ID">
+            </label>
+            <label>
+              <span>关键词</span>
+              <input id="serviceKeywordFilter" placeholder="标题 / 编号 / 内容">
+            </label>
+          </section>
+
+          <section class="summary-row">
+            <div class="summary-card">
+              <span>服务总数</span>
+              <strong id="serviceTotalCount">0</strong>
+            </div>
+            <div class="summary-card">
+              <span>当前页</span>
+              <strong id="servicePageInfo">1 / 1</strong>
+            </div>
+          </section>
+
+          <section class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>服务编号</th>
+                  <th>标题</th>
+                  <th>发布人</th>
+                  <th>价格</th>
+                  <th>分区</th>
+                  <th>状态</th>
+                  <th>浏览</th>
+                  <th>订单</th>
+                  <th>评分</th>
+                  <th>发布时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="serviceRows"></tbody>
+            </table>
+            <div id="serviceEmptyState" class="empty-state hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><p>暂无服务</p></div>
+          </section>
+
+          <footer class="pager">
+            <button id="prevServicePageBtn" type="button">‹ 上一页</button>
+            <button id="nextServicePageBtn" type="button">下一页 ›</button>
+          </footer>
+        </section>
+
+        <!-- 动态管理 -->
+        <section id="momentPanel" class="module-panel hidden">
+          <header class="topbar">
+            <div>
+              <h1>动态管理</h1>
+              <p>查询用户动态，处理违规内容隐藏与恢复</p>
+            </div>
+            <div class="topbar-actions">
+              <button id="exportMomentBtn" type="button" class="topbar-btn secondary">导出CSV</button>
+              <button id="refreshMomentsBtn" type="button" class="topbar-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>刷新</button>
+            </div>
+          </header>
+
+          <section class="filters">
+            <label>
+              <span>状态</span>
+              <select id="momentStatusFilter">
+                <option value="">全部</option>
+                <option value="1">显示</option>
+                <option value="0">隐藏</option>
+              </select>
+            </label>
+            <label>
+              <span>发布人</span>
+              <input id="momentUserIdFilter" inputmode="numeric" placeholder="输入发布人ID">
+            </label>
+            <label class="wide-filter">
+              <span>关键词</span>
+              <input id="momentKeywordFilter" placeholder="动态内容关键词">
+            </label>
+          </section>
+
+          <section class="summary-row">
+            <div class="summary-card">
+              <span>动态总数</span>
+              <strong id="momentTotalCount">0</strong>
+            </div>
+            <div class="summary-card">
+              <span>当前页</span>
+              <strong id="momentPageInfo">1 / 1</strong>
+            </div>
+          </section>
+
+          <section class="table-wrap">
+            <table class="moment-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>发布人</th>
+                  <th>内容</th>
+                  <th>图片</th>
+                  <th>互动</th>
+                  <th>状态</th>
+                  <th>发布时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="momentRows"></tbody>
+            </table>
+            <div id="momentEmptyState" class="empty-state hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg><p>暂无动态</p></div>
+          </section>
+
+          <footer class="pager">
+            <button id="prevMomentPageBtn" type="button">‹ 上一页</button>
+            <button id="nextMomentPageBtn" type="button">下一页 ›</button>
+          </footer>
+        </section>
+
+        <!-- 评价管理 -->
+        <section id="evaluationPanel" class="module-panel hidden">
+          <header class="topbar">
+            <div>
+              <h1>评价管理</h1>
+              <p>查询平台评价，删除违规评价内容</p>
+            </div>
+            <div class="topbar-actions">
+              <button id="exportEvaluationBtn" type="button" class="topbar-btn secondary">导出CSV</button>
+              <button id="refreshEvaluationsBtn" type="button" class="topbar-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>刷新</button>
+            </div>
+          </header>
+
+          <section class="filters">
+            <label>
+              <span>订单ID</span>
+              <input id="evalOrderIdFilter" inputmode="numeric" placeholder="输入订单ID">
+            </label>
+            <label>
+              <span>相关用户</span>
+              <input id="evalUserIdFilter" inputmode="numeric" placeholder="评价方 / 被评价方ID">
+            </label>
+          </section>
+
+          <section class="summary-row">
+            <div class="summary-card">
+              <span>评价总数</span>
+              <strong id="evalTotalCount">0</strong>
+            </div>
+            <div class="summary-card">
+              <span>当前页</span>
+              <strong id="evalPageInfo">1 / 1</strong>
+            </div>
+          </section>
+
+          <section class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>订单ID</th>
+                  <th>评价方</th>
+                  <th>被评价方</th>
+                  <th>角色</th>
+                  <th>评分</th>
+                  <th>内容</th>
+                  <th>匿名</th>
+                  <th>评价时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="evalRows"></tbody>
+            </table>
+            <div id="evalEmptyState" class="empty-state hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><p>暂无评价</p></div>
+          </section>
+
+          <footer class="pager">
+            <button id="prevEvalPageBtn" type="button">‹ 上一页</button>
+            <button id="nextEvalPageBtn" type="button">下一页 ›</button>
+          </footer>
+        </section>
+
+        <!-- 类别管理 -->
+        <section id="categoryPanel" class="module-panel hidden">
+          <header class="topbar">
+            <div>
+              <h1>类别管理</h1>
+              <p>管理需求和服务类别，支持新增、编辑和删除</p>
+            </div>
+            <div class="topbar-actions">
+              <button id="exportCategoryBtn" type="button" class="topbar-btn secondary">导出CSV</button>
+              <button id="refreshCategoriesBtn" type="button" class="topbar-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>刷新</button>
+            </div>
+          </header>
+
+          <div class="category-form-wrap">
+            <h3 id="categoryFormTitle">新增类别</h3>
+            <form id="categoryForm" class="category-form">
+              <input type="hidden" id="categoryId">
+              <label><span>名称</span><input id="categoryName" required></label>
+              <label><span>类型</span>
+                <select id="categoryType" required>
+                  <option value="1">需求</option>
+                  <option value="2">服务</option>
+                  <option value="3">通用</option>
+                </select>
+              </label>
+              <label><span>排序</span><input id="categorySort" type="number" value="0"></label>
+              <label><span>状态</span>
+                <select id="categoryStatus">
+                  <option value="1">启用</option>
+                  <option value="0">停用</option>
+                </select>
+              </label>
+              <div class="form-actions">
+                <button type="submit">保存</button>
+                <button type="button" id="cancelCategoryBtn" class="ghost-form-btn">取消</button>
+              </div>
+            </form>
+          </div>
+
+          <section class="filters">
+            <label>
+              <span>类型</span>
+              <select id="categoryTypeFilter">
+                <option value="">全部</option>
+                <option value="1">需求</option>
+                <option value="2">服务</option>
+                <option value="3">通用</option>
+              </select>
+            </label>
+          </section>
+
+          <section class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>名称</th>
+                  <th>类型</th>
+                  <th>排序</th>
+                  <th>状态</th>
+                  <th>创建时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="categoryRows"></tbody>
+            </table>
+            <div id="categoryEmptyState" class="empty-state hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg><p>暂无类别</p></div>
+          </section>
+        </section>
+
+        <!-- Banner管理 -->
+        <section id="bannerPanel" class="module-panel hidden">
+          <header class="topbar">
+            <div>
+              <h1>Banner管理</h1>
+              <p>管理首页轮播图，支持新增、编辑、删除和状态切换</p>
+            </div>
+            <div class="topbar-actions">
+              <button id="refreshBannersBtn" type="button" class="topbar-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>刷新</button>
+            </div>
+          </header>
+
+          <div class="category-form-wrap">
+            <h3 id="bannerFormTitle">新增Banner</h3>
+            <form id="bannerForm" class="category-form">
+              <input type="hidden" id="bannerId">
+              <label><span>标题</span><input id="bannerTitle" required></label>
+              <label><span>图片URL</span><input id="bannerImageUrl" required placeholder="/uploads/banner/xxx.svg"></label>
+              <label><span>跳转链接</span><input id="bannerLinkUrl" placeholder="/pages/xxx/xxx"></label>
+              <label><span>排序</span><input id="bannerSort" type="number" value="0"></label>
+              <label><span>状态</span>
+                <select id="bannerStatus">
+                  <option value="1">启用</option>
+                  <option value="0">禁用</option>
+                </select>
+              </label>
+              <div class="form-actions">
+                <button type="submit">保存</button>
+                <button type="button" id="cancelBannerBtn" class="ghost-form-btn">取消</button>
+              </div>
+            </form>
+          </div>
+
+          <section class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>标题</th>
+                  <th>图片</th>
+                  <th>跳转链接</th>
+                  <th>排序</th>
+                  <th>状态</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="bannerRows"></tbody>
+            </table>
+            <div id="bannerEmptyState" class="empty-state hidden"><p>暂无Banner</p></div>
+          </section>
+        </section>
+
+        <!-- 管理员管理 -->
+        <section id="managersPanel" class="module-panel hidden">
+          <header class="topbar">
+            <div>
+              <h1>管理员管理</h1>
+              <p>仅超级管理员可访问：新增、改角色、禁用/启用、删除、重置密码</p>
+            </div>
+            <div class="topbar-actions">
+              <button id="addManagerBtn" type="button" class="topbar-btn">新增管理员</button>
+            </div>
+          </header>
+
+          <div id="managerFormWrap" class="category-form-wrap hidden">
+            <h3 id="managerFormTitle">新增管理员</h3>
+            <form id="managerForm" class="category-form">
+              <label><span>账号</span><input id="managerUsername" required autocomplete="off"></label>
+              <label><span>密码</span><input id="managerPassword" type="password" required autocomplete="new-password"></label>
+              <label><span>角色</span>
+                <select id="managerRole">
+                  <option value="1">超级管理员</option>
+                  <option value="2" selected>普通管理员</option>
+                </select>
+              </label>
+              <div class="form-actions">
+                <button type="submit">保存</button>
+                <button type="button" id="cancelManagerBtn" class="ghost-form-btn">取消</button>
+              </div>
+            </form>
+          </div>
+
+          <section class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>账号</th>
+                  <th>角色</th>
+                  <th>状态</th>
+                  <th>创建时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="managerRows"></tbody>
+            </table>
+            <div id="managerEmptyState" class="empty-state hidden"><p>暂无管理员</p></div>
+          </section>
+        </section>
+
+        <!-- 公告管理 -->
+        <section id="announcementPanel" class="module-panel hidden">
+          <header class="topbar">
+            <div>
+              <h1>公告管理</h1>
+              <p>仅超级管理员可访问：编写系统公告并群发到用户消息箱（公告分类 type=6）</p>
+            </div>
+            <div class="topbar-actions">
+              <button id="addAnnouncementBtn" type="button" class="topbar-btn">新建公告</button>
+              <button id="refreshAnnouncementsBtn" type="button" class="topbar-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>刷新</button>
+            </div>
+          </header>
+
+          <div id="announcementFormWrap" class="category-form-wrap hidden">
+            <h3 id="announcementFormTitle">新建公告</h3>
+            <form id="announcementForm" class="category-form">
+              <input type="hidden" id="announcementId">
+              <label><span>标题</span><input id="announcementTitle" required placeholder="公告标题"></label>
+              <label><span>分类</span>
+                <select id="announcementCategory" required>
+                  <option value="1">平台公告</option>
+                  <option value="2">活动</option>
+                  <option value="3">维护通知</option>
+                </select>
+              </label>
+              <label><span>推送范围</span>
+                <select id="announcementTarget" required>
+                  <option value="1">全部用户</option>
+                  <option value="2">需求方</option>
+                  <option value="3">服务方</option>
+                </select>
+              </label>
+              <label><span>跳转链接</span><input id="announcementLink" placeholder="/pages/xxx/xxx（可空）"></label>
+              <label class="full"><span>正文</span><textarea id="announcementContent" rows="5" required placeholder="公告正文，将推送到目标用户消息箱"></textarea></label>
+              <div class="form-actions">
+                <button type="submit">保存草稿</button>
+                <button type="button" id="announcementPublishBtn" class="secondary">保存并发布</button>
+                <button type="button" id="cancelAnnouncementBtn" class="ghost-form-btn">取消</button>
+              </div>
+            </form>
+          </div>
+
+          <section class="filters">
+            <label>
+              <span>状态</span>
+              <select id="announcementStatusFilter">
+                <option value="">全部</option>
+                <option value="0">草稿</option>
+                <option value="1">已发布</option>
+                <option value="2">已撤回</option>
+              </select>
+            </label>
+            <label class="wide-filter">
+              <span>关键词</span>
+              <input id="announcementKeywordFilter" placeholder="公告标题关键词">
+            </label>
+          </section>
+
+          <section class="summary-row">
+            <div class="summary-card">
+              <span>公告总数</span>
+              <strong id="announcementTotalCount">0</strong>
+            </div>
+            <div class="summary-card">
+              <span>当前页</span>
+              <strong id="announcementPageInfo">1 / 1</strong>
+            </div>
+          </section>
+
+          <section class="table-wrap">
+            <table class="announcement-table">
+              <thead>
+                <tr>
+                  <th>标题</th>
+                  <th>分类</th>
+                  <th>范围</th>
+                  <th>状态</th>
+                  <th>送达</th>
+                  <th>发布时间</th>
+                  <th>创建时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="announcementRows"></tbody>
+            </table>
+            <div id="announcementEmptyState" class="empty-state hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><p>暂无公告</p></div>
+          </section>
+
+          <footer class="pager">
+            <button id="prevAnnouncementPageBtn" type="button">‹ 上一页</button>
+            <button id="nextAnnouncementPageBtn" type="button">下一页 ›</button>
+          </footer>
+        </section>
+
+        <!-- 数据统计 -->
+        <section id="statsPanel" class="module-panel hidden">
+          <header class="topbar">
+            <div>
+              <h1>数据统计</h1>
+              <p>平台运营概览，包含用户、订单、交易和待处理事项</p>
+            </div>
+            <div class="topbar-actions">
+              <button id="exportTrendBtn" type="button" class="topbar-btn secondary">导出趋势CSV</button>
+              <button id="refreshStatsBtn" type="button" class="topbar-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>刷新</button>
+            </div>
+          </header>
+
+          <section class="stats-grid" id="statsCards"></section>
+
+          <div class="category-form-wrap">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+              <h3 style="margin:0">趋势数据</h3>
+              <label style="display:flex;align-items:center;gap:8px;margin:0">
+                <span style="margin:0;font-size:13px">时间范围</span>
+                <select id="trendDaysSelect" style="width:auto;padding:6px 12px">
+                  <option value="7">近7日</option>
+                  <option value="14">近14日</option>
+                  <option value="30">近30日</option>
+                </select>
+              </label>
+            </div>
+            <section class="table-wrap" style="border: none; box-shadow: none;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>日期</th>
+                    <th>新增用户</th>
+                    <th>新增订单</th>
+                    <th>订单金额</th>
+                  </tr>
+                </thead>
+                <tbody id="trendRows"></tbody>
+              </table>
+            </section>
+          </div>
+        </section>
+
+        <!-- 操作日志 -->
+        <section id="operationLogPanel" class="module-panel hidden">
+          <header class="topbar">
+            <div>
+              <h1>操作日志</h1>
+              <p>查看管理端审核、封禁、下架、删除等高风险操作记录</p>
+            </div>
+            <div class="topbar-actions">
+              <button id="exportOperationLogBtn" type="button" class="topbar-btn secondary">导出CSV</button>
+              <button id="refreshOperationLogsBtn" type="button" class="topbar-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>刷新</button>
+            </div>
+          </header>
+
+          <section class="filters">
+            <label>
+              <span>模块</span>
+              <input id="operationLogModuleFilter" placeholder="如：订单管理">
+            </label>
+            <label>
+              <span>动作</span>
+              <input id="operationLogActionFilter" placeholder="如：标记违约">
+            </label>
+            <label>
+              <span>管理员</span>
+              <input id="operationLogAdminFilter" inputmode="numeric" placeholder="管理员ID">
+            </label>
+          </section>
+
+          <section class="summary-row">
+            <div class="summary-card">
+              <span>日志总数</span>
+              <strong id="operationLogTotalCount">0</strong>
+            </div>
+            <div class="summary-card">
+              <span>当前页</span>
+              <strong id="operationLogPageInfo">1 / 1</strong>
+            </div>
+          </section>
+
+          <section class="table-wrap">
+            <table class="operation-log-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>管理员</th>
+                  <th>模块</th>
+                  <th>动作</th>
+                  <th>对象</th>
+                  <th>备注</th>
+                  <th>时间</th>
+                </tr>
+              </thead>
+              <tbody id="operationLogRows"></tbody>
+            </table>
+            <div id="operationLogEmptyState" class="empty-state hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg><p>暂无操作日志</p></div>
+          </section>
+
+          <footer class="pager">
+            <button id="prevOperationLogPageBtn" type="button">‹ 上一页</button>
+            <button id="nextOperationLogPageBtn" type="button">下一页 ›</button>
+          </footer>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <!-- 修改密码弹窗 -->
+  <div id="passwordModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>修改密码</h3>
+        <button type="button" class="modal-close" data-close-modal="passwordModal">&times;</button>
+      </div>
+      <form id="passwordForm" class="modal-form">
+        <label><span>旧密码</span><input id="oldPassword" type="password" required></label>
+        <label><span>新密码</span><input id="newPassword" type="password" required minlength="6"></label>
+        <label><span>确认新密码</span><input id="confirmPassword" type="password" required minlength="6"></label>
+        <div class="modal-actions">
+          <button type="submit">确认修改</button>
+          <button type="button" class="ghost-form-btn" data-close-modal="passwordModal">取消</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 通用详情弹窗 -->
+  <div id="detailModal" class="modal-overlay hidden">
+    <div class="modal-box modal-wide">
+      <div class="modal-header">
+        <h3 id="detailModalTitle">详情</h3>
+        <button type="button" class="modal-close" data-close-modal="detailModal">&times;</button>
+      </div>
+      <div id="detailModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 用户钱包弹窗 -->
+  <div id="walletModal" class="modal-overlay hidden">
+    <div class="modal-box modal-wide">
+      <div class="modal-header">
+        <h3 id="walletModalTitle">用户钱包</h3>
+        <button type="button" class="modal-close" data-close-modal="walletModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <section class="summary-row" id="walletBalance"></section>
+        <h4 class="wallet-flow-title">交易流水</h4>
+        <section class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>流水号</th>
+                <th>账户</th>
+                <th>类型</th>
+                <th>金额</th>
+                <th>余额</th>
+                <th>业务</th>
+                <th>备注</th>
+                <th>时间</th>
+              </tr>
+            </thead>
+            <tbody id="walletFlowRows"></tbody>
+          </table>
+          <div id="walletFlowEmpty" class="empty-state hidden"><p>暂无流水</p></div>
+        </section>
+        <footer class="pager">
+          <button id="walletPrevBtn" type="button">‹ 上一页</button>
+          <span id="walletPageInfo">1 / 1</span>
+          <button id="walletNextBtn" type="button">下一页 ›</button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <!-- 会员等级调整弹窗 -->
+  <div id="memberLevelModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>调整会员等级</h3>
+        <button type="button" class="modal-close" data-close-modal="memberLevelModal">&times;</button>
+      </div>
+      <form id="memberLevelForm" class="modal-form">
+        <input type="hidden" id="memberLevelUserId">
+        <label><span>目标等级</span>
+          <select id="memberLevelSelect" required>
+            <option value="0">普通用户（撤销会员）</option>
+            <option value="1">白银会员</option>
+            <option value="2">黄金会员</option>
+            <option value="3">黑金会员（永久）</option>
+          </select>
+        </label>
+        <label><span>有效期(月)</span><input id="memberLevelMonths" type="number" min="1" value="1" placeholder="等级1/2有效，默认1"></label>
+        <label><span>原因</span><input id="memberLevelReason" placeholder="选填，写入操作日志"></label>
+        <div class="modal-actions">
+          <button type="submit">确认调整</button>
+          <button type="button" class="ghost-form-btn" data-close-modal="memberLevelModal">取消</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 会员权益调整弹窗 -->
+  <div id="memberRightsModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>调整会员权益</h3>
+        <button type="button" class="modal-close" data-close-modal="memberRightsModal">&times;</button>
+      </div>
+      <form id="memberRightsForm" class="modal-form">
+        <input type="hidden" id="memberRightsUserId">
+        <label><span>浏览次数 (±)</span><input id="memberRightsBrowse" type="number" value="0" placeholder="正加负减"></label>
+        <label><span>解锁次数 (±)</span><input id="memberRightsUnlock" type="number" value="0" placeholder="正加负减"></label>
+        <label><span>通用权益 (±)</span><input id="memberRightsGeneral" type="number" value="0" placeholder="正加负减"></label>
+        <label><span>置顶次数 (±)</span><input id="memberRightsTop" type="number" value="0" placeholder="正加负减"></label>
+        <label><span>原因</span><input id="memberRightsReason" placeholder="选填，写入操作日志"></label>
+        <div class="modal-actions">
+          <button type="submit">确认调整</button>
+          <button type="button" class="ghost-form-btn" data-close-modal="memberRightsModal">取消</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./app.js?v=20260814c"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<view class="page">
+  <view class="section">
+    <view class="section-title">常见问题</view>
+    <view class="qa">
+      <view class="q">如何获得权益？</view>
+      <view class="a">完成实名认证后可每日签到；首日签到获得通用权益，连续7天额外获得联系方式解锁次数。</view>
+    </view>
+    <view class="qa">
+      <view class="q">联系方式无法添加怎么办？</view>
+      <view class="a">进入举报/申诉提交截图证据，平台审核通过后会返还对应权益。</view>
+    </view>
+    <view class="qa">
+      <view class="q">服务前后为什么要打卡？</view>
+      <view class="a">现场定位与照片用于确认服务到场和结束状态，降低违约与争议风险。</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">反馈入口</view>
+    <view class="menu-row" bindtap="goReport">
+      <view class="ico ico-i-alert"></view>
+      <text>提交举报/申诉</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="menu-row" bindtap="copySupport">
+      <view class="ico ico-i-mail"></view>
+      <text>复制客服邮箱</text>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+</view>

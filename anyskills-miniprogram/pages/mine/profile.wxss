@@ -1,0 +1,72 @@
+/* 个人资料与认证页 —— 仅页面专有样式，ui- 组件类均在 app.wxss 中定义，不在本文件重复定义 */
+
+/* 输入框右对齐（对齐原型 input text-align:right） */
+.t-right { text-align: right; }
+
+/* input placeholder 文字颜色（配合 placeholder-class="ui-ph"） */
+.ui-ph { color: #9ca3af; }
+
+/* 头像圆形预览（页面专有） */
+.ui-avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #4f46e5, #7c3aed);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34rpx;
+  font-weight: 700;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.ui-avatar image { width: 100%; height: 100%; }
+
+/* 置顶头像行：头像（左）+ 提示（中）+ 箭头（右） */
+.profile-avatar-field { padding-top: 24rpx; padding-bottom: 24rpx; }
+.profile-avatar-tip {
+  flex: 1;
+  margin-left: 20rpx;
+  color: #9ca3af;
+  font-size: 24rpx;
+}
+
+/* 认证项右侧“去认证”金色文字（对齐原型 color:var(--gold) #E9B949） */
+.ui-go-verify { color: #E9B949; font-size: 26rpx; }
+.ui-go-verify.status-0 { color: #E9B949; }
+.ui-go-verify.status-2 { color: #EF4444; }
+.auth-passed { background: #dcfce7; color: #16a34a; }
+
+/* 保存按钮全宽 */
+.profile-save { width: 100%; margin-top: 24rpx; }
+
+.auth-remark {
+  margin: -4rpx 24rpx 16rpx 92rpx;
+  color: #c2413b;
+  font-size: 24rpx;
+  line-height: 1.55;
+}
+
+/* 资料字段对齐原型：输入和选择器使用轻量右对齐文本，不额外套灰色输入框。 */
+.ui-field { gap: 16rpx; }
+.ui-field .ui-input {
+  height: 52rpx;
+  padding: 0;
+  background: transparent;
+  border: none;
+  text-align: right;
+}
+.ui-field .ui-input.t-right { text-align: right; }
+.ui-picker {
+  flex: 1;
+  height: 52rpx;
+  line-height: 52rpx;
+  padding: 0;
+  background: transparent;
+  border: none;
+  text-align: right;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

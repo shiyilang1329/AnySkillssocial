@@ -1,0 +1,124 @@
+<view class="page">
+  <view class="member-head head-{{status.headTheme || 'default'}}">
+    <view class="head-top">
+      <view class="member-id">
+        <view class="crown"><view class="ico ico-i-crown"></view></view>
+        <view class="member-copy">
+          <view class="level">
+            <text>{{status.memberLevelText || '普通用户'}}</text>
+            <text class="cur-tag" wx:if="{{status.memberLevel >= 1}}">当前等级</text>
+          </view>
+          <view class="expire">{{status.expireText || '暂未开通会员'}} · 通用权益剩余 {{status.memberLevel >= 3 ? '不限' : (status.generalCount || 0)}}</view>
+        </view>
+      </view>
+      <button
+        wx:if="{{status.memberLevel < 3}}"
+        class="upgrade-btn"
+        data-id="{{status.memberLevel + 1}}"
+        bindtap="openPlan"
+      >{{status.memberLevel >= 1 ? '升级' : '开通'}} ›</button>
+    </view>
+
+    <view class="validity" wx:if="{{status.progressVisible}}">
+      <view class="validity-bar">
+        <view class="validity-fill" style="width:{{status.progressPct}}%"></view>
+      </view>
+      <view class="validity-meta">
+        <text>会员有效期</text>
+        <text>剩余 {{status.daysLeft}} 天</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="rights">
+    <view class="right-item">
+      <view class="ico ico-i-unlock-b right-icon"></view>
+      <text class="right-num">{{status.memberLevel >= 1 ? '不限' : (status.browseCount || 0)}}</text>
+      <text class="right-label">浏览次数</text>
+    </view>
+    <view class="right-divider"></view>
+    <view class="right-item">
+      <view class="ico ico-i-gift-b right-icon"></view>
+      <text class="right-num">{{status.memberLevel >= 3 ? '不限' : (status.generalCount || 0)}}</text>
+      <text class="right-label">通用权益</text>
+    </view>
+    <view class="right-divider"></view>
+    <view class="right-item">
+      <view class="ico ico-i-pin-b right-icon"></view>
+      <text class="right-num">{{status.topCount || 0}}</text>
+      <text class="right-label">置顶次数</text>
+    </view>
+  </view>
+
+  <view class="priv-card">
+    <view class="section-head">{{status.memberLevel >= 1 ? status.memberLevelText + '尊享权益' : '会员权益预览'}}</view>
+    <view class="priv-grid">
+      <view class="priv-item">
+        <view class="priv-icon pi-unlock"><view class="ico ico-i-unlock-b"></view></view>
+        <view class="priv-name">浏览不限</view>
+        <view class="priv-desc">全站畅看</view>
+      </view>
+      <view class="priv-item">
+        <view class="priv-icon pi-gift"><view class="ico ico-i-gift-g"></view></view>
+        <view class="priv-name">通用 30/月</view>
+        <view class="priv-desc">解锁联系</view>
+      </view>
+      <view class="priv-item">
+        <view class="priv-icon pi-zap"><view class="ico ico-i-zap-n"></view></view>
+        <view class="priv-name">优先曝光</view>
+        <view class="priv-desc">需求靠前</view>
+      </view>
+      <view class="priv-item">
+        <view class="priv-icon pi-pin"><view class="ico ico-i-pin-r"></view></view>
+        <view class="priv-name">置顶 1 次</view>
+        <view class="priv-desc">每月专属</view>
+      </view>
+      <view class="priv-item">
+        <view class="priv-icon pi-star"><view class="ico ico-i-star-g"></view></view>
+        <view class="priv-name">达人专区</view>
+        <view class="priv-desc">接单特权</view>
+      </view>
+      <view class="priv-item">
+        <view class="priv-icon pi-message"><view class="ico ico-i-message-b"></view></view>
+        <view class="priv-name">专属客服</view>
+        <view class="priv-desc">1v1 响应</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="plans-title">会员套餐</view>
+  <view
+    class="plan-card plan-{{item.theme}} {{status.memberLevel === item.id ? 'is-current' : ''}}"
+    wx:for="{{plans}}"
+    wx:key="id"
+  >
+    <view class="plan-ribbon {{status.memberLevel === item.id ? 'ribbon-current' : ''}}">
+      {{status.memberLevel === item.id ? '当前' : item.id === 3 ? '尊享' : item.id === 2 ? '推荐' : '基础'}}
+    </view>
+    <view class="plan-title">{{item.name}}</view>
+    <view class="plan-subtitle">{{item.subtitle}}</view>
+    <view class="benefit-list">
+      <view class="benefit-caption">套餐权益</view>
+      <view class="benefit-row" wx:for="{{item.rights}}" wx:for-item="right" wx:key="*this">
+        <view class="ico ico-i-check benefit-icon"></view>
+        <text>{{right}}</text>
+      </view>
+    </view>
+    <view class="plan-bottom">
+      <view class="price-wrap">
+        <text class="price-symbol">¥</text>
+        <text class="price-num">{{item.priceValue}}</text>
+        <text class="price-unit">/{{item.id === 3 ? '永久' : '月'}}</text>
+      </view>
+      <button
+        class="plan-cta"
+        data-id="{{item.id}}"
+        bindtap="openPlan"
+        loading="{{loading}}"
+        disabled="{{status.memberLevel > item.id || (status.permanent && item.id === 3)}}"
+      >{{status.permanent && item.id === 3 ? '已开通' : status.memberLevel === item.id ? '续费' : status.memberLevel > item.id ? '已拥有' : '立即开通'}}</button>
+    </view>
+  </view>
+
+  <view class="agreement">开通会员即代表同意 <text class="agreement-link">《会员服务协议》</text></view>
+</view>

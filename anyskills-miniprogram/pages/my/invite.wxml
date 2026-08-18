@@ -1,0 +1,53 @@
+<view class="container">
+  <view class="summary">
+    <view class="si"><view class="ico ico-i-handshake-w"></view></view>
+    <view class="sc-info">
+      <text class="label">我的邀请码</text>
+      <text class="code">{{inviteCode || '--'}}</text>
+    </view>
+  </view>
+
+  <view class="actions">
+    <button class="btn primary" bindtap="copyCode">复制邀请码</button>
+    <button class="btn secondary" open-type="share">分享邀请</button>
+  </view>
+
+  <view class="stats">
+    <view>
+      <text>{{inviteCount}}</text>
+      <label>累计邀请</label>
+    </view>
+    <view>
+      <text>{{recentInvitees.length}}</text>
+      <label>最近记录</label>
+    </view>
+  </view>
+
+  <view class="reward-card">
+    <view class="reward-title">邀请奖励</view>
+    <view class="reward-row">
+      <text class="reward-dot"></text>
+      <text>好友注册并完成实名认证，赠送通用权益 1 次 / 人</text>
+    </view>
+    <view class="reward-row">
+      <text class="reward-dot"></text>
+      <text>好友办理会员，赠送同级别会员 7 天 / 人</text>
+    </view>
+  </view>
+
+  <view class="section-title">最近邀请</view>
+  <view class="invitee-list">
+    <view class="invitee" wx:for="{{recentInvitees}}" wx:key="userId">
+      <view class="avatar">{{item.avatarText}}</view>
+      <view class="info">
+        <view class="name">{{item.nickname}}</view>
+        <view class="time">{{item.createTimeText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{recentInvitees.length === 0 && !loading}}">
+    <text class="empty-title">还没有邀请记录</text>
+    <text class="empty-tip">复制邀请码或直接分享给朋友，新用户登录时填写后会记录到这里。</text>
+  </view>
+</view>

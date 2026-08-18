@@ -1,0 +1,219 @@
+<!-- pages/order/detail.wxml -->
+<view class="container">
+  <!-- 加载中 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 详情内容 -->
+  <view wx:if="{{!loading}}">
+    <!-- 订单状态卡片 -->
+    <view class="card status-card {{order.statusClass}}">
+      <view class="status-icon status-icon-{{order.status}}"></view>
+      <view class="status-info">
+        <text class="status-text">{{order.statusText}}</text>
+        <text class="status-tip">{{order.statusTip}}</text>
+      </view>
+    </view>
+
+    <view class="progress-shell" wx:if="{{order.progressSteps.length}}">
+      <view class="progress-title">{{order.statusTip}}</view>
+      <view class="step-row">
+        <view class="step-item {{item.active ? 'active' : ''}} {{item.done ? 'done' : ''}}" wx:for="{{order.progressSteps}}" wx:key="label">
+          <view class="step-dot">{{index + 1}}</view>
+          <view class="step-label">{{item.label}}</view>
+        </view>
+      </view>
+      <view class="progress-text" wx:if="{{order.progressText}}">{{order.progressText}}</view>
+    </view>
+
+    <!-- 订单信息 -->
+    <view class="card">
+      <view class="section-title">订单信息</view>
+
+      <view class="info-list">
+        <view class="info-item">
+          <text class="label">订单编号</text>
+          <text class="value">{{order.orderNo}}</text>
+        </view>
+        <view class="info-item">
+          <text class="label">需求标题</text>
+          <text class="value">{{order.sourceTitle}}</text>
+        </view>
+        <view class="info-item">
+          <text class="label">订单金额</text>
+          <text class="value price">¥{{order.amount}}</text>
+        </view>
+        <view class="info-item">
+          <text class="label">服务时间</text>
+          <text class="value">{{order.serviceTimeText}}</text>
+        </view>
+        <view class="info-item">
+          <text class="label">服务地址</text>
+          <text class="value">{{order.serviceAddressText}}</text>
+          <text class="nav-link" bindtap="viewLocation" wx:if="{{order.serviceAddress}}">导航</text>
+        </view>
+        <view class="info-item">
+          <text class="label">创建时间</text>
+          <text class="value">{{order.createTime}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 服务双方信息 -->
+    <view class="card">
+      <view class="section-title">服务双方</view>
+
+      <!-- 需求方 -->
+      <view class="user-info">
+        <view class="user-label">需求方</view>
+        <view class="user-detail">
+          <image class="avatar" src="{{demander.avatar}}" mode="aspectFill"></image>
+          <view class="info">
+            <text class="nickname">{{demander.nickname}}</text>
+            <text class="phone" wx:if="{{currentUserRole === 2}}">{{demander.phone}}</text>
+          </view>
+          <button class="btn-contact" bindtap="contactOther" wx:if="{{currentUserRole === 2}}">
+            联系
+          </button>
+        </view>
+      </view>
+
+      <view class="divider"></view>
+
+      <!-- 服务方 -->
+      <view class="user-info">
+        <view class="user-label">服务方</view>
+        <view class="user-detail">
+          <image class="avatar" src="{{provider.avatar}}" mode="aspectFill"></image>
+          <view class="info">
+            <text class="nickname">{{provider.nickname}}</text>
+            <text class="phone" wx:if="{{currentUserRole === 1}}">{{provider.phone}}</text>
+          </view>
+          <button class="btn-contact" bindtap="contactOther" wx:if="{{currentUserRole === 1}}">
+            联系
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 打卡记录 -->
+    <view class="card" wx:if="{{checkinRecords.length > 0}}">
+      <view class="section-title">打卡记录</view>
+
+      <view class="checkin-list">
+        <view class="checkin-item" wx:for="{{checkinRecords}}" wx:key="id">
+          <view class="checkin-header">
+            <text class="type">{{item.checkinType === 1 ? '开始打卡' : '结束打卡'}}</text>
+            <text class="time">{{item.checkinTime}}</text>
+          </view>
+          <view class="checkin-body">
+            <view class="checkin-info">
+              <text class="role">{{item.userRole === 1 ? '需求方' : '服务方'}}</text>
+              <text class="address">{{item.checkinAddress}}</text>
+            </view>
+            <image
+              class="checkin-photo"
+              src="{{item.checkinPhoto}}"
+              mode="aspectFill"
+              bindtap="previewImage"
+              data-url="{{item.checkinPhoto}}"
+              wx:if="{{item.checkinPhoto}}"
+            ></image>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 评价信息 -->
+    <view class="card" wx:if="{{order.status === 3 && order.evaluations.length > 0}}">
+      <view class="section-title">评价</view>
+
+      <view class="evaluation" wx:for="{{order.evaluations}}" wx:for-item="evalItem" wx:for-index="evalIndex" wx:key="id">
+        <view class="eval-user">
+          <image class="eval-avatar" wx:if="{{evalItem.evaluatorAvatar}}" src="{{evalItem.evaluatorAvatar}}" mode="aspectFill"></image>
+          <view class="eval-avatar text" wx:else>{{evalItem.avatarText}}</view>
+          <view class="eval-user-main">
+            <view class="eval-name">{{evalItem.displayName}}</view>
+            <view class="eval-role">{{evalItem.roleText}}</view>
+          </view>
+        </view>
+        <view class="rating">
+          <text class="star {{starIndex < evalItem.rating ? 'on' : ''}}" wx:for="{{5}}" wx:for-index="starIndex" wx:key="starIndex">★</text>
+        </view>
+        <text class="comment">{{evalItem.content}}</text>
+        <view class="eval-images" wx:if="{{evalItem.images.length > 0}}">
+          <image
+            wx:for="{{evalItem.images}}"
+            wx:for-index="imageIndex"
+            wx:key="*this"
+            src="{{item}}"
+            mode="aspectFill"
+            bindtap="previewEvaluationImage"
+            data-eval-index="{{evalIndex}}"
+            data-image-index="{{imageIndex}}"
+          ></image>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部操作栏 -->
+    <view class="footer">
+      <!-- 待打卡状态 -->
+      <view class="footer-actions" wx:if="{{order.status === 0 || order.status === 1}}">
+        <button class="btn-secondary" loading="{{canceling}}" disabled="{{canceling}}" bindtap="cancelOrder" wx:if="{{order.status === 0}}">
+          {{canceling ? '取消中' : '取消订单'}}
+        </button>
+        <button class="btn-primary" bindtap="goCheckin" wx:if="{{order.canCheckin}}">
+          {{order.checkinButtonText}}
+        </button>
+        <button class="btn-disabled" disabled wx:if="{{!order.canCheckin}}">
+          {{order.checkinButtonText}}
+        </button>
+      </view>
+
+      <!-- 待确认状态（服务方） -->
+      <view class="footer-actions" wx:if="{{order.status === 2 && currentUserRole === 2}}">
+        <button class="btn-secondary" bindtap="contactOther">
+          联系对方
+        </button>
+        <button class="btn-disabled" disabled>
+          等待确认
+        </button>
+      </view>
+
+      <!-- 待确认状态（需求方） -->
+      <view class="footer-actions" wx:if="{{order.status === 2 && currentUserRole === 1}}">
+        <button class="btn-secondary" bindtap="complaint">
+          申诉
+        </button>
+        <button class="btn-primary" loading="{{confirming}}" disabled="{{confirming}}" bindtap="confirmOrder">
+          {{confirming ? '确认中' : '确认完成'}}
+        </button>
+      </view>
+
+      <!-- 已完成状态 -->
+      <view class="footer-actions" wx:if="{{order.status === 3}}">
+        <button class="btn-secondary" bindtap="contactOther">
+          联系对方
+        </button>
+        <button class="btn-secondary" bindtap="toggleBlockOther">
+          {{blockedOther ? '解除拉黑' : '拉黑对方'}}
+        </button>
+        <button class="btn-primary" bindtap="goEvaluate" wx:if="{{!order.hasEvaluated}}">
+          去评价
+        </button>
+        <button class="btn-disabled" disabled wx:if="{{order.hasEvaluated}}">
+          已评价
+        </button>
+      </view>
+
+      <!-- 已取消/违约状态 -->
+      <view class="footer-actions" wx:if="{{order.status === 4 || order.status === 5}}">
+        <button class="btn-secondary" bindtap="complaint">
+          申诉
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

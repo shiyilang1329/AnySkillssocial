@@ -1,0 +1,63 @@
+<view class="page">
+  <view class="topbar">
+    <view class="sub">分享技能日常 · 点赞 / 评论 / 打赏</view>
+    <button bindtap="publish">发布动态</button>
+  </view>
+
+  <view wx:if="{{moments.length === 0 && !loading}}" class="empty"><view class="empty-title">暂无动态</view></view>
+
+  <view class="moment-card" wx:for="{{moments}}" wx:key="id">
+    <view class="user-row" data-id="{{item.userId}}" bindtap="goUser">
+      <image wx:if="{{item.userAvatar}}" class="avatar-img" src="{{item.userAvatar}}" mode="aspectFill"></image>
+      <view wx:else class="avatar">{{item.avatarText}}</view>
+      <view class="user-main">
+        <view class="name">{{item.userNickname}}</view>
+        <view class="time">{{item.createTimeText}}</view>
+      </view>
+      <view class="vip vip-{{item.memberLevel || 0}}">{{['普通','白银','黄金','黑金'][item.memberLevel || 0]}}</view>
+    </view>
+
+    <view class="content" wx:if="{{item.content}}">{{item.content}}</view>
+
+    <!-- 技能标签 -->
+    <view class="tags" wx:if="{{item.tags.length > 0}}">
+      <text class="tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">#{{tag}}</text>
+    </view>
+
+    <!-- 位置 -->
+    <view class="location" wx:if="{{item.location}}">
+      <text class="ico ico-i-pin"></text>
+      <text class="location-text">{{item.location}}</text>
+    </view>
+
+    <view class="image-grid count-{{item.images.length}}" wx:if="{{item.images.length > 0}}">
+      <image
+        wx:for="{{item.images}}"
+        wx:for-item="imageUrl"
+        wx:for-index="imageIndex"
+        wx:key="*this"
+        src="{{imageUrl}}"
+        mode="aspectFill"
+        data-moment-index="{{index}}"
+        data-index="{{imageIndex}}"
+        bindtap="previewImage"
+      ></image>
+    </view>
+
+    <view class="actions">
+      <button class="{{item.liked ? 'liked' : ''}}" data-id="{{item.id}}" bindtap="toggleLike">赞 {{item.likeCount || 0}}</button>
+      <button data-id="{{item.id}}" bindtap="comment">评论 {{item.commentCount || 0}}</button>
+      <button data-id="{{item.id}}" bindtap="reward">打赏 {{item.rewardCount || 0}}</button>
+    </view>
+
+    <view class="comments" wx:if="{{item.comments.length > 0}}">
+      <view class="comment" wx:for="{{item.comments}}" wx:key="id">
+        <text class="comment-name">{{item.userNickname}}：</text>
+        <text>{{item.content}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="load-more">加载中...</view>
+  <view wx:if="{{moments.length > 0 && !hasMore}}" class="load-more">没有更多了</view>
+</view>

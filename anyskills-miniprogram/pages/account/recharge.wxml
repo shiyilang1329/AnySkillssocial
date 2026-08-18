@@ -1,0 +1,33 @@
+<view class="ui-page">
+  <!-- 充值金额 -->
+  <view class="ui-card">
+    <view class="ui-shead">充值金额（直接进入现金账户）</view>
+    <view class="ui-qa">
+      <view wx:for="{{amounts}}" wx:key="*this" class="ui-opt {{amount == item ? 'on' : ''}}" data-amount="{{item}}" bindtap="pickAmount">{{item}} 元</view>
+    </view>
+    <view class="ui-field" style="border-bottom:none;margin-top:12rpx">
+      <view class="ui-label">自定义金额（元）</view>
+      <input type="digit" class="ui-input" value="{{amount}}" bindinput="onAmountInput" placeholder="如 300" />
+    </view>
+  </view>
+
+  <!-- 充值方式 -->
+  <view class="ui-card">
+    <view class="ui-shead">充值方式</view>
+    <view class="ui-li {{payMethod === 'wechat' ? 'rch-li-on' : ''}}" data-method="wechat" bindtap="selectPay">
+      <view class="ico ico-i-wechat ui-li-ico"></view>
+      <view class="ui-li-main">微信支付</view>
+      <view class="ui-li-r"><text class="{{payMethod === 'wechat' ? 'text-primary' : ''}}">推荐</text><text class="ui-arrow">›</text></view>
+    </view>
+    <view class="ui-li {{payMethod === 'alipay' ? 'rch-li-on' : ''}}" data-method="alipay" bindtap="selectPay">
+      <view class="ico ico-i-alipay ui-li-ico"></view>
+      <view class="ui-li-main">支付宝</view>
+      <view class="ui-li-r"><text class="ui-arrow">›</text></view>
+    </view>
+  </view>
+
+  <!-- 底部确认 -->
+  <view class="ui-btnbar">
+    <button class="ui-primary" loading="{{submitting}}" bindtap="submit">确认充值 ¥{{amount}}</button>
+  </view>
+</view>

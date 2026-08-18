@@ -1,0 +1,15 @@
+/* 仅补充页面级、ui- 组件库未覆盖的样式；ui-* 类均来自 app.wxss，不在此重定义 */
+
+/* 价格行：价格输入框 + 单位输入框 横向排列 */
+.price-row { flex: 1; min-width: 0; display: flex; flex-direction: row; align-items: center; gap: 12rpx; }
+.price-row .unit { width: 130rpx; flex: none; text-align: center; }
+
+/* 服务区域行：输入框 + 定位按钮 横向排列 */
+.loc-row { flex: 1; min-width: 0; display: flex; flex-direction: row; align-items: center; gap: 12rpx; }
+
+/* 定位按钮：64rpx 圆角方块，浅品牌底色，内含 34rpx 图钉图标（同需求发布页） */
+.loc-btn { width: 64rpx; height: 64rpx; flex: none; border-radius: 12rpx; background: #eef1ff; display: flex; align-items: center; justify-content: center; }
+.loc-btn .ico { width: 34rpx; height: 34rpx; }
+
+/* 图片上传中的蒙层提示（源自原页面，ui- 库未提供） */
+.uploading { position: absolute; left: 0; right: 0; bottom: 0; height: 42rpx; line-height: 42rpx; background: rgba(0, 0, 0, .55); color: #fff; text-align: center; font-size: 22rpx; }

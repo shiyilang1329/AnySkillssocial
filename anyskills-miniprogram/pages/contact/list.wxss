@@ -1,0 +1,130 @@
+/* 联系方式管理 */
+.page {
+  min-height: 100vh;
+  background: #f5f6fa;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+.form-panel {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18rpx;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid #f3f4f6;
+}
+
+.field text {
+  font-size: 28rpx;
+  color: #1f2937;
+  font-weight: 500;
+}
+
+.field input {
+  flex: 1;
+  text-align: right;
+  font-size: 27rpx;
+  color: #1f2937;
+}
+
+.picker-value {
+  min-width: 180rpx;
+  text-align: right;
+  font-size: 27rpx;
+  color: #6366f1;
+}
+
+.form-actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 24rpx;
+}
+
+.form-actions button {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  border-radius: 40rpx;
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+.primary {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: #fff;
+}
+
+.ghost {
+  background: #eef2ff;
+  color: #6366f1;
+}
+
+.empty {
+  text-align: center;
+  color: #9ca3af;
+  font-size: 28rpx;
+  padding: 120rpx 0;
+}
+
+.contact-card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.contact-main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.type {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.value {
+  flex: 1;
+  text-align: right;
+  font-size: 28rpx;
+  color: #4b5563;
+  word-break: break-all;
+}
+
+.actions {
+  display: flex;
+  gap: 14rpx;
+  margin-top: 22rpx;
+}
+
+.actions button {
+  flex: 1;
+  height: 68rpx;
+  line-height: 68rpx;
+  border-radius: 34rpx;
+  font-size: 25rpx;
+  font-weight: 500;
+}
+
+.light {
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.danger {
+  background: #fef2f2;
+  color: #ef4444;
+}

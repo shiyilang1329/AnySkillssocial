@@ -1,0 +1,53 @@
+<view class="ui-page">
+  <!-- 余额概览 -->
+  <view class="ui-card bal-card">
+    <view class="ui-field">
+      <text class="ui-label">现金余额</text>
+      <text class="ui-val">¥{{account.cashBalanceText || '0.00'}}</text>
+    </view>
+    <view class="ui-field">
+      <text class="ui-label">积分余额</text>
+      <text class="ui-val">{{account.pointBalanceText || '0.00'}} 分</text>
+    </view>
+  </view>
+
+  <!-- 提现申请 -->
+  <view class="ui-card">
+    <view class="ui-shead">提现账户类型</view>
+    <view class="ui-qa">
+      <view class="ui-opt {{accountType === 1 ? 'on' : ''}}" data-type="1" bindtap="selectAccountType">现金账户</view>
+      <view class="ui-opt {{accountType === 2 ? 'on' : ''}}" data-type="2" bindtap="selectAccountType">积分账户</view>
+    </view>
+
+    <view class="ui-field">
+      <text class="ui-label">姓名</text>
+      <input class="ui-input" style="text-align:right" value="{{realName}}" bindinput="onNameInput" placeholder="收款人姓名" />
+    </view>
+    <view class="ui-field">
+      <text class="ui-label">账号</text>
+      <input class="ui-input" style="text-align:right" value="{{accountNo}}" bindinput="onAccountInput" placeholder="微信/支付宝/银行卡" />
+    </view>
+    <view class="ui-field">
+      <text class="ui-label">{{amountLabel}}</text>
+      <input class="ui-input" style="text-align:right" type="digit" value="{{amount}}" bindinput="onAmountInput" placeholder="{{amountPlaceholder}}" />
+    </view>
+
+    <view class="ui-hint">{{accountHint}}</view>
+    <view class="estimate" wx:if="{{showEstimate}}">
+      <view class="estimate-row">
+        <text>手续费</text>
+        <text>¥{{feeText}}</text>
+      </view>
+      <view class="estimate-row strong">
+        <text>预计到账</text>
+        <text>¥{{actualAmountText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="ui-btnbar">
+    <button class="ui-primary" loading="{{submitting}}" bindtap="submit">提交提现申请</button>
+    <button class="ui-btn-preview" bindtap="goRecords">查看提现记录</button>
+  </view>
+</view>

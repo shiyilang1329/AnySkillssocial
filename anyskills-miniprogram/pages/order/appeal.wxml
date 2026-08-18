@@ -1,0 +1,41 @@
+<view class="ui-page">
+  <view class="ui-card">
+    <!-- 申诉订单（不可编辑，展示订单号） -->
+    <view class="ui-field bd-none">
+      <text class="ui-label">申诉订单</text>
+      <text class="ui-val">{{orderId}}</text>
+    </view>
+
+    <!-- 申诉类型（picker 选择） -->
+    <picker mode="selector" range="{{typeOptions}}" range-key="label" value="{{typeIndex}}" bindchange="onTypeChange">
+      <view class="ui-field">
+        <text class="ui-label">申诉类型</text>
+        <view class="ui-picker">{{typeOptions[typeIndex].label}}<text class="ui-arrow">›</text></view>
+      </view>
+    </picker>
+
+    <!-- 申诉说明 -->
+    <view class="ui-shead mt">申诉说明</view>
+    <textarea class="ui-input" value="{{content}}" bindinput="onContentInput" maxlength="1000" placeholder="描述争议经过，便于客服仲裁" />
+
+    <!-- 凭证图片 -->
+    <view class="ui-shead mt">凭证图片<text class="ui-muted">{{images.length}}/3</text></view>
+    <view class="ui-img-grid">
+      <view class="ui-img-item" wx:for="{{images}}" wx:key="path">
+        <image src="{{item.path}}" mode="aspectFill" data-index="{{index}}" bindtap="previewImage" />
+        <view class="uploading" wx:if="{{item.uploading}}">上传中</view>
+        <view class="ui-img-del" data-index="{{index}}" bindtap="removeImage">×</view>
+      </view>
+      <view class="ui-img-add" wx:if="{{images.length < 3}}" bindtap="chooseImages">
+        <text class="ui-plus">＋</text>
+      </view>
+    </view>
+
+    <view class="ui-hint">申诉同样需凭证，客服仲裁后处理违约与返还。</view>
+  </view>
+
+  <!-- 提交 -->
+  <view class="ui-btnbar">
+    <button class="ui-primary" loading="{{submitting}}" bindtap="submit">提交申诉</button>
+  </view>
+</view>

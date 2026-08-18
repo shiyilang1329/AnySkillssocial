@@ -1,0 +1,21 @@
+<view class="page">
+  <view class="topbar">
+    <view class="ico ico-i-ban top-ico"></view>
+    <view class="title">拉黑列表</view>
+  </view>
+  <view class="card" wx:for="{{list}}" wx:key="blockedId">
+    <image class="avatar" wx:if="{{item.avatar}}" src="{{item.avatar}}" mode="aspectFill"></image>
+    <view class="avatar text" wx:else>{{item.avatarText}}</view>
+    <view class="info">
+      <view class="name">{{item.nickname}}</view>
+      <view class="time">拉黑时间 {{item.createTimeText}}</view>
+    </view>
+    <button class="unblock" data-id="{{item.blockedId}}" bindtap="unblock">解除</button>
+  </view>
+  <view class="empty" wx:if="{{list.length === 0 && !loading}}">
+    <view class="empty-title">暂无拉黑用户</view>
+    <view class="empty-sub">你可以在订单详情页拉黑不想继续互动的用户</view>
+  </view>
+  <view class="loading" wx:if="{{loading}}">加载中...</view>
+  <view class="loading" wx:if="{{!hasMore && list.length > 0}}">没有更多了</view>
+</view>

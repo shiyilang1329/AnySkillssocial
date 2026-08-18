@@ -1,0 +1,84 @@
+<view class="page">
+  <!-- 顶部用户信息 -->
+  <view class="hero">
+    <view class="u">
+      <view class="avatar">{{avatarText}}</view>
+      <view class="uinfo">
+        <view class="nm">{{userInfo.nickname || '未登录用户'}}
+          <text class="badge b-gold" wx:if="{{memberLevelText && memberLevelText !== '普通用户'}}">{{memberLevelText}}</text>
+        </view>
+        <view class="muted">点击余额充值/提现</view>
+      </view>
+    </view>
+    <view class="rights">
+      <view class="r"><b>¥{{account.cashBalance || 0}}</b><span>现金余额</span></view>
+      <view class="div"></view>
+      <view class="r"><b>{{account.pointBalance || 0}}</b><span>积分余额</span></view>
+    </view>
+  </view>
+
+  <!-- 数据概览 -->
+  <view class="sec">
+    <view class="row stats">
+      <view class="stat"><b>{{rights.publishCount || 0}}</b><span class="muted">发布需求</span></view>
+      <view class="stat"><b>{{rights.browseCount || 0}}</b><span class="muted">浏览</span></view>
+      <view class="stat"><b>{{userInfo.memberLevel >= 3 ? '不限' : (rights.unlockCount || 0)}}</b><span class="muted">解锁</span></view>
+    </view>
+  </view>
+
+  <!-- 九宫格功能入口 -->
+  <view class="sec">
+    <view class="grid">
+      <view class="g" data-url="/pages/my/my-demands" bindtap="goPage">
+        <view class="gi gi-list"><view class="ico ico-i-list"></view></view>
+        <text>我的需求</text>
+      </view>
+      <view class="g" data-url="/pages/my/my-services" bindtap="goPage">
+        <view class="gi gi-tool"><view class="ico ico-i-tool"></view></view>
+        <text>我的服务</text>
+      </view>
+      <view class="g" data-url="/pages/order/order" bindtap="goPage">
+        <view class="gi gi-package"><view class="ico ico-i-package"></view></view>
+        <text>我的订单</text>
+      </view>
+      <view class="g" data-url="/pages/signin/signin" bindtap="goPage">
+        <view class="gi gi-calendar"><view class="ico ico-i-calendar"></view></view>
+        <text>每日签到</text>
+      </view>
+      <view class="g" data-url="/pages/account/recharge" bindtap="goPage">
+        <view class="gi gi-money"><view class="ico ico-i-money"></view></view>
+        <text>充值中心</text>
+      </view>
+      <view class="g" data-url="/pages/account/withdraw" bindtap="goPage">
+        <view class="gi gi-bank"><view class="ico ico-i-bank"></view></view>
+        <text>我要提现</text>
+      </view>
+      <view class="g" data-url="/pages/mine/profile" bindtap="goPage">
+        <view class="gi gi-shield"><view class="ico ico-i-shield"></view></view>
+        <text>认证中心</text>
+      </view>
+      <view class="g" data-url="/pages/member/member" bindtap="goPage">
+        <view class="gi gi-crown"><view class="ico ico-i-crown"></view></view>
+        <text>会员中心</text>
+      </view>
+      <view class="g" data-url="/pages/my/my-favorites" bindtap="goPage">
+        <view class="gi gi-star"><view class="ico ico-i-star"></view></view>
+        <text>我的收藏</text>
+      </view>
+      <view class="g" data-url="/pages/message/message" bindtap="goPage">
+        <view class="gi gi-message"><view class="ico ico-i-message"></view></view>
+        <text>消息通知</text>
+        <view wx:if="{{unreadTotal > 0}}" class="g-badge">{{unreadTotal > 99 ? '99+' : unreadTotal}}</view>
+      </view>
+      <view class="g" data-url="/pages/help/help" bindtap="goPage">
+        <view class="gi gi-help"><view class="ico ico-i-help"></view></view>
+        <text>帮助反馈</text>
+      </view>
+      <view class="g" data-url="/pages/settings/settings" bindtap="goPage">
+        <view class="gi gi-settings"><view class="ico ico-i-settings"></view></view>
+        <text>设置</text>
+      </view>
+    </view>
+  </view>
+
+</view>

@@ -1,0 +1,45 @@
+<view class="page">
+  <view class="hint-bar">以下为发布后的展示效果预览</view>
+
+  <view class="card" wx:if="{{form}}">
+    <!-- 封面 -->
+    <view class="cover" wx:if="{{images.length > 0}}">
+      <image src="{{images[0].path || images[0].url}}" mode="aspectFill" />
+    </view>
+
+    <!-- 标题 -->
+    <view class="title">{{form.title || '（未填写标题）'}}</view>
+
+    <!-- 价格 -->
+    <view class="reward" wx:if="{{priceText}}">
+      <text class="amount">{{priceText}}</text>
+    </view>
+
+    <!-- 标签 -->
+    <view class="tags">
+      <text class="tag" wx:if="{{categoryName}}">{{categoryName}}</text>
+      <text class="tag" wx:for="{{tags}}" wx:key="index" wx:if="{{item}}">{{item}}</text>
+    </view>
+
+    <!-- 信息列表 -->
+    <view class="info-list">
+      <view class="info-item" wx:if="{{form.serviceArea}}">
+        <text class="label">服务区域</text>
+        <text class="value">{{form.serviceArea}}</text>
+      </view>
+    </view>
+
+    <!-- 描述 -->
+    <view class="desc-section" wx:if="{{form.content}}">
+      <view class="section-title">服务描述</view>
+      <text class="content">{{form.content}}</text>
+    </view>
+
+    <!-- 更多图片 -->
+    <view class="more-images" wx:if="{{images.length > 1}}">
+      <image wx:for="{{images}}" wx:key="path" wx:if="{{index > 0}}" src="{{item.path || item.url}}" mode="aspectFill" />
+    </view>
+  </view>
+
+  <view class="preview-tip">确认无误后返回发布页点击「提交发布」</view>
+</view>

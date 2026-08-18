@@ -1,0 +1,135 @@
+<!-- pages/signin/signin.wxml -->
+<view class="ui-page">
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="sign-loading">
+    <text>加载中...</text>
+  </view>
+
+  <block wx:if="{{!loading}}">
+
+    <!-- 1. 顶部签到按钮（改为明确的按钮形态，对齐项目 .btn-primary 规范） -->
+    <view class="sign-cta {{signInInfo.hasSigned ? 'is-signed' : ''}}" bindtap="signIn">
+      <view class="ico {{signInInfo.hasSigned ? 'ico-i-check' : 'ico-i-calendar-w'}}"></view>
+      <text class="sign-cta-text">{{signInInfo.hasSigned ? '今日已签到' : '立即签到'}}</text>
+    </view>
+    <view class="sign-cta-hint" wx:if="{{userInfo.realNameAuth !== 1}}">需完成实名认证后方可签到</view>
+    <view class="sign-cta-hint" wx:else>签到可获得：1 次需求发布机会 + 20 次服务广场浏览次数</view>
+
+    <!-- 2. 连续签到进度（对应原型 .sec 进度） -->
+    <view class="ui-card">
+      <view class="ui-shead">连续签到进度</view>
+      <view class="sign-row">
+        <text class="sign-muted sign-row-l">连续签到 {{signInInfo.continuousDays}}/7 天</text>
+        <text class="sign-muted sign-row-r">满7天送1次解锁机会</text>
+      </view>
+      <view class="sign-progress">
+        <view class="sign-progress-i" style="width:{{signInInfo.continuousDays >= 7 ? 100 : (signInInfo.continuousDays * 100 / 7)}}%"></view>
+      </view>
+    </view>
+
+    <!-- 3. 签到日历（对应原型 .sec 2026年8月） -->
+    <view class="ui-card">
+      <view class="ui-shead mt">
+        <text>{{currentYear}}年{{currentMonth}}月</text>
+        <view class="sign-cal-nav">
+          <view class="sign-cal-btn" bindtap="changeMonth" data-type="prev">‹</view>
+          <view class="sign-cal-btn" bindtap="changeMonth" data-type="next">›</view>
+        </view>
+      </view>
+
+      <view class="cal-week">
+        <text class="cal-wd">日</text>
+        <text class="cal-wd">一</text>
+        <text class="cal-wd">二</text>
+        <text class="cal-wd">三</text>
+        <text class="cal-wd">四</text>
+        <text class="cal-wd">五</text>
+        <text class="cal-wd">六</text>
+      </view>
+
+      <view class="cal">
+        <view
+          class="cal-day {{item.type}} {{item.signed ? 'on' : ''}}"
+          style="{{item.gridColumnStart ? 'grid-column-start:' + item.gridColumnStart : ''}}"
+          wx:for="{{calendarDays}}"
+          wx:key="index"
+        >
+          <text class="cal-num">{{item.date}}</text>
+          <view wx:if="{{item.signed}}" class="ico ico-i-check-w cal-check"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 4. 查看签到记录（对应原型 .sec 按钮） -->
+    <view class="ui-card">
+      <button class="ui-btn-preview" bindtap="viewRecords">查看我的签到记录</button>
+    </view>
+
+    <!-- 我的权益 -->
+    <view class="ui-card">
+      <view class="ui-shead">我的权益</view>
+      <view class="ui-li">
+        <view class="ico ico-i-edit ui-li-ico"></view>
+        <view class="ui-li-main">
+          <text>发布机会</text>
+        </view>
+        <view class="ui-li-r">{{rights.publishCount || 0}}</view>
+      </view>
+      <view class="ui-li">
+        <view class="ui-li-main">
+          <text>浏览次数</text>
+        </view>
+        <view class="ui-li-r">{{userInfo.memberLevel >= 1 ? '不限' : (rights.browseCount || 0)}}</view>
+      </view>
+      <view class="ui-li">
+        <view class="ico ico-i-unlock ui-li-ico"></view>
+        <view class="ui-li-main">
+          <text>解锁次数</text>
+        </view>
+        <view class="ui-li-r">{{userInfo.memberLevel >= 3 ? '不限' : (rights.unlockCount || 0)}}</view>
+      </view>
+    </view>
+
+    <!-- 签到奖励规则 -->
+    <view class="ui-card">
+      <view class="ui-shead">签到奖励规则</view>
+      <view class="sign-rules">
+        <view class="sign-rule" wx:for="{{rewardRules}}" wx:key="index">
+          <view class="sign-rule-days">
+            <text class="sign-rule-num">{{item.days}}</text>
+            <text class="sign-rule-unit">天</text>
+          </view>
+          <view class="sign-rule-main">
+            <text class="sign-rule-text">{{item.reward}}</text>
+          </view>
+          <view wx:if="{{signInInfo.continuousDays >= item.days}}" class="ico ico-i-check sign-rule-ok"></view>
+        </view>
+      </view>
+      <view class="sign-tip">
+        <view class="ico ico-i-bulb sign-tip-ico"></view>
+        <text class="sign-tip-text">连续签到满7天可获得1次联系方式解锁机会，中断后重新计算</text>
+      </view>
+    </view>
+
+    <!-- 签到统计 -->
+    <view class="ui-card">
+      <view class="ui-shead">签到统计</view>
+      <view class="sign-stats">
+        <view class="sign-stat">
+          <text class="sign-stat-num">{{signInInfo.continuousDays}}</text>
+          <text class="sign-stat-label">连续签到</text>
+        </view>
+        <view class="sign-stat">
+          <text class="sign-stat-num">{{signInInfo.daysToReward}}</text>
+          <text class="sign-stat-label">距7天奖励</text>
+        </view>
+        <view class="sign-stat">
+          <text class="sign-stat-num">{{signInRecords.length}}</text>
+          <text class="sign-stat-label">本月签到</text>
+        </view>
+      </view>
+    </view>
+
+  </block>
+</view>

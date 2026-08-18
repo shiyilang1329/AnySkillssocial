@@ -1,0 +1,36 @@
+<view class="page">
+  <view wx:if="{{list.length === 0 && !loading}}" class="empty"><view class="empty-title">暂无报名</view></view>
+  <view wx:for="{{list}}" wx:key="id" class="card">
+    <view class="user">
+      <image class="avatar" src="{{item.userAvatar || '/static/images/default-avatar.png'}}" />
+      <view class="meta">
+        <view class="name">{{item.userNickname || '报名用户'}}</view>
+        <view class="sub">状态：{{item.statusText}}</view>
+      </view>
+    </view>
+    <view class="message">{{item.message || '未填写留言'}}</view>
+    <view class="contact-row" wx:if="{{item.status === 1}}">
+      <view wx:if="{{item.contactUnlocked}}" class="contact-info">
+        <view wx:if="{{item.contacts.length === 0}}" class="contact-empty">对方暂未填写联系方式</view>
+        <view wx:for="{{item.contacts}}" wx:for-item="contact" wx:key="contactValue" class="contact-line">
+          <view>
+            <text class="contact-type">{{contact.contactTypeText}}</text>
+            <text class="contact-value">{{contact.contactValue}}</text>
+          </view>
+          <button wx:if="{{contact.contactType === 3}}" class="link-btn" data-phone="{{contact.contactValue}}" bindtap="callPhone">拨打</button>
+          <button wx:else class="link-btn" data-value="{{contact.contactValue}}" bindtap="copyContact">复制</button>
+        </view>
+      </view>
+      <button wx:else class="unlock-btn" loading="{{unlockingId === item.id}}" disabled="{{unlockingId !== null}}" data-id="{{item.id}}" bindtap="unlockContact">{{unlockingId === item.id ? '解锁中' : '解锁联系方式'}}</button>
+    </view>
+    <view class="order-row" wx:if="{{item.status === 1 && item.orderId}}">
+      <text>已生成订单 #{{item.orderId}}</text>
+      <button class="link-btn" data-id="{{item.orderId}}" bindtap="goOrder">查看订单</button>
+    </view>
+    <video wx:if="{{item.videoUrl}}" class="video" src="{{item.videoUrl}}" controls></video>
+    <view class="actions" wx:if="{{item.status === 0}}">
+      <button class="ghost" loading="{{auditingId === item.id}}" disabled="{{auditingId !== null}}" data-id="{{item.id}}" data-result="2" bindtap="audit">{{auditingId === item.id ? '处理中' : '拒绝'}}</button>
+      <button class="primary" loading="{{auditingId === item.id}}" disabled="{{auditingId !== null}}" data-id="{{item.id}}" data-result="1" bindtap="audit">{{auditingId === item.id ? '处理中' : '通过'}}</button>
+    </view>
+  </view>
+</view>

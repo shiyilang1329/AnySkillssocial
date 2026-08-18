@@ -1,0 +1,94 @@
+<!-- pages/account/flow.wxml -->
+<view class="container">
+  <view class="asset-hero">
+    <text class="asset-label">总资产（元）</text>
+    <text class="asset-value">¥{{account.totalAssets || 0}}</text>
+    <text class="asset-note">现金、积分与冻结金额合计</text>
+  </view>
+
+  <view class="account-grid">
+    <view class="account-card">
+      <text class="account-label">现金账户</text>
+      <text class="account-value">¥{{account.cashBalance || 0}}</text>
+      <text class="account-note">充值使用 · 免费提现</text>
+    </view>
+    <view class="account-card">
+      <text class="account-label">收益账户</text>
+      <text class="account-value">¥{{account.pointBalance || 0}}</text>
+      <text class="account-note">接单赚取 · 满100可提</text>
+    </view>
+    <view class="account-card">
+      <text class="account-label">冻结账户</text>
+      <text class="account-value">¥{{account.frozenAmount || 0}}</text>
+      <text class="account-note">成交后冻结7日</text>
+    </view>
+    <view class="account-card">
+      <text class="account-label">可用现金</text>
+      <text class="account-value">¥{{account.availableBalance || 0}}</text>
+      <text class="account-note">现金余额扣除冻结</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <button class="action-btn" bindtap="goWithdraw">
+      <view class="action-ico withdraw"></view>
+      <text class="text">提现</text>
+    </button>
+    <button class="action-btn" bindtap="goRecharge">
+      <view class="action-ico recharge"></view>
+      <text class="text">充值</text>
+    </button>
+  </view>
+
+  <!-- 类型筛选 -->
+  <view class="filter-bar">
+    <view
+      class="filter-item {{currentType === item.value ? 'active' : ''}}"
+      wx:for="{{typeOptions}}"
+      wx:key="value"
+      bindtap="changeType"
+      data-type="{{item.value}}"
+    >
+      {{item.label}}
+    </view>
+  </view>
+
+  <!-- 流水列表 -->
+  <view class="flow-list">
+    <view
+      class="flow-item"
+      wx:for="{{flowList}}"
+      wx:key="id"
+      bindtap="viewDetail"
+      data-id="{{item.id}}"
+    >
+      <view class="flow-icon {{item.direction}}">
+        <view class="flow-ico-svg {{item.iconClass}}"></view>
+      </view>
+
+      <view class="flow-info">
+        <text class="flow-type">{{item.titleText}}</text>
+        <text class="flow-time">{{item.createTime}}</text>
+      </view>
+
+      <view class="flow-amount {{item.direction}}">
+        <text class="amount-text">{{item.amountText}}</text>
+        <text class="amount-unit">{{item.unitText}}</text>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty" wx:if="{{flowList.length === 0 && !loading && !refreshing}}">
+      <view class="empty-icon"><view class="ico ico-i-receipt"></view></view>
+      <text class="empty-sub">暂无流水记录</text>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{flowList.length > 0}}">
+      <text wx:if="{{loading}}">加载中...</text>
+      <text wx:elif="{{!hasMore}}">没有更多了</text>
+      <text wx:else>上拉加载更多</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,242 @@
+/* pages/my/my-enrolls.wxss */
+.container {
+  min-height: 100vh;
+  background-color: #f8f8f8;
+  padding-bottom: 40rpx;
+}
+
+/* 筛选栏 */
+.filter-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 20rpx;
+  background-color: #fff;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.filter-item {
+  text-align: center;
+  padding: 20rpx 10rpx;
+  font-size: 28rpx;
+  color: #666;
+  border-radius: 10rpx;
+  transition: all 0.3s;
+}
+
+.filter-item.active {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff;
+  font-weight: bold;
+}
+
+/* 报名列表 */
+.enroll-list {
+  padding: 20rpx;
+}
+
+.enroll-card {
+  position: relative;
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+/* 状态标签 */
+.status-badge {
+  position: absolute;
+  top: 30rpx;
+  right: 30rpx;
+  padding: 10rpx 20rpx;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  font-weight: bold;
+}
+
+.status-badge.status-0 {
+  background-color: #fff3e6;
+  color: #ff9800;
+}
+
+.status-badge.status-1 {
+  background-color: #e8f5e9;
+  color: #4caf50;
+}
+
+.status-badge.status-2 {
+  background-color: #ffebee;
+  color: #f44336;
+}
+
+.status-badge.status-3 {
+  background-color: #f0f0f0;
+  color: #777;
+}
+
+/* 需求信息 */
+.demand-info {
+  margin-bottom: 20rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  padding-right: 120rpx;
+}
+
+.demand-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 15rpx;
+}
+
+.demand-detail {
+  display: flex;
+  gap: 30rpx;
+  margin-bottom: 10rpx;
+}
+
+.detail-item {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.detail-item:first-child {
+  color: #ff6b6b;
+  font-weight: bold;
+}
+
+.demand-address {
+  display: flex;
+  align-items: center;
+  font-size: 26rpx;
+  color: #999;
+  margin-top: 10rpx;
+}
+
+.addr-ico {
+  width: 26rpx;
+  height: 26rpx;
+  margin-right: 8rpx;
+  flex-shrink: 0;
+}
+
+/* 报名信息 */
+.enroll-info {
+  margin-bottom: 20rpx;
+}
+
+.info-row {
+  display: flex;
+  margin-bottom: 10rpx;
+}
+
+.info-row .label {
+  font-size: 26rpx;
+  color: #999;
+  width: 160rpx;
+}
+
+.info-row .value {
+  flex: 1;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.info-row .value.remark {
+  color: #f44336;
+}
+
+/* 面试福利提示 */
+.interview-tip {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background: linear-gradient(135deg, #fff5e6, #ffe9cc);
+  border-radius: 10rpx;
+  margin-bottom: 20rpx;
+}
+
+.interview-tip .ico {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 15rpx;
+  flex-shrink: 0;
+}
+
+.interview-tip .text {
+  font-size: 26rpx;
+  color: #ff9800;
+  font-weight: bold;
+}
+
+/* 操作按钮 */
+.enroll-actions {
+  margin-top: 20rpx;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 20rpx;
+}
+
+.btn-action {
+  flex: 1;
+  padding: 20rpx;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff;
+  border: none;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+}
+
+.btn-action.secondary {
+  background: #f0f0f0;
+  color: #666;
+}
+
+.btn-action.danger {
+  background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+  color: #fff;
+}
+
+/* 空状态 */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 150rpx 0;
+  background-color: #fff;
+  border-radius: 20rpx;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  opacity: 0.3;
+  margin-bottom: 30rpx;
+}
+
+.empty-ico {
+  width: 120rpx;
+  height: 120rpx;
+  opacity: 0.3;
+  margin-bottom: 30rpx;
+}
+
+.btn-browse {
+  padding: 25rpx 60rpx;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff;
+  border: none;
+  border-radius: 50rpx;
+  font-size: 28rpx;
+}
+
+/* 加载更多 */
+.load-more {
+  padding: 30rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: #999;
+}

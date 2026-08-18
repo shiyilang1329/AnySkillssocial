@@ -1,0 +1,272 @@
+.page {
+  min-height: 100vh;
+  background: #f5f6fa;
+  padding: 24rpx 24rpx 150rpx;
+  box-sizing: border-box;
+}
+
+.loading {
+  text-align: center;
+  color: #9ca3af;
+  font-size: 28rpx;
+  padding: 80rpx 0;
+}
+
+/* 服务者卡片（深色头图） */
+.hero {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #2b2f44, #1c1f2b);
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.provider-avatar,
+.provider-image {
+  width: 104rpx;
+  height: 104rpx;
+  border-radius: 50%;
+  margin-right: 22rpx;
+}
+
+.provider-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #4f46e5, #7c3aed);
+  color: #fff;
+  font-size: 40rpx;
+  font-weight: 700;
+}
+
+.provider-image {
+  background: #f3f4f6;
+}
+
+.provider-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.provider-name {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #fff;
+}
+
+.provider-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-top: 12rpx;
+}
+
+.provider-meta text {
+  font-size: 23rpx;
+  color: #e8e8ff;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 24rpx;
+  padding: 6rpx 14rpx;
+}
+
+.provider-auth {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  margin-top: 14rpx;
+  font-size: 23rpx;
+  color: #e8e8ff;
+}
+
+.auth-ico {
+  width: 26rpx;
+  height: 26rpx;
+  flex-shrink: 0;
+}
+
+/* 信息面板 */
+.panel {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.title-row {
+  display: flex;
+  gap: 20rpx;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.title {
+  flex: 1;
+  font-size: 36rpx;
+  font-weight: 800;
+  color: #111827;
+  line-height: 1.35;
+}
+
+.price {
+  color: #ef4444;
+  font-size: 34rpx;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.area {
+  margin-top: 16rpx;
+  color: #6b7280;
+  font-size: 26rpx;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-top: 18rpx;
+}
+
+.tags text {
+  font-size: 24rpx;
+  color: #6366f1;
+  background: #eef2ff;
+  border-radius: 24rpx;
+  padding: 8rpx 16rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 18rpx;
+}
+
+/* 图片横滑 */
+.image-row {
+  white-space: nowrap;
+}
+
+.image-row image {
+  width: 210rpx;
+  height: 150rpx;
+  border-radius: 12rpx;
+  margin-right: 14rpx;
+  background: #f3f4f6;
+}
+
+.content {
+  font-size: 28rpx;
+  line-height: 1.7;
+  color: #374151;
+  white-space: pre-wrap;
+}
+
+/* 联系方式 */
+.contact-panel {
+  display: block;
+}
+
+.contact-phone {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #111827;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18rpx;
+  padding: 18rpx 0;
+  border-top: 1rpx solid #f3f4f6;
+}
+
+.contact-item:first-of-type {
+  border-top: 0;
+}
+
+.contact-type {
+  display: block;
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
+.contact-value {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 29rpx;
+  font-weight: 700;
+  color: #111827;
+  word-break: break-all;
+}
+
+.contact-item button {
+  flex-shrink: 0;
+  width: 128rpx;
+  height: 62rpx;
+  line-height: 62rpx;
+  border-radius: 44rpx;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: #fff;
+  font-size: 25rpx;
+}
+
+/* 统计 */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+}
+
+.stats view {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.stats text:first-child {
+  font-size: 34rpx;
+  font-weight: 800;
+  color: #1f2937;
+}
+
+.stats text:last-child {
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
+/* 底部操作栏 */
+.footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+  background: #fff;
+  padding: 18rpx 24rpx 34rpx;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.06);
+}
+
+.footer button {
+  border-radius: 44rpx;
+  font-size: 28rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+}
+
+.ghost {
+  background: #eef2ff;
+  color: #6366f1;
+}
+
+.primary {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: #fff;
+  box-shadow: 0 8rpx 24rpx rgba(99, 102, 241, 0.3);
+}

@@ -1,0 +1,30 @@
+<view class="ui-page">
+  <view class="ui-card">
+    <view class="ui-li" bindtap="goPage" data-url="/pages/mine/profile">
+      <view class="ico ico-i-shield ui-li-ico"></view>
+      <view class="ui-li-main">个人资料与认证</view>
+      <view class="ui-li-r"><text class="ui-arrow">›</text></view>
+    </view>
+    <view class="ui-li" bindtap="goPage" data-url="/pages/contact/list">
+      <view class="ico ico-i-phone ui-li-ico"></view>
+      <view class="ui-li-main">联系方式管理</view>
+      <view class="ui-li-r"><text class="ui-arrow">›</text></view>
+    </view>
+    <view class="ui-li" bindtap="goPage" data-url="/pages/block/list">
+      <view class="ico ico-i-ban ui-li-ico"></view>
+      <view class="ui-li-main">拉黑列表</view>
+      <view class="ui-li-r"><text class="ui-arrow">›</text></view>
+    </view>
+  </view>
+
+  <view class="ui-card">
+    <view class="ui-li" bindtap="goPage" data-url="/pages/help/help">
+      <view class="ico ico-i-help ui-li-ico"></view>
+      <view class="ui-li-main">帮助与反馈</view>
+      <view class="ui-li-r"><text class="ui-arrow">›</text></view>
+    </view>
+    <view class="ui-li" bindtap="logout">
+      <view class="ui-li-main li-danger">退出登录</view>
+    </view>
+  </view>
+</view>

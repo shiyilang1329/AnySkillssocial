@@ -1,0 +1,39 @@
+<view class="ui-page">
+  <view class="ui-card">
+    <!-- 举报对象 -->
+    <view class="ui-field rep-no-bd">
+      <text class="ui-label">举报对象</text>
+      <text class="ui-val">{{nickname}}</text>
+    </view>
+
+    <!-- 举报类型 -->
+    <picker mode="selector" range="{{typeOptions}}" range-key="label" value="{{typeIndex}}" bindchange="onTypeChange">
+      <view class="ui-field rep-bd">
+        <text class="ui-label">举报类型</text>
+        <view class="ui-picker">{{typeOptions[typeIndex].label}}<text class="ui-arrow">›</text></view>
+      </view>
+    </picker>
+
+    <!-- 举报说明 -->
+    <view class="ui-shead mt">举报说明</view>
+    <textarea class="ui-input" value="{{content}}" bindinput="onContentInput" maxlength="1000" placeholder="请说明异常情况、沟通过程或违规内容" />
+
+    <!-- 凭证图片 -->
+    <view class="ui-shead mt">凭证图片<text class="ui-muted">{{images.length}}/3</text></view>
+    <view class="ui-img-grid">
+      <view class="ui-img-item" wx:for="{{images}}" wx:key="path" wx:for-index="index">
+        <image src="{{item.path}}" mode="aspectFill" data-index="{{index}}" bindtap="previewImage" />
+        <view class="ui-img-del" data-index="{{index}}" bindtap="removeImage">×</view>
+        <view class="uploading" wx:if="{{item.uploading}}">上传中</view>
+      </view>
+      <view class="ui-img-add" wx:if="{{images.length < 3}}" bindtap="chooseImages">
+        <text class="ui-plus">＋</text>
+      </view>
+    </view>
+    <view class="ui-hint">联系方式异常、中介诱导等问题建议上传截图，最多 3 张。</view>
+  </view>
+</view>
+
+<view class="ui-btnbar">
+  <button class="ui-primary" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submit">提交举报</button>
+</view>

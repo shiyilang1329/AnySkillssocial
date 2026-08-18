@@ -1,0 +1,77 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="loading">加载中...</view>
+
+  <view wx:if="{{!loading}}">
+    <view class="hero">
+      <view class="provider-avatar" wx:if="{{!provider.avatar}}">{{provider.avatarText}}</view>
+      <image wx:else class="provider-image" src="{{provider.avatar}}" mode="aspectFill"></image>
+      <view class="provider-main">
+        <view class="provider-name">{{provider.nickname}}</view>
+        <view class="provider-meta">
+          <text>{{provider.memberLevelText}}</text>
+          <text>评分 {{service.rating}}</text>
+          <text>成交 {{service.orderCount || 0}}</text>
+        </view>
+        <view class="provider-auth"><view class="ico ico-i-check-w auth-ico"></view><text>实名 · 微信 · 手机号 已认证</text></view>
+      </view>
+    </view>
+
+    <view class="panel">
+      <view class="title-row">
+        <view class="title">{{service.title}}</view>
+        <view class="price">¥{{service.price}}/{{service.priceUnit}}</view>
+      </view>
+      <view class="area">{{service.serviceArea}}</view>
+      <view class="tags">
+        <text wx:for="{{service.tags}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="panel" wx:if="{{service.images.length > 0}}">
+      <view class="section-title">服务图片</view>
+      <scroll-view scroll-x class="image-row">
+        <image wx:for="{{service.images}}" wx:key="*this" data-url="{{item}}" bindtap="previewImage" src="{{item}}" mode="aspectFill"></image>
+      </scroll-view>
+    </view>
+
+    <view class="panel">
+      <view class="section-title">服务介绍</view>
+      <view class="content">{{service.content}}</view>
+    </view>
+
+    <view class="panel contact-panel" wx:if="{{contact.unlocked}}">
+      <view>
+        <view class="section-title">联系方式</view>
+        <view wx:if="{{contact.contacts.length === 0}}" class="contact-phone">对方暂未填写联系方式</view>
+        <view wx:for="{{contact.contacts}}" wx:key="contactValue" class="contact-item">
+          <view>
+            <text class="contact-type">{{item.contactTypeText}}</text>
+            <text class="contact-value">{{item.contactValue}}</text>
+          </view>
+          <button wx:if="{{item.contactType === 3}}" data-phone="{{item.contactValue}}" bindtap="callContact">拨打</button>
+          <button wx:else data-value="{{item.contactValue}}" bindtap="copyContact">复制</button>
+        </view>
+      </view>
+    </view>
+
+    <view class="panel stats">
+      <view>
+        <text>{{service.viewCount || 0}}</text>
+        <text>浏览</text>
+      </view>
+      <view>
+        <text>{{service.orderCount || 0}}</text>
+        <text>成交</text>
+      </view>
+      <view>
+        <text>{{service.rating}}</text>
+        <text>评分</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{!loading}}" class="footer">
+    <button class="ghost" bindtap="unlockContact">{{contact.unlocked ? '联系服务者' : '解锁联系方式'}}</button>
+    <button class="primary" loading="{{ordering}}" disabled="{{ordering}}" bindtap="createOrder">{{ordering ? '下单中' : '立即下单'}}</button>
+  </view>
+</view>

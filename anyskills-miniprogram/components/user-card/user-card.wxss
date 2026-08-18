@@ -1,0 +1,109 @@
+/* 用户卡片 */
+.card {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin: 0 24rpx 20rpx;
+  box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.04);
+  gap: 20rpx;
+}
+
+.card:active {
+  background: #fafafa;
+}
+
+.avatar-wrap {
+  flex-shrink: 0;
+}
+
+.avatar-img,
+.avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+}
+
+.avatar {
+  background: linear-gradient(145deg, #4f46e5, #7c3aed);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.avatar-img {
+  background: #edf2f7;
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1f2937;
+  line-height: 1.35;
+}
+
+.sub-row {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  margin-top: 8rpx;
+}
+
+.member-tag {
+  font-size: 22rpx;
+  color: #b45309;
+  background: #fef3c7;
+  border-radius: 10rpx;
+  padding: 2rpx 10rpx;
+}
+
+.dot {
+  font-size: 22rpx;
+  color: #d1d5db;
+}
+
+.auth-text {
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
+.credit-row {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  margin-top: 8rpx;
+}
+
+.credit-icon {
+  font-size: 22rpx;
+}
+
+.credit-ico {
+  width: 24rpx;
+  height: 24rpx;
+  flex-shrink: 0;
+}
+
+.credit-text {
+  font-size: 24rpx;
+  color: #6b7280;
+}
+
+.arrow-wrap {
+  flex-shrink: 0;
+}
+
+.arrow {
+  font-size: 36rpx;
+  color: #d1d5db;
+  font-weight: 300;
+}

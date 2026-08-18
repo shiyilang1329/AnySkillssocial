@@ -1,0 +1,13 @@
+/* 仅页面私有样式，ui- 组件类全部来自 app.wxss，不在此重定义 */
+
+/* 图片上传中遮罩（原型/原逻辑里的"上传中"状态，无对应 ui- 类） */
+.p-uploading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.42);
+  color: #fff;
+  font-size: 24rpx;
+}

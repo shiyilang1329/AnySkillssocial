@@ -1,0 +1,450 @@
+/* ========================================
+   AnySkills 全局样式 / 设计系统
+   ======================================== */
+
+/* 基础重置 */
+page {
+  min-height: 100vh;
+  background: #f3f4f8;
+  color: #1a1d26;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  /* 微信 button 默认 line-height 为 2.55 倍，会让自定义 padding 的按钮被纵向撑大；
+     此处统一兜底为 1.4，所有原生按钮（含 .btn-* kit 类与页面级按钮类）均受益 */
+  line-height: 1.4;
+}
+
+button::after {
+  border: none;
+}
+
+view, text, input, textarea {
+  box-sizing: border-box;
+}
+
+image {
+  display: block;
+}
+
+/* 容器 */
+.container {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* ========================================
+   按钮系统
+   ======================================== */
+.btn-primary {
+  background: #6366f1;
+  color: #fff;
+  border: none;
+  border-radius: 48rpx;
+  padding: 24rpx 60rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  box-shadow: 0 6rpx 18rpx rgba(79, 70, 229, 0.22);
+  letter-spacing: 0;
+}
+
+.btn-primary:active {
+  opacity: 0.85;
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background-color: #f0f1f5;
+  color: #333;
+  border: none;
+  border-radius: 48rpx;
+  padding: 24rpx 60rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.btn-outline {
+  background: transparent;
+  color: #6366f1;
+  border: 2rpx solid #6366f1;
+  border-radius: 48rpx;
+  padding: 24rpx 60rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: #fff;
+  border: none;
+  border-radius: 48rpx;
+  padding: 24rpx 60rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  box-shadow: 0 8rpx 24rpx rgba(239, 68, 68, 0.3);
+}
+
+.btn-sm {
+  padding: 14rpx 32rpx;
+  font-size: 26rpx;
+  border-radius: 32rpx;
+}
+
+.btn-block {
+  width: 100%;
+  display: block;
+}
+
+/* ========================================
+   卡片系统
+   ======================================== */
+.card {
+  background: #fff;
+  border-radius: 28rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.card-elevated {
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.08);
+}
+
+/* ========================================
+   分割线
+   ======================================== */
+.divider {
+  height: 1rpx;
+  background: linear-gradient(to right, transparent, #e8eaef, transparent);
+  margin: 24rpx 0;
+}
+
+/* ========================================
+   空状态
+   ======================================== */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 40rpx;
+}
+
+.empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 152rpx;
+  height: 152rpx;
+  margin-bottom: 28rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%);
+  font-size: 80rpx;
+  opacity: 1;
+}
+
+.empty-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #374151;
+  text-align: center;
+}
+
+.empty-sub {
+  margin-top: 12rpx;
+  font-size: 25rpx;
+  color: #9ca3af;
+  text-align: center;
+  line-height: 1.6;
+  max-width: 480rpx;
+}
+
+/* 兼容旧版：纯文字空状态默认按标题样式渲染 */
+.empty > text {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #374151;
+}
+
+/* ========================================
+   标签/Badge
+   ======================================== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.badge-primary {
+  background: #eef2ff;
+  color: #6366f1;
+}
+
+.badge-success {
+  background: #ecfdf5;
+  color: #059669;
+}
+
+.badge-warning {
+  background: #fffbeb;
+  color: #d97706;
+}
+
+.badge-danger {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.badge-info {
+  background: #f0fdf4;
+  color: #16a34a;
+}
+
+/* ========================================
+   文字颜色工具
+   ======================================== */
+.text-primary { color: #6366f1; }
+.text-danger { color: #ef4444; }
+.text-success { color: #059669; }
+.text-warning { color: #d97706; }
+.text-muted { color: #9ca3af; }
+.text-secondary { color: #6b7280; }
+
+/* ========================================
+   间距工具
+   ======================================== */
+.mt-sm { margin-top: 12rpx; }
+.mt-md { margin-top: 24rpx; }
+.mt-lg { margin-top: 40rpx; }
+.mb-sm { margin-bottom: 12rpx; }
+.mb-md { margin-bottom: 24rpx; }
+.mb-lg { margin-bottom: 40rpx; }
+.px-md { padding-left: 24rpx; padding-right: 24rpx; }
+.py-md { padding-top: 24rpx; padding-bottom: 24rpx; }
+
+/* ========================================
+   Flex 工具
+   ======================================== */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.flex-1 { flex: 1; }
+.gap-sm { gap: 12rpx; }
+.gap-md { gap: 20rpx; }
+
+/* ========================================
+   加载状态
+   ======================================== */
+.loading-text {
+  text-align: center;
+  color: #9ca3af;
+  padding: 40rpx 0;
+  font-size: 26rpx;
+}
+
+/* ========================================
+   通用页面 padding
+   ======================================== */
+.page {
+  padding: 24rpx;
+}
+
+/* 区块标题：左侧品牌色竖条（对齐高保真原型 .shead） */
+.section-title {
+  border-left: 6rpx solid #6366f1;
+  padding-left: 18rpx;
+}
+
+/* ========================================
+   图标系统（由高保真原型 SVG symbol 生成）
+   用法：<view class="ico ico-<id>"></view>  默认深色
+         <view class="ico ico-<id>-w"></view> 反白(品牌/渐变底)
+         <view class="ico ico-<id>-b"></view> 品牌紫(强调)
+   尺寸可在页面 wxss 覆盖 width/height
+   ======================================== */
+
+.ico { display:inline-block; background-repeat:no-repeat; background-position:center; background-size:contain; flex-shrink:0; }
+.ico-i-home { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMyA5LjVMMTIgM2w5IDYuNSIvPjxwYXRoIGQ9Ik01IDEwdjEwYTEgMSAwIDAgMCAxIDFoMTJhMSAxIDAgMCAwIDEtMVYxMCIvPjwvc3ZnPg=="); }
+.ico-i-star { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgMmwzLjA5IDYuMjZMMjIgOS4yN2wtNSA0Ljg3IDEuMTggNi44OEwxMiAxNy43N2wtNi4xOCAzLjI1TDcgMTQuMTQgMiA5LjI3bDYuOTEtMS4wMXoiLz48L3N2Zz4="); }
+.ico-i-star-b { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjM2NkYxIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgMmwzLjA5IDYuMjZMMjIgOS4yN2wtNSA0Ljg3IDEuMTggNi44OEwxMiAxNy43N2wtNi4xOCAzLjI1TDcgMTQuMTQgMiA5LjI3bDYuOTEtMS4wMXoiLz48L3N2Zz4="); }
+.ico-i-pin { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjEgMTBjMCA3LTkgMTMtOSAxM3MtOS02LTktMTNhOSA5IDAgMCAxIDE4IDB6Ii8+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMCIgcj0iMyIvPjwvc3ZnPg=="); }
+.ico-i-pin-b { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjM2NkYxIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjEgMTBjMCA3LTkgMTMtOSAxM3MtOS02LTktMTNhOSA5IDAgMCAxIDE4IDB6Ii8+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMCIgcj0iMyIvPjwvc3ZnPg=="); }
+.ico-i-clock { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSI5Ii8+PHBhdGggZD0iTTEyIDd2NWwzIDIiLz48L3N2Zz4="); }
+.ico-i-arrow-right { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNSAxMmgxNCIvPjxwYXRoIGQ9Ik0xMyA1bDcgNy03IDciLz48L3N2Zz4="); }
+.ico-i-user-plus { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSI5IiBjeT0iNyIgcj0iNCIvPjxwYXRoIGQ9Ik0zIDIxdi0yYTQgNCAwIDAgMSA0LTRoMiIvPjxwYXRoIGQ9Ik0xOSA4djZNMTYgMTFoNiIvPjwvc3ZnPg=="); }
+.ico-i-list { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNOCA2aDEzTTggMTJoMTNNOCAxOGgxMyIvPjxwYXRoIGQ9Ik0zIDZoLjAxTTMgMTJoLjAxTTMgMThoLjAxIi8+PC9zdmc+"); }
+.ico-i-calendar { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSIzIiB5PSI0IiB3aWR0aD0iMTgiIGhlaWdodD0iMTciIHJ4PSIyIi8+PHBhdGggZD0iTTggMnY0TTE2IDJ2NE0zIDEwaDE4Ii8+PC9zdmc+"); }
+.ico-i-calendar-w { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSIzIiB5PSI0IiB3aWR0aD0iMTgiIGhlaWdodD0iMTciIHJ4PSIyIi8+PHBhdGggZD0iTTggMnY0TTE2IDJ2NE0zIDEwaDE4Ii8+PC9zdmc+"); }
+.ico-i-crown { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMyAxOSBMMyA3IEw3IDExIEwxMiA0LjUgTDE3IDExIEwyMSA3IEwyMSAxOSBaIi8+PHBhdGggZD0iTTMgMTUgSDIxIi8+PGNpcmNsZSBjeD0iMyIgY3k9IjciIHI9IjEuNiIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iNC41IiByPSIxLjYiLz48Y2lyY2xlIGN4PSIyMSIgY3k9IjciIHI9IjEuNiIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTciIHI9IjEuOCIvPjwvc3ZnPg=="); }
+.ico-i-crown-w { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMyAxOSBMMyA3IEw3IDExIEwxMiA0LjUgTDE3IDExIEwyMSA3IEwyMSAxOSBaIi8+PHBhdGggZD0iTTMgMTUgSDIxIi8+PGNpcmNsZSBjeD0iMyIgY3k9IjciIHI9IjEuNiIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iNC41IiByPSIxLjYiLz48Y2lyY2xlIGN4PSIyMSIgY3k9IjciIHI9IjEuNiIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTciIHI9IjEuOCIvPjwvc3ZnPg=="); }
+.ico-i-tool { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQuNyA2LjNhNCA0IDAgMCAwLTUuNCA1LjRMMyAxOGwzIDMgNi4zLTYuM2E0IDQgMCAwIDAgNS40LTUuNGwtMi43IDIuNy0yLjctMi43eiIvPjwvc3ZnPg=="); }
+.ico-i-message { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjEgMTEuNWE4LjQgOC40IDAgMCAxLTkgOC40IDguNCA4LjQgMCAwIDEtNC0uOUwzIDIxbDEuOS01LjdhOC40IDguNCAwIDAgMS0uOS00QTguNSA4LjUgMCAwIDEgMTIgM2E4LjQgOC40IDAgMCAxIDkgOC41eiIvPjwvc3ZnPg=="); }
+.ico-i-message-b { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjM2NkYxIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjEgMTEuNWE4LjQgOC40IDAgMCAxLTkgOC40IDguNCA4LjQgMCAwIDEtNC0uOUwzIDIxbDEuOS01LjdhOC40IDguNCAwIDAgMS0uOS00QTguNSA4LjUgMCAwIDEgMTIgM2E4LjQgOC40IDAgMCAxIDkgOC41eiIvPjwvc3ZnPg=="); }
+.ico-i-store { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMyA5bDEuNS01aDE1TDIxIDkiLz48cGF0aCBkPSJNNCA5djEwaDE2VjkiLz48cGF0aCBkPSJNNCAxM2gxNiIvPjwvc3ZnPg=="); }
+.ico-i-shield { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgMi41IEwxOS41IDUuMiBWMTEgQzE5LjUgMTUuOCAxNi4yIDE5IDEyIDIwLjUgQzcuOCAxOSA0LjUgMTUuOCA0LjUgMTEgVjUuMiBaIi8+PHBhdGggZD0iTTguNiAxMiBMMTEgMTQuMyBMMTUuNCA5LjciLz48L3N2Zz4="); }
+.ico-i-search { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxMSIgY3k9IjExIiByPSI3Ii8+PHBhdGggZD0iTTIxIDIxbC00LjMtNC4zIi8+PC9zdmc+"); }
+.ico-i-camera { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjMgMTlhMiAyIDAgMCAxLTIgMkgzYTIgMiAwIDAgMS0yLTJWOGEyIDIgMCAwIDEgMi0yaDNsMi0zaDhsMiAzaDNhMiAyIDAgMCAxIDIgMnoiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEzIiByPSI0Ii8+PC9zdmc+"); }
+.ico-i-package { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjEgOGwtOS01LTkgNXY4bDkgNSA5LTV6Ii8+PHBhdGggZD0iTTMgOGw5IDUgOS01TTEyIDEzdjgiLz48L3N2Zz4="); }
+.ico-i-edit { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgMjBoOSIvPjxwYXRoIGQ9Ik0xNi41IDMuNWEyLjEgMi4xIDAgMCAxIDMgM0w3IDE5bC00IDEgMS00eiIvPjwvc3ZnPg=="); }
+.ico-i-edit-w { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgMjBoOSIvPjxwYXRoIGQ9Ik0xNi41IDMuNWEyLjEgMi4xIDAgMCAxIDMgM0w3IDE5bC00IDEgMS00eiIvPjwvc3ZnPg=="); }
+.ico-i-money { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSI5Ii8+PHBhdGggZD0iTTEyIDd2MTBNOS41IDkuNWEyLjUgMi41IDAgMCAxIDUgMGMwIDEuNC0yLjUgMS41LTIuNSAzczIuNSAxLjUgMi41IDNhMi41IDIuNSAwIDAgMS01IDAiLz48L3N2Zz4="); }
+.ico-i-bank { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMyAyMWgxOCIvPjxwYXRoIGQ9Ik00IDEwbDgtNiA4IDYiLz48cGF0aCBkPSJNNSAxMHYxMU0xOSAxMHYxMU05IDIxdi02aDZ2NiIvPjwvc3ZnPg=="); }
+.ico-i-video { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjMgN2wtNyA1IDcgNXoiLz48cGF0aCBkPSJNMyA1aDExYTIgMiAwIDAgMSAyIDJ2MTBhMiAyIDAgMCAxLTIgMkgzYTIgMiAwIDAgMS0yLTJWN2EyIDIgMCAwIDEgMi0yeiIvPjwvc3ZnPg=="); }
+.ico-i-settings { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIzIi8+PHBhdGggZD0iTTEyIDJ2Mk0xMiAyMHYyTTQuOSA0LjlsMS40IDEuNE0xNy43IDE3LjdsMS40IDEuNE0yIDEyaDJNMjAgMTJoMk00LjkgMTkuMWwxLjQtMS40TTE3LjcgNi4zbDEuNC0xLjQiLz48L3N2Zz4="); }
+.ico-i-alert { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTAuMyAzLjMgMS44IDE4YTIgMiAwIDAgMCAxLjcgM2gxN2EyIDIgMCAwIDAgMS43LTNMMTMuNyAzLjNhMiAyIDAgMCAwLTMuNCAweiIvPjxwYXRoIGQ9Ik0xMiA5djRNMTIgMTdoLjAxIi8+PC9zdmc+"); }
+.ico-i-help { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSI5Ii8+PHBhdGggZD0iTTkuMiA5YTMgMyAwIDAgMSA1LjYgMWMwIDItMyAzLTMgMyIvPjxwYXRoIGQ9Ik0xMiAxN2guMDEiLz48L3N2Zz4="); }
+.ico-i-check { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjAgNiA5IDE3bC01LTUiLz48L3N2Zz4="); }
+.ico-i-check-w { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjAgNiA5IDE3bC01LTUiLz48L3N2Zz4="); }
+.ico-i-unlock { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNyAxMVY3YTUgNSAwIDAgMSA5LjktMSIvPjxwYXRoIGQ9Ik0zIDExaDE4djEwSDN6Ii8+PC9zdmc+"); }
+.ico-i-unlock-w { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNyAxMVY3YTUgNSAwIDAgMSA5LjktMSIvPjxwYXRoIGQ9Ik0zIDExaDE4djEwSDN6Ii8+PC9zdmc+"); }
+.ico-i-unlock-b { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjM2NkYxIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNyAxMVY3YTUgNSAwIDAgMSA5LjktMSIvPjxwYXRoIGQ9Ik0zIDExaDE4djEwSDN6Ii8+PC9zdmc+"); }
+.ico-i-handshake-w { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTEgMTdsMiAyYTEgMSAwIDEgMCAzLTMiLz48cGF0aCBkPSJtMTQgMTQgMi41IDIuNWExIDEgMCAxIDAgMy0zbC0zLjktMy45YTMgMyAwIDAgMC00LjIgMGwtLjkuOWExIDEgMCAxIDEtMy0zbDIuOC0yLjhhNS44IDUuOCAwIDAgMSA3LjEtLjlsLjUuM2EyIDIgMCAwIDAgMS40LjJMMjEgNCIvPjxwYXRoIGQ9Im0yMSAzIDEgMTFoLTIiLz48cGF0aCBkPSJNMyAzIDIgMTRsNi41IDYuNWExIDEgMCAxIDAgMy0zIi8+PHBhdGggZD0iTTMgNGg4Ii8+PC9zdmc+"); }
+.ico-i-ban { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSI5Ii8+PHBhdGggZD0iTTUuNiA1LjYgMTguNCAxOC40Ii8+PC9zdmc+"); }
+.ico-i-siren { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgM3YzTTUgMTJoMTRNNyA5djRhNSA1IDAgMCAwIDEwIDBWOU0xMiAyMmEzIDMgMCAwIDAgMy0zSDlhMyAzIDAgMCAwIDMgM3oiLz48L3N2Zz4="); }
+.ico-i-gift { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjAgMTJ2OEg0di04TTIgN2gyMHY1SDJ6TTEyIDIyVjciLz48cGF0aCBkPSJNMTIgN0g3LjVhMi41IDIuNSAwIDAgMSAwLTVDMTEgMiAxMiA3IDEyIDd6TTEyIDdoNC41YTIuNSAyLjUgMCAwIDAgMC01QzEzIDIgMTIgNyAxMiA3eiIvPjwvc3ZnPg=="); }
+.ico-i-gift-b { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjM2NkYxIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjAgMTJ2OEg0di04TTIgN2gyMHY1SDJ6TTEyIDIyVjciLz48cGF0aCBkPSJNMTIgN0g3LjVhMi41IDIuNSAwIDAgMSAwLTVDMTEgMiAxMiA3IDEyIDd6TTEyIDdoNC41YTIuNSAyLjUgMCAwIDAgMC01QzEzIDIgMTIgNyAxMiA3eiIvPjwvc3ZnPg=="); }
+.ico-i-receipt { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNCAydjIwbDItMSAyIDEgMi0xIDIgMSAyLTEgMiAxIDItMSAyIDFWMmwtMiAxLTItMS0yIDEtMi0xLTIgMS0yLTEtMiAxeiIvPjxwYXRoIGQ9Ik04IDdoOE04IDExaDhNOCAxNWg1Ii8+PC9zdmc+"); }
+.ico-i-car { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMyAxM2wyLTVhMiAyIDAgMCAxIDEuOS0xLjRoMTAuMkEyIDIgMCAwIDEgMTkgOGwyIDUiLz48cGF0aCBkPSJNMyAxM2gxOHY0SDN6Ii8+PGNpcmNsZSBjeD0iNyIgY3k9IjE3IiByPSIyIi8+PGNpcmNsZSBjeD0iMTciIGN5PSIxNyIgcj0iMiIvPjwvc3ZnPg=="); }
+.ico-i-refresh { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjMgNHY2aC02TTEgMjB2LTZoNiIvPjxwYXRoIGQ9Ik0zLjUgOWE5IDkgMCAwIDEgMTQuOC0zLjRMMjMgMTBNMSAxNGw0LjcgNC40QTkgOSAwIDAgMCAyMC41IDE1TDIzIDE0Ii8+PC9zdmc+"); }
+.ico-i-phone { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjIgMTYuOXYzYTIgMiAwIDAgMS0yLjIgMiAxOS44IDE5LjggMCAwIDEtOC42LTMgMTkuNSAxOS41IDAgMCAxLTYtNiAxOS44IDE5LjggMCAwIDEtMy04LjZBMiAyIDAgMCAxIDQuMSAyaDNhMiAyIDAgMCAxIDIgMS43Yy4xLjkuNCAxLjguNyAyLjZhMiAyIDAgMCAxLS41IDIuMUw4LjEgOS45YTE2IDE2IDAgMCAwIDYgNmwxLjUtMS4yYTIgMiAwIDAgMSAyLjEtLjVjLjguMyAxLjcuNiAyLjYuN2EyIDIgMCAwIDEgMS43IDJ6Ii8+PC9zdmc+"); }
+.ico-i-bulb { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNOSAxOGg2TTEwIDIxaDQiLz48cGF0aCBkPSJNMTIgM2E2IDYgMCAwIDAtNCAxMC41Yy43LjggMSAxLjUgMSAyLjVoNmMwLTEgLjMtMS43IDEtMi41QTYgNiAwIDAgMCAxMiAzeiIvPjwvc3ZnPg=="); }
+.ico-i-tag { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjAuNiAxMy40IDEzLjQgMjAuNmEyIDIgMCAwIDEtMi44IDBsLTgtOEEyIDIgMCAwIDEgMiAxMVY0YTIgMiAwIDAgMSAyLTJoN2EyIDIgMCAwIDEgMS40LjZsOCA4YTIgMiAwIDAgMSAwIDIuOHoiLz48Y2lyY2xlIGN4PSI3LjUiIGN5PSI3LjUiIHI9IjEuNSIvPjwvc3ZnPg=="); }
+.ico-i-film { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iMTgiIGhlaWdodD0iMTgiIHJ4PSIyIi8+PHBhdGggZD0iTTcgM3YxOE0xNyAzdjE4TTMgOGg0TTMgMTZoNE0xNyA4aDRNMTcgMTZoNE0zIDEyaDE4Ii8+PC9zdmc+"); }
+.ico-i-graduation { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjIgMTAgMTIgNSAyIDEwbDEwIDUgMTAtNXoiLz48cGF0aCBkPSJNNiAxMnY1YzAgMSAyLjUgMyA2IDNzNi0yIDYtM3YtNSIvPjwvc3ZnPg=="); }
+.ico-i-id { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSIzIiB5PSI1IiB3aWR0aD0iMTgiIGhlaWdodD0iMTQiIHJ4PSIyIi8+PGNpcmNsZSBjeD0iOCIgY3k9IjExIiByPSIyIi8+PHBhdGggZD0iTTE0IDloNE0xNCAxM2g0TTcgMTZoMTAiLz48L3N2Zz4="); }
+.ico-i-mail { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSIyIiB5PSI0IiB3aWR0aD0iMjAiIGhlaWdodD0iMTYiIHJ4PSIyIi8+PHBhdGggZD0iTTIgNmwxMCA3IDEwLTciLz48L3N2Zz4="); }
+.ico-i-wechat { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiByeD0iNiIgc3R5bGU9ImZpbGw6IzA3QzE2MDtzdHJva2U6bm9uZSIvPjx0ZXh0IHg9IjEyIiB5PSIxNi42IiBmb250LXNpemU9IjEyIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwnUGluZ0ZhbmcgU0MnLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0eWxlPSJmaWxsOiNmZmY7c3Ryb2tlOm5vbmUiPuW+rjwvdGV4dD48L3N2Zz4="); }
+.ico-i-alipay { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiByeD0iNiIgc3R5bGU9ImZpbGw6IzE2NzdGRjtzdHJva2U6bm9uZSIvPjx0ZXh0IHg9IjEyIiB5PSIxNi42IiBmb250LXNpemU9IjEyIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwnUGluZ0ZhbmcgU0MnLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHN0eWxlPSJmaWxsOiNmZmY7c3Ryb2tlOm5vbmUiPuaUrzwvdGV4dD48L3N2Zz4="); }
+
+/* 会员权益六宫格专用颜色变体 */
+.ico-i-gift-g { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRTlCOTQ5IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjAgMTJ2OEg0di04TTIgN2gyMHY1SDJ6TTEyIDIyVjciLz48cGF0aCBkPSJNMTIgN0g3LjVhMi41IDIuNSAwIDAgMSAwLTVDMTEgMiAxMiA3IDEyIDd6TTEyIDdoNC41YTIuNSAyLjUgMCAwIDAgMC01QzEzIDIgMTIgNyAxMiA3eiIvPjwvc3ZnPg=="); }
+.ico-i-zap-n { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjJDNTVFIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTMgMiAzIDE0aDlsLTEgOCAxMC0xMmgtOXoiLz48L3N2Zz4="); }
+.ico-i-pin-r { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRUY0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjEgMTBjMCA3LTkgMTMtOSAxM3MtOS02LTktMTNhOSA5IDAgMCAxIDE4IDB6Ii8+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMCIgcj0iMyIvPjwvc3ZnPg=="); }
+.ico-i-star-g { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRTlCOTQ5IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgMmwzLjA5IDYuMjZMMjIgOS4yN2wtNSA0Ljg3IDEuMTggNi44OEwxMiAxNy43N2wtNi4xOCAzLjI1TDcgMTQuMTQgMiA5LjI3bDYuOTEtMS4wMXoiLz48L3N2Zz4="); }
+.ico-i-share { width:36rpx; height:36rpx; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDQ0NDQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxOCIgY3k9IjUiIHI9IjMiLz48Y2lyY2xlIGN4PSI2IiBjeT0iMTIiIHI9IjMiLz48Y2lyY2xlIGN4PSIxOCIgY3k9IjE5IiByPSIzIi8+PHBhdGggZD0iTTguNiAxMy41bDYuOCA0Ii8+PHBhdGggZD0iTTE1LjQgNi41bC02LjggNCIvPjwvc3ZnPg=="); }
+
+/* ========================================
+   UI 表单 / 分组列表通用组件（统一设计语言，对齐高保真原型）
+   前缀 ui- 避免与页面本地类冲突；发布页(demand)沿用其本地同名类，视觉保持一致。
+   仅由页面 .wxml 引用，禁止在页面 .wxss 中重复定义这些类。
+   ======================================== */
+
+.ui-page { min-height: 100vh; background: #f3f4f8; padding: 20rpx; box-sizing: border-box; }
+
+/* 分组卡片（对应原型 .sec） */
+.ui-card {
+  background: #fff;
+  border-radius: 28rpx;
+  padding: 8rpx 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(31, 34, 48, 0.035);
+}
+.ui-card .ui-field:last-child { border-bottom: none; }
+
+/* 列表行：标签左、控件右（对应原型 .field） */
+.ui-field { display: flex; align-items: center; padding: 26rpx 0; border-bottom: 1rpx solid #f2f3f5; }
+.ui-field.col { display: block; }
+.ui-label { flex: 0 0 168rpx; font-size: 28rpx; font-weight: 600; color: #1f2937; }
+.ui-field.col .ui-label { display: block; margin-bottom: 14rpx; }
+.ui-val { flex: 1; min-width: 0; text-align: right; font-size: 27rpx; color: #1f2937; }
+.ui-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.ui-sub { font-size: 23rpx; color: #9ca3af; margin-top: 6rpx; line-height: 1.4; }
+
+/* 输入框 */
+.ui-input {
+  flex: 1; min-width: 0; height: 64rpx; background: #f7f8fb; border-radius: 10rpx;
+  padding: 0 18rpx; box-sizing: border-box; font-size: 27rpx; color: #1f2937; border: 1rpx solid #eef0f5;
+}
+.ui-field.col .ui-input { width: 100%; }
+.ui-input.ph { color: #9ca3af; }
+
+/* 多行输入 */
+textarea.ui-input, .ui-textarea {
+  width: 100%; height: 170rpx; padding: 18rpx; line-height: 1.5; background: #f7f8fb;
+  border: 1rpx solid #eef0f5; border-radius: 10rpx; font-size: 26rpx; color: #1f2937; box-sizing: border-box;
+}
+
+/* 选择器 */
+.ui-picker { flex: 1; text-align: right; font-size: 27rpx; color: #1f2937; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ui-picker.ph { color: #9ca3af; }
+.ui-arrow { color: #c4c9d4; margin-left: 6rpx; font-size: 28rpx; }
+
+/* 分段控件（需求类型 / 性别 / 通用筛选） */
+.ui-seg { display: flex; background: #f2f3f7; border-radius: 12rpx; padding: 4rpx; flex: 1; }
+.ui-seg.inline { max-width: 360rpx; }
+.ui-seg-item { flex: 1; text-align: center; font-size: 26rpx; color: #6b7280; padding: 12rpx 0; border-radius: 10rpx; }
+.ui-seg-item.on { background: #fff; color: #6366f1; font-weight: 600; box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.06); }
+
+/* 快捷选项 pills（金额 / 账户类型，对应原型 .qa/.b） */
+.ui-qa { display: flex; gap: 16rpx; margin-bottom: 8rpx; }
+.ui-opt { flex: 1; border: 1rpx solid #eef0f5; border-radius: 12rpx; padding: 22rpx 0; text-align: center; font-size: 28rpx; color: #374151; background: #fff; }
+.ui-opt.on { background: #6366f1; color: #fff; border-color: #6366f1; font-weight: 600; }
+
+/* 列表导航行（对应原型 .li） */
+.ui-li { display: flex; align-items: center; gap: 20rpx; padding: 28rpx 4rpx; border-bottom: 1rpx solid #f2f3f5; font-size: 28rpx; color: #1f2937; }
+.ui-li:last-child { border-bottom: none; }
+.ui-li .ui-li-ico { width: 40rpx; height: 40rpx; flex-shrink: 0; }
+.ui-li .ui-li-main { flex: 1; min-width: 0; }
+.ui-li .ui-li-r { color: #9ca3af; font-size: 26rpx; display: flex; align-items: center; gap: 6rpx; }
+
+/* chip 小标签（对应原型 .chip） */
+.ui-chip { display: inline-flex; align-items: center; gap: 4rpx; background: #eef2ff; color: #6366f1; font-size: 22rpx; padding: 4rpx 14rpx; border-radius: 20rpx; margin: 0 4rpx 4rpx 0; }
+
+/* chip 容器（标签换行排列） */
+.ui-tags { display: flex; flex-wrap: wrap; gap: 12rpx; padding: 4rpx 4rpx 20rpx; }
+
+/* 区块标题（对应原型 .shead） */
+.ui-shead { display: flex; align-items: center; gap: 14rpx; font-size: 28rpx; font-weight: 700; color: #1f2937; margin: 0 0 20rpx; }
+.ui-shead::before { content: ""; width: 6rpx; height: 28rpx; border-radius: 3rpx; background: #6366f1; }
+.ui-shead.mt { margin-top: 28rpx; }
+.ui-shead .ui-muted { margin-left: auto; font-weight: 500; }
+
+/* 中性提示文字（对应原型 .hint） */
+.ui-hint { font-size: 23rpx; color: #9ca3af; margin-top: 16rpx; line-height: 1.5; }
+
+/* 图片上传网格（对应原型 .imggrid/.im） */
+.ui-img-grid { display: flex; flex-wrap: wrap; gap: 16rpx; margin-top: 4rpx; }
+.ui-img-item, .ui-img-add { position: relative; width: 154rpx; height: 154rpx; border-radius: 10rpx; overflow: hidden; background: #f7f8fb; }
+.ui-img-item image { width: 100%; height: 100%; }
+.ui-img-add { display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2rpx dashed #d1d5db; color: #9ca3af; font-size: 23rpx; }
+.ui-img-add .ui-plus { font-size: 44rpx; line-height: 44rpx; color: #6366f1; }
+.ui-img-del { position: absolute; right: 6rpx; top: 6rpx; width: 36rpx; height: 36rpx; line-height: 34rpx; border-radius: 50%; background: rgba(0, 0, 0, 0.55); color: #fff; text-align: center; font-size: 30rpx; }
+
+/* 状态卡（对应原型 .statuscard） */
+.ui-status { display: flex; align-items: center; gap: 20rpx; background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); color: #fff; border-radius: 20rpx; margin-bottom: 24rpx; padding: 28rpx; box-shadow: 0 8rpx 24rpx rgba(99, 102, 241, 0.25); }
+.ui-status .ui-sc-ico { font-size: 52rpx; }
+.ui-status .ui-sc-main { flex: 1; min-width: 0; }
+.ui-status .ui-sc-title { font-size: 30rpx; font-weight: 700; }
+.ui-status .ui-sc-sub { font-size: 23rpx; opacity: 0.92; margin-top: 6rpx; }
+
+/* 底部固定按钮行（对应原型 .barfix） */
+.ui-btnbar { position: sticky; bottom: 0; z-index: 5; background: rgba(255,255,255,0.98); padding: 20rpx 4rpx calc(20rpx + env(safe-area-inset-bottom)); border-top: 1rpx solid #f2f3f5; display: flex; gap: 20rpx; }
+.ui-btnbar .ui-primary, .ui-btnbar .ui-btn-primary { flex: 1; }
+
+/* 评分星星（对应原型 .stars） */
+.ui-stars { display: flex; justify-content: center; gap: 12rpx; margin: 16rpx 0; }
+.ui-stars .ui-star { width: 56rpx; height: 56rpx; }
+
+/* 主按钮（对应原型 .btn） */
+.ui-primary {
+  height: 88rpx; line-height: 88rpx; border-radius: 44rpx; border: none;
+  background: #6366f1; color: #fff;
+  font-size: 30rpx; font-weight: 600; box-shadow: 0 6rpx 18rpx rgba(79, 70, 229, 0.22);
+}
+.ui-btn-preview {
+  flex: 1; height: 88rpx; line-height: 88rpx; border-radius: 44rpx; border: 2rpx solid #6366f1;
+  background: #fff; color: #6366f1; font-size: 30rpx; font-weight: 600;
+}

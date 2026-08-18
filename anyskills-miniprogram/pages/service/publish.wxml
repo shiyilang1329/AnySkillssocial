@@ -1,0 +1,80 @@
+<view class="ui-page">
+
+  <!-- 基础信息 -->
+  <view class="ui-card">
+    <view class="ui-shead"><view class="ico ico-i-tool"></view>基础信息</view>
+
+    <view class="ui-field">
+      <text class="ui-label">服务标题</text>
+      <input class="ui-input" data-key="title" value="{{form.title}}" bindinput="onInput" placeholder="例如：活动主持 / 摄影跟拍" />
+    </view>
+
+    <view class="ui-field">
+      <text class="ui-label">服务分类</text>
+      <picker class="ui-picker {{selectedCategoryName === '请选择分类' ? 'ph' : ''}}" mode="selector" range="{{categories}}" range-key="name" bindchange="onCategoryChange">
+        {{selectedCategoryName}}<text class="ui-arrow">›</text>
+      </picker>
+    </view>
+
+    <view class="ui-field">
+      <text class="ui-label">服务价格</text>
+      <view class="price-row">
+        <input class="ui-input" type="digit" data-key="price" value="{{form.price}}" bindinput="onInput" placeholder="请输入价格" />
+        <input class="ui-input unit" data-key="priceUnit" value="{{form.priceUnit}}" bindinput="onInput" placeholder="次" />
+      </view>
+    </view>
+
+    <view class="ui-field">
+      <text class="ui-label">服务区域</text>
+      <view class="loc-row">
+        <input class="ui-input" data-key="serviceArea" value="{{form.serviceArea}}" bindinput="onInput" placeholder="请输入或选择区域" />
+        <view class="loc-btn" bindtap="chooseLocation"><view class="ico ico-i-pin"></view></view>
+      </view>
+    </view>
+
+    <view class="ui-field">
+      <text class="ui-label">服务标签</text>
+      <input class="ui-input" data-key="tagText" value="{{form.tagText}}" bindinput="onInput" placeholder="主持,摄影" />
+    </view>
+
+    <view class="ui-field">
+      <text class="ui-label">服务分区</text>
+      <picker mode="selector" range="{{levelOptions}}" value="{{form.level === 1 && canOfficial ? 1 : 0}}" bindchange="onLevelChange">
+        <view class="ui-picker">{{form.level === 1 ? '官方认证' : form.level === 2 ? '名人服务（平台开通）' : '普通服务'}}<text class="ui-arrow">›</text></view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 详情与图片 -->
+  <view class="ui-card">
+    <view class="ui-shead"><view class="ico ico-i-camera"></view>详情与图片</view>
+
+    <view class="ui-field col">
+      <text class="ui-label">服务描述</text>
+      <textarea class="ui-input" data-key="content" value="{{form.content}}" bindinput="onInput" placeholder="介绍服务内容、适合场景、可服务时间等" />
+    </view>
+
+    <view class="ui-field col">
+      <text class="ui-label">服务图片</text>
+      <view class="ui-img-grid">
+        <view class="ui-img-item" wx:for="{{images}}" wx:key="path">
+          <image src="{{item.path}}" mode="aspectFill" data-index="{{index}}" bindtap="previewImage" />
+          <view class="uploading" wx:if="{{item.uploading}}">上传中</view>
+          <view class="ui-img-del" data-index="{{index}}" bindtap="removeImage">×</view>
+        </view>
+        <view class="ui-img-add" wx:if="{{images.length < 6}}" bindtap="chooseImages">
+          <text class="ui-plus">+</text>
+          <text>添加图片</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="ui-hint">{{form.level === 1 ? '官方认证服务仅限达人认证通过的用户发布。' : form.level === 2 ? '名人服务需由平台审核开通。' : (mode === 'edit' ? '保存后服务信息会同步更新；已下架服务仍需手动上架后才会展示。' : '服务发布后会进入服务广场展示；联系方式与下单规则由平台统一控制。')}}</view>
+
+  <view class="ui-btnbar">
+    <button class="ui-btn-preview" bindtap="goPreview">预览</button>
+    <button class="ui-primary" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submit">{{submitting ? '提交中' : mode === 'edit' ? '保存修改' : '提交发布'}}</button>
+  </view>
+
+</view>

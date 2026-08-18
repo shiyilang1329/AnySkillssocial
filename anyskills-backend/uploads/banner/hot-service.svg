@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="750" height="340" viewBox="0 0 750 340">
+  <defs>
+    <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f59e0b"/>
+      <stop offset="100%" style="stop-color:#ef4444"/>
+    </linearGradient>
+  </defs>
+  <rect width="750" height="340" rx="24" fill="url(#g2)"/>
+  <text x="375" y="160" text-anchor="middle" fill="white" font-size="48" font-weight="bold" font-family="sans-serif">热门技能服务</text>
+  <text x="375" y="220" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="28" font-family="sans-serif">发现身边的高手</text>
+</svg>

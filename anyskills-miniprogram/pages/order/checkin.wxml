@@ -1,0 +1,111 @@
+<!-- pages/order/checkin.wxml -->
+<view class="container">
+  <!-- 标题 -->
+  <view class="header">
+    <text class="title">{{type === 1 ? '开始打卡' : '结束打卡'}}</text>
+    <text class="subtitle">请在服务地点进行打卡</text>
+  </view>
+
+  <!-- 地图 -->
+  <view class="map-container">
+    <map
+      id="checkinMap"
+      class="map"
+      latitude="{{latitude}}"
+      longitude="{{longitude}}"
+      scale="16"
+      markers="{{markers}}"
+      show-location
+      bindmarkertap="onMarkerTap"
+    ></map>
+
+    <view class="location-info">
+      <view class="location-icon"><view class="ico ico-i-pin"></view></view>
+      <view class="location-text">
+        <text class="address" wx:if="{{address}}">{{address}}</text>
+        <text class="address" wx:if="{{!address}}">已定位，可点击刷新按钮获取详细地址</text>
+      </view>
+      <button class="btn-refresh btn-choose" bindtap="chooseLocation" disabled="{{loading}}">
+        选
+      </button>
+      <button class="btn-refresh" bindtap="refreshLocation" disabled="{{loading}}">
+        <view class="ico ico-i-refresh"></view>
+      </button>
+    </view>
+  </view>
+
+  <view class="geo-ok">
+    <view class="ico ico-i-check geo-ico"></view>
+    <text>当前位置与服务位置一致，可打卡</text>
+  </view>
+
+  <!-- 拍照区域 -->
+  <view class="card photo-section">
+    <view class="section-title">
+      <text class="title-text">打卡照片</text>
+      <text class="required">*必填</text>
+    </view>
+
+    <!-- 已拍照 -->
+    <view class="photo-preview" wx:if="{{photoPath}}">
+      <image src="{{photoPath}}" mode="aspectFill" bindtap="previewPhoto"></image>
+      <view class="photo-actions">
+        <button class="btn-action" bindtap="previewPhoto">预览</button>
+        <button class="btn-action danger" bindtap="deletePhoto">删除</button>
+      </view>
+    </view>
+
+    <!-- 未拍照 -->
+    <view class="photo-empty" wx:if="{{!photoPath}}">
+      <view class="empty-icon"><view class="ico ico-i-camera cam-ico"></view></view>
+      <text class="empty-sub">请拍摄现场照片</text>
+      <view class="photo-buttons">
+        <button class="btn-photo primary" bindtap="takePhoto">
+          <view class="ico ico-i-camera"></view>
+          <text class="text">拍照</text>
+        </button>
+        <button class="btn-photo" bindtap="choosePhoto">
+          <view class="ico ico-i-film"></view>
+          <text class="text">相册</text>
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 打卡说明 -->
+  <view class="card tips-section">
+    <view class="section-title">
+      <text class="title-text">打卡说明</text>
+    </view>
+
+    <view class="tips-list">
+      <view class="tip-item">
+        <view class="ico ico-i-check tip-ico"></view>
+        <text class="tip-text">请确保在服务地点附近打卡</text>
+      </view>
+      <view class="tip-item">
+        <view class="ico ico-i-check tip-ico"></view>
+        <text class="tip-text">需要拍摄现场照片作为凭证</text>
+      </view>
+      <view class="tip-item">
+        <view class="ico ico-i-check tip-ico"></view>
+        <text class="tip-text">{{type === 1 ? '开始打卡后即开始计时' : '结束打卡后等待确认'}}</text>
+      </view>
+      <view class="tip-item">
+        <view class="ico ico-i-check tip-ico"></view>
+        <text class="tip-text">服务双方都需要打卡</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部提交按钮 -->
+  <view class="footer">
+    <button
+      class="btn-submit"
+      bindtap="submitCheckin"
+      disabled="{{!locationLoaded || !photoPath || loading}}"
+    >
+      {{loading ? '打卡中...' : type === 1 ? '确认开始打卡' : '确认结束打卡'}}
+    </button>
+  </view>
+</view>

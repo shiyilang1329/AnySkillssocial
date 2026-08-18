@@ -1,0 +1,58 @@
+<view class="ui-page">
+  <view class="ui-seg">
+    <view
+      class="ui-seg-item {{currentStatus === item.value ? 'on' : ''}}"
+      wx:for="{{statusOptions}}"
+      wx:key="value"
+      data-status="{{item.value}}"
+      bindtap="changeStatus"
+    >
+      {{item.label}}
+    </view>
+  </view>
+
+  <view class="list">
+    <view class="ui-card" wx:for="{{records}}" wx:key="id">
+      <view class="card-head">
+        <view class="ui-main">
+          <view class="title">{{item.accountTypeText}}提现</view>
+          <view class="no">{{item.withdrawNo}}</view>
+        </view>
+        <view class="status {{item.statusClass}}">{{item.statusText}}</view>
+      </view>
+
+      <view class="ui-field">
+        <text class="ui-label">申请金额</text>
+        <text class="ui-val" wx:if="{{item.accountType === 2}}">{{item.amount}} 分</text>
+        <text class="ui-val" wx:else>¥{{item.amount}}</text>
+      </view>
+      <view class="ui-field">
+        <text class="ui-label">手续费</text>
+        <text class="ui-val">¥{{item.fee}}</text>
+      </view>
+      <view class="ui-field">
+        <text class="ui-label">到账金额</text>
+        <text class="ui-val text-success strong">¥{{item.actualAmount}}</text>
+      </view>
+      <view class="ui-field" wx:if="{{item.realName || item.accountNo}}">
+        <text class="ui-label">收款账户</text>
+        <text class="ui-val">{{item.realName || '-'}} · {{item.accountNo || '-'}}</text>
+      </view>
+      <view class="ui-field">
+        <text class="ui-label">时间</text>
+        <text class="ui-val">{{item.createTime}}</text>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{records.length === 0 && !loading && !refreshing}}">
+      <view class="empty-title">暂无提现记录</view>
+      <view class="empty-sub">提交申请后可在这里查看审核进度</view>
+    </view>
+
+    <view class="load-more" wx:if="{{records.length > 0}}">
+      <text wx:if="{{loading}}">加载中...</text>
+      <text wx:elif="{{!hasMore}}">没有更多了</text>
+      <text wx:else>上拉加载更多</text>
+    </view>
+  </view>
+</view>

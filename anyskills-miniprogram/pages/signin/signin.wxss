@@ -1,0 +1,257 @@
+/* pages/signin/signin.wxss —— 仅定义本页专用类，禁止重定义 app.wxss 中的 ui- 组件 */
+/* 复用全局：.ui-page .ui-card .ui-shead(.mt) .ui-li .ui-btn-preview .ico */
+
+/* 加载状态 */
+.sign-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 200rpx 0;
+  font-size: 28rpx;
+  color: #9ca3af;
+}
+
+/* 顶部签到按钮：明确的按钮形态（居中胶囊、品牌渐变、可点反馈），替代原 hero 横幅 */
+.sign-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14rpx;
+  height: 92rpx;
+  margin-bottom: 14rpx;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: #fff;
+  border-radius: 48rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+  box-shadow: 0 8rpx 24rpx rgba(99, 102, 241, 0.3);
+}
+.sign-cta:active {
+  opacity: 0.85;
+  transform: scale(0.985);
+}
+.sign-cta-text {
+  line-height: 1;
+}
+/* 已签到态：弱化呈现，避免误导可点 */
+.sign-cta.is-signed {
+  background: #eef0f6;
+  color: #9ca3af;
+  box-shadow: none;
+}
+.sign-cta.is-signed .ico {
+  opacity: 0.9;
+}
+/* 按钮下方说明文案（已从按钮内移出，消除 banner 观感） */
+.sign-cta-hint {
+  margin: 0 0 24rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: #9ca3af;
+}
+
+/* 连续签到进度行 */
+.sign-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 18rpx;
+}
+.sign-muted {
+  color: #9ca3af;
+  font-size: 24rpx;
+}
+.sign-row-l {
+  margin-right: auto;
+}
+.sign-row-r {
+  margin-left: auto;
+  font-size: 22rpx;
+}
+
+/* 进度条（页面专用，不重定义 ui- 类） */
+.sign-progress {
+  width: 100%;
+  height: 16rpx;
+  background: #eef0f5;
+  border-radius: 999rpx;
+  overflow: hidden;
+}
+.sign-progress-i {
+  height: 100%;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  border-radius: 999rpx;
+  transition: width 0.4s ease;
+}
+
+/* 日历月导航 */
+.sign-cal-nav {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-left: auto;
+}
+.sign-cal-btn {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f2f3f7;
+  border-radius: 50%;
+  font-size: 36rpx;
+  color: #6366f1;
+  line-height: 1;
+}
+
+/* 日历网格（7 列） */
+.cal-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 16rpx;
+}
+.cal-wd {
+  text-align: center;
+  font-size: 22rpx;
+  color: #9ca3af;
+  padding: 8rpx 0;
+}
+.cal {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8rpx;
+}
+.cal-day {
+  position: relative;
+  height: 76rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10rpx;
+  background: #f7f8fb;
+  font-size: 24rpx;
+  color: #1f2937;
+}
+.cal-day.normal {
+  background-color: #f7f8fb;
+}
+.cal-day.today {
+  background: linear-gradient(135deg, #fff3e6, #ffe9cc);
+  border: 2rpx solid #ff9800;
+}
+.cal-day.on {
+  background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+}
+.cal-day.today.on {
+  background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+  border-color: #4caf50;
+}
+.cal-num {
+  font-size: 24rpx;
+  color: #1f2937;
+}
+.cal-day.on .cal-num {
+  color: #2e7d32;
+  font-weight: 700;
+}
+.cal-check {
+  position: absolute;
+  right: 4rpx;
+  bottom: 2rpx;
+  width: 22rpx;
+  height: 22rpx;
+}
+
+/* 奖励规则 */
+.sign-rules {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+  margin-bottom: 24rpx;
+}
+.sign-rule {
+  display: flex;
+  align-items: center;
+  padding: 22rpx 24rpx;
+  background: linear-gradient(135deg, #f8f8f8, #f0f0f0);
+  border-radius: 16rpx;
+}
+.sign-rule-days {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 80rpx;
+  margin-right: 24rpx;
+}
+.sign-rule-num {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #6366f1;
+  line-height: 1.1;
+}
+.sign-rule-unit {
+  font-size: 22rpx;
+  color: #9ca3af;
+}
+.sign-rule-main {
+  flex: 1;
+  min-width: 0;
+}
+.sign-rule-text {
+  font-size: 26rpx;
+  color: #6b7280;
+  line-height: 1.6;
+}
+.sign-rule-ok {
+  width: 40rpx;
+  height: 40rpx;
+  margin-left: 16rpx;
+  flex-shrink: 0;
+}
+
+/* 提示 */
+.sign-tip {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 20rpx;
+  background: #fff9e6;
+  border-radius: 12rpx;
+}
+.sign-tip-ico {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 14rpx;
+  flex-shrink: 0;
+}
+.sign-tip-text {
+  flex: 1;
+  font-size: 24rpx;
+  color: #d97706;
+  line-height: 1.6;
+}
+
+/* 统计 */
+.sign-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20rpx;
+}
+.sign-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28rpx 0;
+  background: #f7f8fb;
+  border-radius: 16rpx;
+}
+.sign-stat-num {
+  font-size: 46rpx;
+  font-weight: 700;
+  color: #6366f1;
+  margin-bottom: 10rpx;
+  line-height: 1.1;
+}
+.sign-stat-label {
+  font-size: 24rpx;
+  color: #9ca3af;
+}

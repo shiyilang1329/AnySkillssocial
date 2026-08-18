@@ -1,0 +1,52 @@
+/* 提现记录 — 统一到 ui- 设计系统，仅保留页面本地样式 */
+
+.list {
+  margin-top: 20rpx;
+}
+
+/* 卡片头部：账户类型+单号 / 状态 */
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20rpx;
+  padding: 22rpx 0 18rpx;
+}
+
+.title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.no {
+  font-size: 22rpx;
+  color: #9ca3af;
+  margin-top: 8rpx;
+  word-break: break-all;
+}
+
+/* 状态文字：色彩对齐设计 token（与 JS 计算的 statusClass 绑定） */
+.status {
+  flex: 0 0 auto;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.status.pending { color: #d97706; }   /* 待审核 → 警告色 */
+.status.approved { color: #6366f1; }  /* 已通过 → 品牌色 */
+.status.done { color: #059669; }      /* 已完成/已打款 → 成功色 */
+.status.rejected { color: #ef4444; }  /* 已驳回 → 危险色 */
+
+/* 到账金额强调 */
+.strong {
+  font-weight: 700;
+}
+
+/* 加载更多 */
+.load-more {
+  padding: 24rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: #9ca3af;
+}

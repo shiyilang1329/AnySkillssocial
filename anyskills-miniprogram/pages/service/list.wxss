@@ -1,0 +1,104 @@
+/* 服务列表 */
+.page {
+  min-height: 100vh;
+  background: #f3f4f8;
+  padding: 20rpx 0 40rpx;
+  box-sizing: border-box;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  height: 80rpx;
+  line-height: 80rpx;
+  background: #fff;
+  border-radius: 40rpx;
+  padding: 0 28rpx;
+  margin: 0 20rpx 20rpx;
+  color: #9ca3af;
+  font-size: 26rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.svc-search-ico {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 12rpx;
+  flex-shrink: 0;
+}
+
+.tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 16rpx;
+  background: #fff;
+  border-bottom: 1rpx solid #eee;
+}
+
+.tabs view {
+  flex: 1;
+  text-align: center;
+  background: #fff;
+  border-radius: 0;
+  padding: 22rpx 0 20rpx;
+  font-size: 26rpx;
+  color: #6b7280;
+  border-bottom: 4rpx solid transparent;
+}
+
+.tabs .active {
+  background: #fff;
+  color: #6366f1;
+  font-weight: 600;
+  border-bottom-color: #6366f1;
+}
+
+.filter-row,
+.price-tabs {
+  display: flex;
+  gap: 12rpx;
+  margin: 0 20rpx 16rpx;
+  flex-wrap: wrap;
+}
+
+.filter-row view,
+.price-tabs view {
+  min-width: 138rpx;
+  text-align: center;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 14rpx 24rpx;
+  font-size: 24rpx;
+  color: #6b7280;
+  box-sizing: border-box;
+}
+
+.filter-row .active {
+  background: #1f2937;
+  color: #fff;
+  font-weight: 600;
+}
+
+.price-tabs .active {
+  background: #ef4444;
+  color: #fff;
+  font-weight: 600;
+}
+
+.notice {
+  background: #fffbeb;
+  color: #b45309;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  font-size: 25rpx;
+  line-height: 1.5;
+  margin: 0 20rpx 20rpx;
+}
+
+.empty,
+.loading {
+  text-align: center;
+  color: #9ca3af;
+  font-size: 26rpx;
+  padding: 40rpx 0;
+}

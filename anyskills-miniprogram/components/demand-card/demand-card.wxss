@@ -1,0 +1,147 @@
+/* 需求卡片 */
+.card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  margin: 0 24rpx 20rpx;
+  box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.2s;
+}
+
+.card-flush {
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+  border-bottom: 1rpx solid #f1f2f6;
+}
+
+.card:active {
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1f2937;
+  line-height: 1.4;
+  flex: 1;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.gift-tag {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  flex-shrink: 0;
+  font-size: 22rpx;
+  color: #b45309;
+  background: #fef3c7;
+  border-radius: 16rpx;
+  padding: 6rpx 14rpx;
+  white-space: nowrap;
+}
+
+.gift-ico {
+  width: 22rpx;
+  height: 22rpx;
+}
+
+.desc {
+  font-size: 26rpx;
+  color: #6b7280;
+  line-height: 1.6;
+  margin-top: 12rpx;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-top: 16rpx;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
+.meta-icon {
+  font-size: 22rpx;
+}
+
+.meta-ico {
+  width: 24rpx;
+  height: 24rpx;
+  flex-shrink: 0;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20rpx;
+  padding-top: 18rpx;
+  border-top: 1rpx solid #f3f4f6;
+}
+
+.price-wrap {
+  display: flex;
+  align-items: baseline;
+}
+
+.price-symbol {
+  font-size: 24rpx;
+  color: #ef4444;
+  font-weight: 600;
+}
+
+.price-value {
+  font-size: 38rpx;
+  color: #ef4444;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.gift-amount {
+  font-size: 22rpx;
+  color: #b45309;
+  background: #fef3c7;
+  border-radius: 10rpx;
+  padding: 4rpx 10rpx;
+}
+
+.distance-tag {
+  font-size: 22rpx;
+  color: #059669;
+  background: #ecfdf5;
+  border-radius: 10rpx;
+  padding: 4rpx 10rpx;
+}
+
+.enroll-count {
+  font-size: 24rpx;
+  color: #9ca3af;
+}
